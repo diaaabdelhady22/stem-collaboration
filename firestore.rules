@@ -16,6 +16,11 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
+    // The owner: the only admin who can delete another admin's account
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'XJiRPYKixehZREWjoJFVkUfMuSN2';
+    }
+
     function validPhone(p) {
       return p is string && p.matches('^01[0125][0-9]{8}$');
     }
@@ -84,7 +89,10 @@ service cloud.firestore {
         && request.resource.data.school is string
         && request.resource.data.school.size() <= 80;
 
-      allow delete: if isAdmin();
+      // Any admin can delete a student; deleting another admin's account is for the owner only
+      allow delete: if isAdmin()
+        && (isOwner()
+            || !exists(/databases/$(database)/documents/admins/$(uid)));
     }
 
     // ---------- announcements (posted by admins, read by everyone signed in) ----------
