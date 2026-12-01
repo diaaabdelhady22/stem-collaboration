@@ -298,15 +298,31 @@ dialog.lb img{display:block;max-width:92vw;max-height:86vh}
 .docrow .fi{flex:none;width:44px;height:44px;background:var(--tint);color:var(--navy);display:flex;align-items:center;justify-content:center;border-radius:4px}
 .docrow .dn{flex:1;min-width:0;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
 .docrow .btn{padding:9px 20px;display:inline-flex;align-items:center;gap:8px;flex:none}
+.docrow{position:relative}
+.docrow.hasinfo{padding-right:56px}
+.docrow .dinfo{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.docrow .dinfo:hover,.docrow .dinfo[aria-expanded=true]{background:var(--tint);color:var(--navy)}
+.docrow .dpop{position:absolute;top:44px;right:8px;z-index:5;width:max-content;max-width:min(280px,calc(100% - 16px));background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(15,27,92,.16);padding:10px 14px}
+.docrow .dpop span{display:block;font-size:.76rem;color:var(--mute);margin-bottom:2px}
+.docrow .dpop b{display:block;font-size:.93rem;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+.atag{display:inline-block;margin-inline-start:8px;padding:3px 9px;border-radius:999px;background:var(--navy);color:#fff;font:600 .7rem/1.2 'Source Sans 3',system-ui,sans-serif;letter-spacing:.02em;vertical-align:middle}
+.atag.hid{background:var(--tint);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.sltools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:4px 0 18px}
+.sltools .sbox{position:relative;flex:1;min-width:220px}
+.sltools .sbox .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.sltools .sbox input{padding:11px 12px 11px 40px}
+.sltools .dd{min-width:240px}
+.sltools .count{color:var(--mute);font-size:.93rem;margin-left:auto}
 .pv{display:block;margin-top:10px;border:1px solid var(--line);background:var(--tint)}
 .pv.round{width:84px;height:84px;border-radius:50%;object-fit:cover}
 .pv.cover{width:100%;max-width:360px;aspect-ratio:16/5;object-fit:cover}
 @media(max-width:700px){
+  .sltools .dd,.sltools .sbox{flex-basis:100%}.sltools .count{margin-left:0}
   .sbtn{padding:18px 16px;gap:14px;min-height:84px}.sbtn b{font-size:1.2rem}
   .chn .row{padding:0 16px 16px}.chn .pf{width:72px;height:72px;margin-top:-36px}
   .chn .nm{padding-top:8px;font-size:1.12rem}
   .chn .btn{width:100%;justify-content:center;flex-basis:100%}
-  .docrow{flex-wrap:wrap;padding:14px 16px}.docrow .btn{width:100%;justify-content:center}
+  .docrow{flex-wrap:wrap;padding:14px 16px}.docrow.hasinfo{padding-right:16px}.docrow.hasinfo .dn{padding-right:34px}.docrow .btn{width:100%;justify-content:center}
 }
 
 /* Skeleton loading */
@@ -500,6 +516,41 @@ footer :focus-visible{outline-color:#fff}
   .tabbar a{min-width:0;padding:0 2px}
   .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+/* Rubrics */
+.rbgrp{margin-top:36px}
+.rbgrp>h2{font-size:1.35rem}
+.rbtab{margin-top:14px;background:#fff;border:1px solid var(--line)}
+.rbhead,.rbrow{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr))}
+.rbhead{background:var(--navy);color:#fff;font-weight:600;font-size:.92rem}
+.rbhead>div{padding:11px 14px;border-left:1px solid rgba(255,255,255,.22)}
+.rbhead>div:first-child{border-left:0}
+.rbrow{border-top:1px solid var(--line)}
+.rbrow>*{padding:14px;border-left:1px solid var(--line);min-width:0;font-size:.9rem;line-height:1.5}
+.rbrow>.cr{border-left:0;background:#f6f7fb}
+.rbrow .cn{font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:var(--navy);font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+.rbw{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:600;background:var(--navy);color:#fff;padding:2px 10px;border-radius:999px}
+.rbrow ul{list-style:none;padding:0}
+.rbrow li{position:relative;padding-left:13px}
+.rbrow li+li{margin-top:7px}
+.rbrow li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--c,var(--mute))}
+.rbrow li.inc{padding-left:0;font-style:italic;font-weight:500;color:var(--navy)}
+.rbrow li.inc::before{display:none}
+.lv[data-l=d]{--c:#0f1b5c}.lv[data-l=a]{--c:#2f4fc0}.lv[data-l=v]{--c:#5f6b9e}.lv[data-l=p]{--c:#6b7088}
+.lv .lb{display:none}
+.rbchips{display:none}
+@media(max-width:860px){
+  .rbchips{display:flex}
+  .rbhead{display:none}
+  .rbtab{background:none;border:0;display:flex;flex-direction:column;gap:14px}
+  .rbrow{display:block;background:#fff;border:1px solid var(--line)}
+  .rbrow>*{border-left:0;padding:12px 16px}
+  .rbrow>.cr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .rbw{margin-top:0;flex:none}
+  .rbrow>.lv{border-top:1px solid var(--line);border-left:4px solid var(--c)}
+  .lv .lb{display:block;font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+  .rbrow li{font-size:.95rem}
+  .rbtab[data-f=d] .lv:not([data-l=d]),.rbtab[data-f=a] .lv:not([data-l=a]),.rbtab[data-f=v] .lv:not([data-l=v]),.rbtab[data-f=p] .lv:not([data-l=p]){display:none}
+}
 </style>
 </head>
 <body>
@@ -520,6 +571,7 @@ footer :focus-visible{outline-color:#fff}
   <a href="#competitions" data-v="vComps">Competitions</a>
   <a href="#study" data-v="vStudy">Study</a>
   <a href="#calendars" data-v="vCalendars">Calendars</a>
+  <a href="#rubrics" data-v="vRubrics">Rubrics</a>
   <a href="#qa" data-v="vQA">Q&amp;A</a>
   <a href="#admin" data-v="vAdmin" id="navAdmin" class="hidden">Admin</a>
 </div></nav>
@@ -530,6 +582,7 @@ footer :focus-visible{outline-color:#fff}
   <a href="#competitions" data-v="vComps"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Competitions</span></a>
   <a href="#study" data-v="vStudy"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Study</span></a>
   <a href="#calendars" data-v="vCalendars"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendars</span></a>
+  <a href="#rubrics" data-v="vRubrics"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Rubrics</span></a>
   <a href="#qa" data-v="vQA"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Q&amp;A</span></a>
   <a href="#admin" data-v="vAdmin" id="tabAdmin" class="hidden"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin</span></a>
 </nav>
@@ -779,6 +832,11 @@ footer :focus-visible{outline-color:#fff}
   <h1 class="serif" id="slTitle"></h1>
   <p class="sub" id="slSub"></p>
   <div class="msg-line" id="slMsg" role="alert"></div>
+  <div class="sltools hidden" id="slTools">
+    <div class="sbox"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="slSearch" type="search" placeholder="Search by file name or school" aria-label="Search" autocomplete="off" dir="auto"></div>
+    <span id="slSchoolWrap"><select id="slSchool" aria-label="Filter by school"><option value="">All schools</option></select></span>
+    <span class="count" id="slCount" aria-live="polite"></span>
+  </div>
   <div id="slList" style="margin-top:20px"></div>
 </main>
 
@@ -796,6 +854,21 @@ footer :focus-visible{outline-color:#fff}
   <div class="chips" id="clChips" role="group" aria-label="Filter by subject"></div>
   <div class="calgrid" id="clGrid" role="table" aria-label="Weekly study plan"></div>
   <p class="hint calnote" id="clHint"></p>
+</main>
+
+<!-- Rubrics -->
+<main id="vRubrics" class="in pg hidden">
+  <h1 class="serif">Rubrics</h1>
+  <p class="sub">Choose a rubric to see how your work is graded.</p>
+  <div class="subjects" id="rbList"></div>
+</main>
+
+<main id="vRubric" class="in pg hidden">
+  <a class="back link" href="#rubrics"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All rubrics</a>
+  <h1 class="serif" id="rbTitle"></h1>
+  <p class="sub" id="rbSub"></p>
+  <div class="chips rbchips" id="rbChips" role="group" aria-label="Show level"></div>
+  <div id="rbBody"></div>
 </main>
 
 <!-- Terms -->
@@ -972,7 +1045,7 @@ footer :focus-visible{outline-color:#fff}
       <label for="sdSubject">Subject</label><select id="sdSubject"></select>
       <label for="sdName">File name</label><input id="sdName" maxlength="100" dir="auto">
       <label for="sdLink">Google Drive link</label><input id="sdLink" type="url" placeholder="https://drive.google.com/file/d/.../view" maxlength="300">
-      <div class="hint">In Google Drive, set the file to "Anyone with the link" so students can download it.</div>
+      <div class="hint">In Google Drive, set the file to "Anyone with the link" so students can download it. The file will show the school of your own account.</div>
       <button class="btn full" type="submit">Add document</button>
       <div class="msg-line" id="sdMsg" role="alert"></div>
     </form>
@@ -1268,12 +1341,13 @@ function dropdown(sel, { ph = "Select", all = "", sp = "Search schools", none = 
 }
 
 SCHOOLS.forEach(s => {
-  [$("rSchool"), $("aSchool"), $("eSchool")].forEach(sel => opt(sel, s));
+  [$("rSchool"), $("aSchool"), $("eSchool"), $("slSchool")].forEach(sel => opt(sel, s));
   $("schoolList").appendChild(el("li", null, s));
 });
 dropdown($("rSchool"), { ph: "Select your school" });
 dropdown($("aSchool"), { all: "All schools" });
 dropdown($("eSchool"), { ph: "Select your school" });
+dropdown($("slSchool"), { all: "All schools" });
 dropdown($("pCat"), { all: "All categories", sp: "Search categories", none: "No category matches your search." });
 
 // ---------- State and routing ----------
@@ -1286,8 +1360,8 @@ function render(){
   let view;
   if (h === "terms") view = "vTerms";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
-  else view = (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vCalendars", "vCalendar", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  else view = (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
+  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
@@ -1298,7 +1372,7 @@ function render(){
   document.body.dataset.view = view;
   $("navAdmin").classList.toggle("hidden", !isAdmin);
   $("tabAdmin").classList.toggle("hidden", !isAdmin);
-  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vCalendar" ? "vCalendars" : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("whoId").textContent = inn && profile ? (profile.fullName || profile.studentId) : "";
   $("navSignin").classList.toggle("hidden", inn || view === "vAuth");
   $("whoId").classList.toggle("hidden", !inn);
@@ -1319,6 +1393,8 @@ function render(){
   if (view === "vStudyList") openStudyList(hid, h2);
   if (view === "vCalendars") drawCalendars();
   if (view === "vCalendar") drawCalendar(hid, true);
+  if (view === "vRubrics") drawRubrics();
+  if (view === "vRubric") drawRubric(hid);
   if (view === "vComp") openComp(decodeURIComponent(hid));
   if (view === "vTeams") openTeams(decodeURIComponent(hid));
   if (view === "vTeam") openTeam(decodeURIComponent(hid), decodeURIComponent(h2));
@@ -1789,11 +1865,24 @@ document.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("cl
   $("tabStudy").classList.toggle("hidden", b.dataset.tab !== "std");
 }));
 
+// Same uid as isOwner() in firestore.rules
+const OWNER_UID = "XJiRPYKixehZREWjoJFVkUfMuSN2";
+let adminIds = new Set(), hiddenIds = new Set();
 async function loadUsers(){
   usersLoading = true; say($("aMsg"), "", "ok"); $("aCount").textContent = ""; $("aBody").innerHTML = skRows(6);
   try {
-    const snap = await getDocs(query(collection(db, "users"), orderBy("createdAt", "desc")));
-    rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Only the owner can see which accounts are admins; everyone else sees every account without the tag
+    const owner = currentUser && currentUser.uid === OWNER_UID;
+    // Accounts the owner hid are left out of every other admin's list
+    const [snap, adm, hid] = await Promise.all([
+      getDocs(query(collection(db, "users"), orderBy("createdAt", "desc"))),
+      owner ? getDocs(collection(db, "admins")).catch(err => { console.error(err); return null; }) : Promise.resolve(null),
+      getDocs(collection(db, "hiddenAccounts")).catch(err => { if (!owner) throw err; console.error(err); return null; })
+    ]);
+    adminIds = new Set(adm ? adm.docs.map(d => d.id) : []);
+    hiddenIds = new Set(hid ? hid.docs.map(d => d.id) : []);
+    rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(r => owner || !hiddenIds.has(r.id) || (currentUser && r.id === currentUser.uid));
     usersLoading = false; say($("aMsg"), "", "ok"); drawRows();
   } catch (err) { console.error(err); usersLoading = false; $("aBody").textContent = ""; say($("aMsg"), adminErr(err)); }
 }
@@ -1808,10 +1897,14 @@ function drawRows(){
   list.forEach(r => {
     const tr = body.insertRow();
     const add = (label, text, cls) => { const td = tr.insertCell(); td.dataset.label = label; td.textContent = text; if (cls) td.className = cls; return td; };
-    add("Name", r.fullName || "(no name yet)", "wrap").dir = "auto";
+    const nameTd = add("Name", r.fullName || "(no name yet)", "wrap"); nameTd.dir = "auto";
+    if (adminIds.has(r.id)) nameTd.appendChild(el("span", "atag", "Admin"));
+    const isOwnerView = currentUser && currentUser.uid === OWNER_UID;
+    if (isOwnerView && hiddenIds.has(r.id)) nameTd.appendChild(el("span", "atag hid", "Hidden"));
     add("Student ID", r.studentId || ""); add("School", r.school || "", "wrap"); add("Phone", r.phone || ""); add("Registered", fmt(r.createdAt));
     const act = tr.insertCell(); act.dataset.label = "";
     const eb = el("button", "sm", "Edit"); eb.type = "button"; eb.onclick = () => openEdit(r); act.appendChild(eb);
+    if (isOwnerView && r.id !== currentUser.uid) { const hb = el("button", "sm", hiddenIds.has(r.id) ? "Unhide" : "Hide"); hb.type = "button"; hb.onclick = () => toggleHide(r, hb); act.appendChild(hb); }
     if (currentUser && r.id !== currentUser.uid) { const del = el("button", "sm del", "Delete"); del.type = "button"; del.onclick = () => removeUser(r); act.appendChild(del); }
   });
 }
@@ -1836,9 +1929,19 @@ $("editForm").addEventListener("submit", async e => {
   try { await updateDoc(doc(db, "users", editing.id), { fullName, phone, school }); $("editDlg").close(); loadUsers(); }
   catch (err) { console.error(err); say($("eMsg"), adminErr(err)); }
 });
+async function toggleHide(r, btn){
+  const hide = !hiddenIds.has(r.id); btn.disabled = true;
+  try {
+    if (hide) await setDoc(doc(db, "hiddenAccounts", r.id), { hiddenAt: serverTimestamp() });
+    else await deleteDoc(doc(db, "hiddenAccounts", r.id));
+    if (hide) hiddenIds.add(r.id); else hiddenIds.delete(r.id);
+    say($("aMsg"), hide ? "Account hidden from the other admins." : "Account is visible to the other admins again.", "ok");
+  } catch (err) { console.error(err); say($("aMsg"), adminErr(err)); }
+  drawRows();
+}
 async function removeUser(r){
   if (!confirm(`Delete the account ${r.studentId}?\nThe student will lose access and can register again.`)) return;
-  try { await deleteDoc(doc(db, "users", r.id)); loadUsers(); }
+  try { await deleteDoc(doc(db, "users", r.id)); if (currentUser && currentUser.uid === OWNER_UID) deleteDoc(doc(db, "hiddenAccounts", r.id)).catch(() => {}); loadUsers(); }
   catch (err) {
     console.error(err);
     say($("aMsg"), err.code === "permission-denied" ? "This account could not be deleted. Admin accounts can only be deleted by the owner." : adminErr(err));
@@ -2556,6 +2659,160 @@ function drawCalendar(id, scroll){
   if (scroll && cur) setTimeout(() => { const r = box.querySelector(".calrow.cur"); if (r) r.scrollIntoView({ block: "center" }); }, 0);
 }
 
+// ---------- Rubrics ----------
+Object.assign(ICON, {
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  logbook: '<path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M16 2v20"/>'
+});
+const INC = "Includes all “Accomplished” criteria, plus:";
+const RB_LEVELS = [["d", "Distinguished"], ["a", "Accomplished"], ["v", "Developing"], ["p", "Pre-Novice"]];
+const rbRow = (name, w, d, a, v, p) => ({ name, w, l: { d, a, v, p } });
+
+const RB_PROTO = rbRow("Construction of a testable prototype", "50%",
+  [INC, "Prototype is directly relevant to the chosen solution (e.g., an actual water treatment step).", "If a software prototype (simulation) is used, modeling software such as Excel, LabVIEW, or a programming language is demonstrated live and can be tested."],
+  ["Students can describe design requirements chosen for this prototype. Choice of design requirements is logical and well reasoned.", "A prototype has been constructed that was suitable for testing.", "Students can demonstrate their prototype is testable or show visual proof that the prototype is testable.", "If a software prototype (simulation) was used, the selection of modeling methods is logical and justified, and students can identify the functions or relationships contained in their software prototype.", "The prototype materials are student purchased.", "Students design and construct the prototype, NOT done by other people.", "During the testing of the prototype, all Safety Rules are followed."],
+  ["A prototype or model has been constructed, some justification for the selection of design requirements and modeling approach is provided, but it is incomplete."],
+  ["No prototype or model; or no evidence that the constructed prototype or model would facilitate a test of any of the design requirements."]);
+
+const RB_TEST = rbRow("Prototype Testing", "20%",
+  [INC, "Test plan clearly connects every type of test listed to a specific design requirement, and all chosen design requirements are addressed by the test plan.", "Portfolio clearly communicates how each test in the test plan isolates what is being tested and acknowledges other interfering factors that might affect the results.", "Portfolio contains measurement methods that have quantified error described explicitly (e.g., ±0.1 Volts).", "The materials list is clear enough that a reader can replicate the work precisely."],
+  ["Portfolio contains a test plan for the prototype, which provides the scenarios to be tested and how they relate to design requirements.", "Test plan describes the tests to be conducted in a thorough and clearly understandable manner.", "Test plan supports repetition and testing by others.", "Portfolio contains a materials list with cost (includes receipts if purchased) and/or illustrations, needed to replicate the prototype or model.", "The prototype budget will not exceed 1000 LE.", "Portfolio indicates that the total materials expenditures are within the budget."],
+  ["Testing plan exists and partially describes the testing to be conducted; limited justification of why the tests were selected."],
+  ["Testing plan is missing altogether, or fails to demonstrate any understanding of why tests relate to the design requirements."]);
+
+const RB_DATA = rbRow("Data Collection and Analysis", "30%",
+  [INC, "Portfolio accurately records all data collected through the project phases.", "Portfolio is sufficiently well organized that it can be turned over to another group to replicate the prototype and tests.", "Portfolio lists at least 10 learning outcomes from their other subjects that they have transferred and applied in their Capstone. Each learning outcome should have one paragraph explaining how it was transferred to their Capstone."],
+  ["Portfolio demonstrates whether the prototype met design requirements with data from each portion of the test procedure.", "Portfolio contains analysis supported by graphs, charts and/or other visuals.", "Portfolio lists at least 5 learning outcomes from their other subjects that they have transferred and applied in their Capstone. Each learning outcome should have one paragraph explaining how it was transferred to their Capstone."],
+  ["Documentation is provided for some tests that were conducted, but some are not described.", "Analysis of the effectiveness of the design is generally described and has limited support using pictures, graphs, charts and other visuals."],
+  ["No documentation presented for test results, or results presented are not tied to the testing plan in any logical way."]);
+
+const rbPres = lastA => rbRow("Presentation", "10%",
+  ["Uses specific terminology/language.", "Speaks with appropriate loudness, speed and voice inflection.", "Uses gestures and body language.", "Demonstrates enthusiasm for the subject and interest in the evaluation.", "Produces quality visual aids and uses them effectively.", "Provides quality materials and uses handouts effectively."],
+  ["Introduces self and team (uses topic transition introductory).", "Provides an overview of the topic or agenda of key ideas.", "Clearly describes and emphasizes key ideas and knowledge.", "Restates objectives of the presentation.", "Summarizes key ideas.", lastA, "Responds to evaluator questions and comments."],
+  ["Elements are present but do not meet all of the requirements in the “Accomplished” column, or some elements are missing."],
+  ["One student monopolizes the presentation."]);
+
+const rbLog = (name, d, a, v, p) => rbRow(name, "", [d], [a], [v], [p]);
+const rbSteps = name => rbLog(name, "Participated in all steps, even when it is not part of his/her assigned role, by assisting teammates.", "Participated in the steps assigned to him/her.", "Participated in some steps.", "Did not participate.");
+const rbMeet = name => rbLog(name, "Attended all meetings and has an active role in preparing the meetings.", "Attended all meetings.", "Attended some meetings.", "Absent.");
+
+const RUBRICS = {
+  exhibition: {
+    name: "Capstone Exhibition Rubric", d: "2024–2025 · Poster, prototype and portfolio", ic: "award",
+    sub: "Capstone Exhibition Rubric, 2024–2025. The percentage on each criterion is its weight.",
+    groups: [
+      { t: "Poster", rows: [
+        rbRow("Abstract", "5%",
+          [INC, "Abstract clearly ties together the entire project from Grand Challenge to chosen solution, design requirements and prototype, testing results and conclusions.", "Abstract alone generates excitement and desire to learn more about the topic.", "Writing is professional, organized and well developed."],
+          ["Abstract is a brief description of the entire work described in the poster.", "Abstract is understandable without reading the entire poster.", "Includes: (1) purpose of the study, (2) brief statement of what was done (without minor details of the methods), (3) brief statement of major findings, and (4) major conclusions."],
+          ["Abstract present and relatively complete but not prepared according to all guidelines."], ["No abstract."]),
+        rbRow("Introduction", "10%",
+          [INC, "Moves clearly from a broad view of the Grand Challenge and research on various solutions to an increasingly narrow focus on the team’s chosen solution, design requirements, and prototype, justifying each choice.", "Provides a smooth transition from “what” choices they made and “why” they made them to the next section."],
+          ["Connection is made to Egypt’s Grand Challenges.", "Connection is made to the current semester Capstone Challenge.", "Clearly and objectively identifies the problem and summarizes prior solution attempts’ strengths and weaknesses.", "Includes design requirements for a new solution that can be tested.", "Summarizes how the team’s solution was chosen and how it addresses design requirements."],
+          ["Introduction present and relatively complete but not prepared according to all guidelines."], ["No introduction."]),
+        rbRow("Materials and Methods", "10%",
+          [INC, "The methods are clear enough to permit a reader to explain the method to another professional."],
+          ["Prototype materials lists and/or illustrations are summarized.", "Describes how the prototype was constructed.", "A summary of the methods of the test plan for the prototype includes the tests conducted and how they address design requirements."],
+          ["Materials and Methods present and relatively complete but do not address all points indicated."], ["No Methods or no Materials list."]),
+        rbRow("Results", "15%",
+          [INC, "Well-organized results that could be handed to a new team to replicate the work with high fidelity (supporting documentation in the Capstone Portfolio contains all data collected).", "The visual representation of the results alone (without the words in the Results section) leads the reader to a conclusion about the results."],
+          ["All types of prototype testing results are presented, whether positive or negative.", "Supporting documentation from the Capstone Portfolio is available to show data for tests or scenarios that were conducted for the prototype testing results.", "Includes a table or figure that is appropriate for the type of prototype test results being described."],
+          ["Results present and relatively complete but do not address all points indicated."], ["No results."]),
+        rbRow("Analysis", "20%",
+          [INC, "Analysis is clear, organized and well developed.", "It explains, questions or persuades.", "It is written to meet the needs of the intended audience."],
+          ["Discussion ties performance results (positive and negative) to the original challenge or problem being addressed and to the Grand Challenge.", "Analysis ties the prototype testing results to the design requirements.", "Analysis is supported by pictures, graphs, charts and other visuals, and prototype test results.", "Analysis is supported by scientific laws and theories and provides evidence of learning transfer of discipline learning outcomes."],
+          ["Analysis present and relatively complete but does not address all points indicated."], ["No analysis."]),
+        rbRow("Conclusions", "10%",
+          ["Conclusions drawn from prototype test results and analysis are also compared with the team’s research on other solutions’ findings."],
+          ["Conclusions are drawn from the prototype test results and analysis."],
+          ["Conclusions present and relatively complete but do not address all points indicated."], ["No conclusions."]),
+        rbRow("Recommendations", "5%",
+          ["Recommendations are practical and directed towards a future research, engineering or policy group.", "Recommendations are clearly informed by the problem and their proposed solutions."],
+          ["Recommendations for future study are provided, including specific ways the project could be improved in the future."],
+          ["Recommendations present and relatively complete but do not address all points indicated."], ["No recommendations."]),
+        rbRow("Literature Cited", "5%",
+          [INC, "At least five citations are peer-reviewed publications."],
+          ["Includes only sources cited in the poster text (at least 5 credible sources).", "Different kinds of sources (papers, books, encyclopedias, websites), not only websites.", "Includes only papers actually read by the students.", "Prepared according to the 7th edition of the American Psychological Association (APA) style guidelines."],
+          ["Literature cited present and relatively complete but does not address all points indicated."], ["No literature cited (appropriate only if no citations are used in the text)."]),
+        rbRow("Layout: title, name, affiliation, size, graphics, tables, photos, other images", "10%",
+          [INC, "Writing is clear and readable.", "The poster demonstrates brevity (focused, well synthesized and straight to the point) while targeting a professional audience.", "Visuals are well titled and labeled and tell clear stories with no other supporting text necessary."],
+          ["Text is readable from a distance of about one meter.", "Title is at the top of the poster, short, descriptive of the project and easily readable at a distance of about two meters (words about 1.5–2.5 cm tall).", "Includes presenter’s name and school’s name in a section about 20–30% smaller than the title.", "Includes grade level, semester and academic year (e.g., Grade 1, Semester 2, 2023/2024).", "Illustrations, tables, figures, photographs or diagrams have unique identification numbers and a key to identify symbols.", "Text includes references to specific graphics or pictures.", "Legends include full explanation and, where appropriate, color keys, scale, etc.", "All images are presented in appropriate layout and size relative to text.", "Uses forms that are common among STEM disciplines (e.g., notes, descriptive/narrative accounts, research reports).", "Writing uses correct grammar and spelling.", "Consistency between the font and background color."],
+          ["Elements are present but do not meet all of the requirements in the “Accomplished” column, or some elements are missing."],
+          ["No graphics, tables, photos or other images (the poster should include at least some images)."]),
+        rbPres("Reinforces the relationship between the capstone project and learning outcomes.")
+      ] },
+      { t: "Prototype", rows: [RB_PROTO] },
+      { t: "Portfolio", rows: [RB_TEST, RB_DATA] }
+    ]
+  },
+  portfolio: {
+    name: "Capstone Portfolio Rubric", d: "2020–2021 · Prototype, testing and data analysis", ic: "folder",
+    sub: "Capstone Portfolio Rubric, 2020–2021 file. The percentage on each criterion is its weight.",
+    groups: [
+      { t: "Presentation", rows: [rbPres("Reinforces/repeats benefits to the evaluator (learning outcomes).")] },
+      { t: "Prototype", rows: [RB_PROTO] },
+      { t: "Portfolio", rows: [RB_TEST, RB_DATA] }
+    ]
+  },
+  logbook: {
+    name: "Log Book Rubric", d: "Meetings, EDP steps and team work", ic: "logbook",
+    sub: "Log Book Rubric. Shows how each student’s participation is graded.",
+    groups: [
+      { t: "Log Book", rows: [
+        rbMeet("Meeting with the leaders (deputy, cap manager, cap leader, cap teachers)"),
+        rbMeet("Meeting with the team members"),
+        rbSteps("Steps of EDP"), rbSteps("Poster"), rbSteps("Portfolio"), rbSteps("Prototype"),
+        rbLog("Team work", "Works as a member of a team even when the work was individual, as long as discussion took place.", "Works as a member of the team.", "Works individually.", "Does not participate.")
+      ] }
+    ]
+  }
+};
+
+function drawRubrics(){
+  const box = $("rbList"); box.textContent = "";
+  Object.entries(RUBRICS).forEach(([k, v]) => {
+    const a = el("a", "sbtn"); a.href = "#rubrics/" + k;
+    const si = el("div", "si"); si.innerHTML = icon(v.ic, 28);
+    const t = el("div", "st2"); t.append(el("b", null, v.name), el("span", "d", v.d));
+    a.append(si, t); a.insertAdjacentHTML("beforeend", icon("right", 22)); box.appendChild(a);
+  });
+}
+function drawRubric(id){
+  const r = RUBRICS[id];
+  $("rbTitle").textContent = r.name; $("rbSub").textContent = r.sub;
+  const body = $("rbBody"), chips = $("rbChips"); body.textContent = ""; chips.textContent = "";
+  const tabs = [];
+  [["", "All levels"], ...RB_LEVELS.map(([k, n]) => [k, n])].forEach(([k, n], i) => {
+    const c = el("button", "chip", n); c.type = "button"; c.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    c.onclick = () => { chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c ? "true" : "false")); tabs.forEach(t => { if (k) t.dataset.f = k; else delete t.dataset.f; }); };
+    chips.appendChild(c);
+  });
+  r.groups.forEach(g => {
+    const sec = el("section", "rbgrp"); sec.appendChild(el("h2", "serif", g.t + (r.groups.length > 1 ? " level of proficiency" : "")));
+    const tab = el("div", "rbtab"); tab.setAttribute("role", "table"); tab.setAttribute("aria-label", g.t); tabs.push(tab);
+    const head = el("div", "rbhead"); head.setAttribute("role", "row");
+    [["Criteria"], ...RB_LEVELS.map(([, n]) => [n])].forEach(([n]) => { const h = el("div", null, n); h.setAttribute("role", "columnheader"); head.appendChild(h); });
+    tab.appendChild(head);
+    g.rows.forEach(row => {
+      const tr = el("div", "rbrow"); tr.setAttribute("role", "row");
+      const cr = el("div", "cr"); cr.setAttribute("role", "rowheader");
+      cr.appendChild(el("div", "cn", row.name));
+      if (row.w) cr.appendChild(el("span", "rbw", row.w));
+      tr.appendChild(cr);
+      RB_LEVELS.forEach(([k, n]) => {
+        const c = el("div", "lv"); c.dataset.l = k; c.setAttribute("role", "cell");
+        c.appendChild(el("span", "lb", n));
+        const ul = el("ul");
+        row.l[k].forEach(txt => { const li = el("li", txt === INC ? "inc" : null, txt); ul.appendChild(li); });
+        c.appendChild(ul); tr.appendChild(c);
+      });
+      tab.appendChild(tr);
+    });
+    sec.appendChild(tab); body.appendChild(sec);
+  });
+}
+
 // ---------- Study ----------
 Object.assign(ICON, {
   book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
@@ -2568,6 +2825,8 @@ Object.assign(ICON, {
   sigma: '<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
   cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   video: '<rect width="20" height="14" x="2" y="5" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  school: '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 10h.01"/>',
   file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
@@ -2626,27 +2885,54 @@ function channelCard(c){
   if (validLink(c.link || "")) { const a = el("a", "btn"); a.href = c.link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.append(document.createTextNode("View")); a.insertAdjacentHTML("beforeend", icon("external", 16)); row.appendChild(a); }
   d.append(cv, row); return d;
 }
+function closeInfoPops(){ document.querySelectorAll(".dpop:not(.hidden)").forEach(p => { p.classList.add("hidden"); p.parentElement.querySelector(".dinfo")?.setAttribute("aria-expanded", "false"); }); }
+document.addEventListener("click", e => { if (!e.target.closest(".dpop")) closeInfoPops(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeInfoPops(); });
 function docRow(x){
   const d = el("div", "docrow"), fi = el("div", "fi"); fi.innerHTML = icon("file", 22);
-  const n = el("div", "dn", x.name); n.dir = "auto"; d.append(fi, n);
+  const dn = el("div", "dn"), n = el("div", null, x.name); n.dir = "auto"; dn.appendChild(n);
+  if (x.school) {
+    d.classList.add("hasinfo");
+    const ib = el("button", "dinfo"); ib.type = "button"; ib.setAttribute("aria-label", "Who uploaded this file"); ib.setAttribute("aria-expanded", "false"); ib.innerHTML = icon("info", 20);
+    const pop = el("div", "dpop hidden"); pop.setAttribute("role", "status");
+    const sch = el("b", null, x.school); sch.dir = "auto"; pop.append(el("span", null, "Uploaded by school"), sch);
+    ib.addEventListener("click", e => { e.stopPropagation(); const open = pop.classList.contains("hidden"); closeInfoPops(); if (open) { pop.classList.remove("hidden"); ib.setAttribute("aria-expanded", "true"); } });
+    d.append(ib, pop);
+  }
+  d.append(fi, dn);
   const id = driveId(x.link || "");
   if (id) { const a = el("a", "btn"); a.href = driveDl(id); a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("download", ""); a.insertAdjacentHTML("beforeend", icon("download", 18)); a.append(document.createTextNode("Download")); d.appendChild(a); }
   return d;
 }
+// Search helper: ignores case, Arabic diacritics and spelling variants (أ/إ/آ, ى/ي, ة/ه)
+const normQ = t => (t || "").toString().toLowerCase().normalize("NFKD")
+  .replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
+let slData = [], slKind = "documents";
+function drawSl(){
+  const box = $("slList"), q = normQ($("slSearch").value), sc = slKind === "documents" ? $("slSchool").value : "";
+  const rows = slData.filter(x => (!sc || x.school === sc) && (!q || normQ(x.name).includes(q) || normQ(x.school).includes(q)));
+  box.textContent = "";
+  $("slCount").textContent = (q || sc) ? `${rows.length} of ${slData.length}` : `${slData.length} ${slKind === "documents" ? "file" : "channel"}${slData.length === 1 ? "" : "s"}`;
+  if (!rows.length) return box.appendChild(el("p", "empty", "Nothing matches your search."));
+  rows.forEach(x => box.appendChild(slKind === "channels" ? channelCard(x) : docRow(x)));
+}
+$("slSearch").addEventListener("input", drawSl);
+$("slSchool").addEventListener("change", drawSl);
 let slTok = 0;
 async function openStudyList(k, kind){
   const tok = ++slTok, v = SUBJECTS[k], isCh = kind === "channels";
   $("slBack").href = "#study/" + k; $("slBackTxt").textContent = v.name;
   $("slTitle").textContent = `${v.name}: ${isCh ? "Channels" : "Documents"}`;
   $("slSub").textContent = isCh ? "Open a channel on YouTube with the View button." : "Press Download to save the file to your device.";
-  const box = $("slList"); box.textContent = ""; say($("slMsg"), "", "ok"); box.appendChild(skFrag(isCh ? skChannel(2) : skDoc(4)));
+  const box = $("slList"); slKind = kind; slData = []; $("slTools").classList.add("hidden"); $("slSearch").value = ""; $("slSchool").value = ""; $("slSchool")._sync(); $("slSchoolWrap").classList.toggle("hidden", isCh); $("slSearch").placeholder = isCh ? "Search channels" : "Search by file name or school";
+  box.textContent = ""; say($("slMsg"), "", "ok"); box.appendChild(skFrag(isCh ? skChannel(2) : skDoc(4)));
   try {
     const s = await getDocs(query(collection(db, isCh ? "studyChannels" : "studyDocs"), where("subject", "==", k)));
     if (tok !== slTok) return;
     const list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
     say($("slMsg"), "", "ok"); box.textContent = "";
     if (!list.length) return box.appendChild(el("p", "empty", isCh ? "No channels have been added for this subject yet." : "No documents have been added for this subject yet."));
-    list.forEach(x => box.appendChild(isCh ? channelCard(x) : docRow(x)));
+    slData = list; $("slTools").classList.remove("hidden"); drawSl();
   } catch (err) { console.error(err); if (tok === slTok) { box.textContent = ""; say($("slMsg"), errText(err)); } }
 }
 
@@ -2679,7 +2965,7 @@ function drawStudyAdmin(){
     if (!rows.length) return box.appendChild(el("p", "empty", "Nothing added yet."));
     rows.forEach(r => {
       const d = el("div", "item"), t = el("b", null, r.name); t.dir = "auto";
-      d.append(t, el("div", "meta", (SUBJECTS[r.subject]?.name || r.subject) + " · " + fmt(r.createdAt)));
+      d.append(t, el("div", "meta", (SUBJECTS[r.subject]?.name || r.subject) + (r.school ? " · " + r.school : "") + " · " + fmt(r.createdAt)));
       const row = el("div"); row.style.marginTop = "10px";
       const x = el("button", "sm del", "Delete"); x.type = "button";
       x.onclick = async () => {
@@ -2707,13 +2993,14 @@ $("scForm").addEventListener("submit", async e => {
 });
 $("sdForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const m = $("sdMsg"), btn = e.submitter, subject = $("sdSubject").value, name = $("sdName").value.trim().replace(/\s+/g, " "), link = $("sdLink").value.trim();
+  const m = $("sdMsg"), btn = e.submitter, subject = $("sdSubject").value, name = $("sdName").value.trim().replace(/\s+/g, " "), school = (profile && profile.school) || "", link = $("sdLink").value.trim();
   if (!SUBJECTS[subject]) return say(m, "Choose a subject.");
   if (name.length < 3) return say(m, "Enter the file name (3+ characters).");
+  if (!SCHOOLS.includes(school)) return say(m, "Your account has no school set. Edit your account first.");
   if (!validLink(link) || !driveId(link)) return say(m, "Paste a Google Drive file link, for example https://drive.google.com/file/d/.../view");
   btn.disabled = true; say(m, "Saving...", "ok");
   try {
-    await addDoc(collection(db, "studyDocs"), { subject, name, link, createdAt: serverTimestamp() });
+    await addDoc(collection(db, "studyDocs"), { subject, name, school, link, createdAt: serverTimestamp() });
     $("sdForm").reset(); say(m, "Document added.", "ok"); loadStudyAdmin();
   } catch (err) { console.error(err); say(m, adminErr(err)); }
   finally { btn.disabled = false; }
