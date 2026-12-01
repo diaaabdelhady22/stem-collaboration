@@ -1058,7 +1058,7 @@ footer :focus-visible{outline-color:#fff}
     <h2 class="serif" style="font-size:1.4rem">Edit account</h2>
     <label>Student ID</label>
     <input id="eId" class="ro" readonly>
-    <div class="hint">The student ID cannot be changed. Delete the account if it was created with the wrong ID.</div>
+    <div class="hint" id="eIdHint">Only the owner can change the student ID.</div>
     <label for="eName">Full name</label>
     <input id="eName" dir="auto">
     <label for="eSchool">School</label>
@@ -1436,6 +1436,7 @@ $("regForm").addEventListener("submit", async e => {
   if (!validPhone(phone)) return say(m, "Enter a valid Egyptian phone number, for example 01012345678.");
   if (p1.length < 6) return say(m, "Password must be at least 6 characters.");
   if (p1 !== p2) return say(m, "Passwords do not match.");
+  try { if ((await getDoc(doc(db, "idAliases", id.trim().toLowerCase()))).exists()) return say(m, ERR["auth/email-already-in-use"]); } catch (_) {}
   btn.disabled = true; busy = true; say(m, "Creating your account...", "ok");
   let cred = null;
   try {
@@ -1459,7 +1460,12 @@ $("loginForm").addEventListener("submit", async e => {
   const m = $("lMsg"), btn = e.submitter, id = $("lId").value, pw = $("lPass").value;
   if (!validId(id) || !pw) return say(m, "Enter your student ID and password.");
   btn.disabled = true; say(m, "Signing in...", "ok");
-  try { await signInWithEmailAndPassword(auth, emailOf(id), pw); location.hash = ""; }
+  try {
+    // An ID the owner changed signs in through its alias (the original sign-in ID)
+    let loginId = id.trim().toLowerCase();
+    try { const al = await getDoc(doc(db, "idAliases", loginId)); if (al.exists() && al.data().loginId) loginId = al.data().loginId; } catch (_) {}
+    await signInWithEmailAndPassword(auth, emailOf(loginId), pw); location.hash = "";
+  }
   catch (err) { console.error(err); say(m, errText(err)); }
   finally { btn.disabled = false; }
 });
@@ -1915,6 +1921,11 @@ $("aReload").addEventListener("click", loadUsers);
 let editing = null;
 function openEdit(r){
   editing = r; say($("eMsg"), "", "ok");
+  const ownerEdit = currentUser && currentUser.uid === OWNER_UID;
+  $("eId").readOnly = !ownerEdit; $("eId").classList.toggle("ro", !ownerEdit);
+  $("eIdHint").textContent = ownerEdit
+    ? "As the owner you can change the student ID. The student can then sign in with the new ID (the original ID keeps working too)."
+    : "Only the owner can change the student ID.";
   $("eId").value = r.studentId || ""; $("eName").value = r.fullName || ""; $("ePhone").value = r.phone || "";
   const sel = $("eSchool");
   if (![...sel.options].some(o => o.value === r.school)) opt(sel, r.school);
@@ -1923,11 +1934,36 @@ function openEdit(r){
 $("eCancel").addEventListener("click", () => $("editDlg").close());
 $("editForm").addEventListener("submit", async e => {
   e.preventDefault();
+  const btn = e.submitter, m = $("eMsg");
   const phone = $("ePhone").value.trim(), school = $("eSchool").value, fullName = cleanName($("eName").value);
-  if (!validName(fullName)) return say($("eMsg"), "Enter three names, letters only.");
-  if (!validPhone(phone)) return say($("eMsg"), "Enter a valid Egyptian phone number, for example 01012345678.");
-  try { await updateDoc(doc(db, "users", editing.id), { fullName, phone, school }); $("editDlg").close(); loadUsers(); }
-  catch (err) { console.error(err); say($("eMsg"), adminErr(err)); }
+  const owner = currentUser && currentUser.uid === OWNER_UID;
+  const oldId = editing.studentId || "";
+  const newId = owner ? $("eId").value.trim().toLowerCase() : oldId;
+  if (owner && !validId(newId)) return say(m, "Student ID must be 3 to 30 letters or numbers, with no spaces.");
+  if (!validName(fullName)) return say(m, "Enter three names, letters only.");
+  if (!validPhone(phone)) return say(m, "Enter a valid Egyptian phone number, for example 01012345678.");
+  btn.disabled = true;
+  try {
+    if (newId === oldId) {
+      await updateDoc(doc(db, "users", editing.id), { fullName, phone, school });
+    } else {
+      // loginId = the ID the student really signs in with (never changes after registration)
+      const loginId = editing.loginId || oldId;
+      const [a, b, c] = await Promise.all([
+        getDocs(query(collection(db, "users"), where("studentId", "==", newId))),
+        getDocs(query(collection(db, "users"), where("loginId", "==", newId))),
+        getDoc(doc(db, "idAliases", newId))
+      ]);
+      if ([...a.docs, ...b.docs].some(d => d.id !== editing.id) || c.exists()) return say(m, "This student ID is already used by another account.");
+      const batch = writeBatch(db);
+      batch.update(doc(db, "users", editing.id), { fullName, phone, school, studentId: newId, loginId });
+      if (newId !== loginId) batch.set(doc(db, "idAliases", newId), { loginId, uid: editing.id });
+      if (oldId !== loginId) batch.delete(doc(db, "idAliases", oldId));   // the previous alias, if there was one
+      await batch.commit();
+    }
+    $("editDlg").close(); loadUsers();
+  } catch (err) { console.error(err); say(m, adminErr(err)); }
+  finally { btn.disabled = false; }
 });
 async function toggleHide(r, btn){
   const hide = !hiddenIds.has(r.id); btn.disabled = true;
