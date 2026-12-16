@@ -1,14 +1,62 @@
-// Offline shell for the installed app. Firebase (live data) is never cached.
-const CACHE = "stem-collab-v1";
-const SHELL = ["./", "index.html", "install.html", "logo.png", "logo-white.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", e => {
-  const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET" || u.origin !== location.origin) return;
-  if (r.mode === "navigate") {
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r).then(m => m || caches.match("index.html"))));
+const CACHE_NAME = "stem-collaboration-v1";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.png",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./logo.png",
+  "./logo-white.png",
+  "./og-image.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys
+        .filter(key => key.startsWith("stem-collaboration-") && key !== CACHE_NAME)
+        .map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME)
+            .then(cache => cache.put(request, copy))
+            .catch(error => console.error("Could not cache the app page.", error)));
+        }
+        return response;
+      }).catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+    );
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); return res; })));
+
+  event.respondWith(
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME)
+          .then(cache => cache.put(request, copy))
+          .catch(error => console.error("Could not cache an app resource.", error)));
+      }
+      return response;
+    }))
+  );
 });
