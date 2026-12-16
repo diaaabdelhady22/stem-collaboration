@@ -21,6 +21,17 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == 'XJiRPYKixehZREWjoJFVkUfMuSN2';
     }
 
+    // Student IDs are 3-30 lowercase letters, digits, _ or -
+    function validStudentId(i) {
+      return i is string && i.matches('^[a-z0-9_-]{3,30}$');
+    }
+
+    // The ID the student really signs in with (the Firebase Auth email).
+    // It only differs from studentId after the owner changed the ID.
+    function loginIdOf(d) {
+      return d.get('loginId', d.studentId);
+    }
+
     function validPhone(p) {
       return p is string && p.matches('^01[0125][0-9]{8}$');
     }
@@ -47,11 +58,40 @@ service cloud.firestore {
 
     // ---------- admins ----------
     match /admins/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      // The owner can read the whole list, so only the owner sees which accounts are admins
+      allow read: if request.auth != null && (request.auth.uid == uid || isOwner());
       allow write: if false;
     }
 
     // ---------- student accounts ----------
+    // Accounts the owner hid from the other admins' Accounts tab
+    match /hiddenAccounts/{uid} {
+      allow read: if isAdmin();
+      allow create: if isOwner()
+        && request.resource.data.keys().hasOnly(['hiddenAt'])
+        && request.resource.data.hiddenAt == request.time;
+      allow delete: if isOwner();
+      allow update: if false;
+    }
+
+    // Alias for a student ID the owner changed: new ID -> the ID used to sign in.
+    // Anyone can read ONE alias (the login screen needs it before signing in), but nobody can list them.
+    match /idAliases/{aid} {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isOwner()
+        && request.resource.data.keys().hasOnly(['loginId', 'uid'])
+        && validStudentId(aid)
+        && validStudentId(request.resource.data.loginId)
+        && request.resource.data.uid is string
+        && getAfter(/databases/$(database)/documents/users/$(request.resource.data.uid)).data.studentId == aid
+        && getAfter(/databases/$(database)/documents/users/$(request.resource.data.uid)).data.loginId == request.resource.data.loginId;
+
+      allow update: if false;
+      allow delete: if isOwner();
+    }
+
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
 
@@ -62,6 +102,7 @@ service cloud.firestore {
         && request.resource.data.studentId.size() >= 3
         && request.resource.data.studentId.size() <= 30
         && request.auth.token.email == request.resource.data.studentId + '@stem-collab.app'
+        && !exists(/databases/$(database)/documents/idAliases/$(request.resource.data.studentId))
         && validName(request.resource.data.fullName)
         && validPhone(request.resource.data.phone)
         && request.resource.data.school is string
@@ -88,6 +129,27 @@ service cloud.firestore {
         && validPhone(request.resource.data.phone)
         && request.resource.data.school is string
         && request.resource.data.school.size() <= 80;
+
+      // Owner: everything an admin can edit, plus the student ID.
+      // The sign-in ID (loginId) never changes; a changed ID gets an alias document
+      // (idAliases/{newId}) written in the same batch, so the student can sign in with the new ID.
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'phone', 'school', 'studentId', 'loginId'])
+        && validName(request.resource.data.fullName)
+        && validPhone(request.resource.data.phone)
+        && request.resource.data.school is string
+        && request.resource.data.school.size() <= 80
+        && validStudentId(request.resource.data.studentId)
+        && loginIdOf(request.resource.data) == loginIdOf(resource.data)
+        && (
+          request.resource.data.studentId == resource.data.studentId
+          || request.resource.data.studentId == loginIdOf(request.resource.data)
+          || (
+            !exists(/databases/$(database)/documents/idAliases/$(request.resource.data.studentId))
+            && getAfter(/databases/$(database)/documents/idAliases/$(request.resource.data.studentId)).data.uid == uid
+            && getAfter(/databases/$(database)/documents/idAliases/$(request.resource.data.studentId)).data.loginId == loginIdOf(request.resource.data)
+          )
+        );
 
       // Any admin can delete a student; deleting another admin's account is for the owner only
       allow delete: if isAdmin()
@@ -439,13 +501,21 @@ service cloud.firestore {
     match /studyDocs/{id} {
       allow read: if request.auth != null;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['subject', 'name', 'link', 'createdAt'])
-        && request.resource.data.keys().hasAll(['subject', 'name', 'link', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['subject', 'name', 'school', 'link', 'createdAt'])
+        && request.resource.data.keys().hasAll(['subject', 'name', 'school', 'link', 'createdAt'])
         && validSubject(request.resource.data.subject)
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 3
         && request.resource.data.name.size() <= 100
+        && request.resource.data.school is string
+        && request.resource.data.school.size() >= 1
+        && request.resource.data.school.size() <= 80
+        && request.resource.data.school == me().school
         && validStudyLink(request.resource.data.link)
+        // The document ID is the Google Drive file ID, so the same file can never be added twice
+        // (a second create on the same ID is an update, and updates are always denied).
+        && id.matches('^[A-Za-z0-9_-]{10,}$')
+        && request.resource.data.link.matches('.*(/d/|[?&]id=)' + id + '([^A-Za-z0-9_-].*)?')
         && request.resource.data.createdAt == request.time;
       allow update: if false;
       allow delete: if isAdmin();
