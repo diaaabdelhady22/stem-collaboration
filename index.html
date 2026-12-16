@@ -481,6 +481,12 @@ footer :focus-visible{outline-color:#fff}
 .chip{flex:none;font:inherit;font-size:.92rem;font-weight:500;white-space:nowrap;padding:7px 16px;border:1px solid #b9bed0;border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
 .chip:hover{background:var(--tint)}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* Underline tabs (calendar subjects, rubric levels) */
+#clChips,#rbChips{gap:28px;margin:24px 0 0;padding:0;box-shadow:inset 0 -1px 0 var(--line)}
+#clChips .chip,#rbChips .chip{padding:10px 0 11px;border:0;border-radius:0;background:none;color:var(--mute);font-size:1rem;font-weight:400}
+#clChips .chip:hover,#rbChips .chip:hover{color:var(--navy)}
+#clChips .chip[aria-pressed=true],#rbChips .chip[aria-pressed=true]{color:var(--navy);font-weight:600}
+@media(max-width:700px){#clChips,#rbChips{gap:22px;margin:18px -20px 0;padding:0 20px}}
 .calgrid{--n:6;margin-top:18px;background:#fff;border:1px solid var(--line)}
 .calrow{display:grid;grid-template-columns:120px repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--line)}
 .calrow:first-child{border-top:0}
@@ -493,9 +499,9 @@ footer :focus-visible{outline-color:#fff}
 .calrow.cur{background:var(--tint);box-shadow:inset 4px 0 0 var(--navy)}
 .calrow.cur .wk .tag{display:block}
 .c .lo{font-weight:600;font-variant-numeric:tabular-nums}
-.c .bar{display:flex;gap:2px;margin-top:7px;max-width:120px}
-.c .bar i{flex:1;height:4px;background:#dfe2ec}
-.c .bar i.on{background:var(--navy)}
+.c .lobar{display:flex;gap:2px;margin-top:7px;max-width:120px}
+.c .lobar i{flex:1;height:4px;background:#dfe2ec}
+.c .lobar i.on{background:var(--navy)}
 .calnote{margin-top:14px}
 @media(max-width:700px){
   .chips{margin:18px -20px 0;padding:0 20px 4px}
@@ -512,7 +518,7 @@ footer :focus-visible{outline-color:#fff}
   .calrow>.c:nth-child(n+4){border-top:1px solid var(--line)}
   .calgrid.one .calrow>.c:nth-child(n+4){border-top:0}
   .c::before{content:attr(data-label);display:block;font-size:.8rem;color:var(--mute);line-height:1.3;margin-bottom:1px}
-  .c .bar{max-width:none}
+  .c .lobar{max-width:none}
   .tabbar a{min-width:0;padding:0 2px}
   .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
@@ -582,6 +588,25 @@ footer :focus-visible{outline-color:#fff}
 main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
 @keyframes pageIn{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){main{animation:none!important}}
+
+/* Sliding indicator */
+.appnav .in,#clChips,#rbChips,.subtabs{position:relative}
+.ink{position:absolute;left:0;bottom:0;height:3px;background:var(--navy);pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1)}
+.tabbar>.ink{top:-1px;bottom:auto}
+.appnav a[aria-current=page],.subtabs button[aria-selected=true]{border-bottom-color:transparent}
+.appnav a,.subtabs button,.chip,.tabbar>a,.tabbar>button{transition:color .25s}
+@media(max-width:860px){.tabbar>a[aria-current=page]::before,.tabbar:has(.sheet a[aria-current=page])>button::before{content:none}}
+@media(prefers-reduced-motion:reduce){.ink{transition:none}}
+/* Term / this week */
+.term{margin-top:24px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);padding:22px 24px}
+.term h2{font-size:1.25rem}.term p{color:var(--mute);margin-top:4px}
+.wkl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:14px 0}
+.wkl li{border-left:2px solid var(--navy);padding-left:10px;line-height:1.35}
+.wkl span{display:block;font-size:.85rem;color:var(--mute)}.wkl b{color:var(--navy)}
+@media(max-width:700px){.wkl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Password toggle */
+.pw{position:relative}.pw input{padding-right:68px}
+.pw button{position:absolute;right:4px;top:4px;bottom:4px;min-width:56px;border:0;background:none;color:var(--navy);font:600 .88rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -646,6 +671,11 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
       <div><h3>Competitions</h3><p>Upcoming STEM competitions with dates, photos and full details, sorted by field such as robotics, programming and math.</p></div>
       <div><h3>Finding teammates</h3><p>Meet students across schools who share your interests, for competitions, research and capstone work.</p></div>
     </div>
+    <div class="three">
+      <div><h3>Study</h3><p>YouTube channels and study files for your subjects, in one place.</p></div>
+      <div><h3>Calendars</h3><p>A weekly study plan that shows which LO to study in each subject.</p></div>
+      <div><h3>Rubrics</h3><p>See how your work is graded, level by level, before you submit it.</p></div>
+    </div>
   </div></section>
   <section class="band white"><div class="in">
     <h2 class="serif h2s">Getting started</h2>
@@ -678,7 +708,8 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
       <label for="lId">Student ID</label>
       <input id="lId" placeholder="your student ID" autocomplete="username" autocapitalize="none" required>
       <label for="lPass">Password</label>
-      <input id="lPass" type="password" autocomplete="current-password" required>
+      <div class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" aria-controls="lPass" aria-pressed="false">Show</button></div>
+      <div class="hint">Forgot your password? <a class="link" href="https://wa.me/201070827731" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.</div>
       <button class="btn full" type="submit">Sign in</button>
       <div class="msg-line" id="lMsg" role="alert"></div>
       <p class="switch">New here? <a class="link" href="#register">Create an account</a></p>
@@ -695,10 +726,10 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
       <label for="rPhone">Phone number</label>
       <input id="rPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required>
       <label for="rPass">Password</label>
-      <input id="rPass" type="password" autocomplete="new-password" required>
+      <div class="pw"><input id="rPass" type="password" autocomplete="new-password" required><button type="button" aria-controls="rPass" aria-pressed="false">Show</button></div>
       <div class="hint">At least 6 characters. You will use it with your student ID to sign in.</div>
       <label for="rPass2">Confirm password</label>
-      <input id="rPass2" type="password" autocomplete="new-password" required>
+      <div class="pw"><input id="rPass2" type="password" autocomplete="new-password" required><button type="button" aria-controls="rPass2" aria-pressed="false">Show</button></div>
       <div class="hint">By creating an account you agree to the <a class="link" href="#terms">terms and copyright notice</a>.</div>
       <button class="btn full" type="submit">Create account</button>
       <div class="msg-line" id="rMsg" role="alert"></div>
@@ -711,6 +742,7 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
 <main id="vDash" class="in pg hidden">
   <h1 class="serif" id="dHello">Welcome</h1>
   <p class="sub" id="dSchool"></p>
+  <section class="term" id="dWeek"></section>
   <div class="grid2">
     <section class="card">
       <h2 class="serif">Announcements</h2>
@@ -885,6 +917,7 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
   <a class="back link" href="#calendars"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All calendars</a>
   <h1 class="serif" id="clTitle"></h1>
   <p class="sub" id="clSub"></p>
+  <div class="term hidden" id="clTerm"></div>
   <div class="chips" id="clChips" role="group" aria-label="Filter by subject"></div>
   <div class="calgrid" id="clGrid" role="table" aria-label="Weekly study plan"></div>
   <p class="hint calnote" id="clHint"></p>
@@ -1200,6 +1233,39 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
   </div></div>
 </footer>
 
+<script>
+// Show / hide password
+document.querySelectorAll(".pw button").forEach(b => b.addEventListener("click", () => {
+  const i = document.getElementById(b.getAttribute("aria-controls")), show = i.type === "password";
+  i.type = show ? "text" : "password"; b.textContent = show ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(show));
+}));
+// Sliding indicator under the active nav item / tab
+function slider(box, find){
+  if (!box) return;
+  const ink = document.createElement("span"); ink.className = "ink"; ink.setAttribute("aria-hidden", "true");
+  let last = null;
+  const place = (x, w) => { ink.style.transform = `translateX(${x}px)`; ink.style.width = w + "px"; };
+  const move = () => {
+    const t = find(box);
+    if (!t || !t.offsetWidth) { ink.remove(); last = null; return; }
+    const inset = box.id === "tabbar" ? t.offsetWidth * .22 : 0;
+    const x = t.offsetLeft + inset, w = t.offsetWidth - inset * 2;
+    if (!ink.isConnected) {            // first show, or the tabs were redrawn
+      ink.style.transition = "none"; place(...(last || [x, w])); box.appendChild(ink);
+      ink.offsetWidth; ink.style.transition = "";
+    }
+    place(x, w); last = [x, w];
+  };
+  new MutationObserver(move).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-current", "aria-selected", "aria-pressed", "class"] });
+  new ResizeObserver(move).observe(box);
+  document.fonts.ready.then(move);
+}
+const q = s => b => b.querySelector(s);
+slider(document.querySelector("#appnav .in"), q("a[aria-current=page]"));
+slider(document.getElementById("tabbar"), b => b.querySelector(":scope > a[aria-current=page]") || (b.querySelector(".sheet a[aria-current=page]") && b.querySelector("#tabMore")));
+["clChips", "rbChips"].forEach(id => slider(document.getElementById(id), q("[aria-pressed=true]")));
+slider(document.querySelector(".subtabs"), q("[aria-selected=true]"));
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, deleteUser }
@@ -1418,7 +1484,7 @@ function render(){
   if (view !== "vQuestion") stopQuestion();
   if (view !== "vTeam") stopTeam();
   if (inn && profile && !profile.fullName) { if (!$("nameDlg").open) $("nameDlg").showModal(); return; }
-  if (view === "vDash") { drawAccount(); loadAnnouncements(); }
+  if (view === "vDash") { drawWeek(); drawAccount(); loadAnnouncements(); }
   if (view === "vQA") startQA();
   if (view === "vQuestion") startQuestion(decodeURIComponent(hid));
   if (view === "vComps") loadComps();
@@ -2688,6 +2754,20 @@ const getCalWeek = () => {
   return w >= 1 && w <= STUDY_CAL.weeks.length ? w : 0;
 };
 
+const calOver = () => { const t = new Date(); return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) >= CAL_START + STUDY_CAL.weeks.length * 7 * 86400000; };
+const TERM_END = "The term has ended";
+const TERM_WISH = "Well done on getting through it. Best of luck with your exams and results!";
+function drawWeek(){
+  const box = $("dWeek"), cur = getCalWeek(), over = calOver();
+  box.textContent = ""; box.classList.toggle("hidden", !cur && !over);
+  if (over) return box.append(el("h2", "serif", TERM_END), el("p", null, TERM_WISH));
+  if (!cur) return;
+  const list = el("ul", "wkl");
+  STUDY_CAL.subjects.forEach((s, i) => { const li = el("li"); li.append(el("span", null, s), el("b", null, "LO " + STUDY_CAL.weeks[cur - 1][i])); list.appendChild(li); });
+  const a = el("a", "link", "Open the study calendar"); a.href = "#calendars/study";
+  box.append(el("h2", "serif", "This week: week " + cur), list, a);
+}
+
 function drawCalendars(){
   const box = $("clList"); box.textContent = "";
   Object.entries(CALENDARS).forEach(([k, v]) => {
@@ -2700,7 +2780,10 @@ function drawCalendars(){
 function drawCalendar(id, scroll){
   const cal = CALENDARS[id], D = STUDY_CAL;
   $("clTitle").textContent = cal.name; $("clSub").textContent = "Each cell shows the LO to study that week, from LO 1 to LO 8.";
-  $("clHint").textContent = "The current week updates automatically every Saturday.";
+  const over = calOver(), term = $("clTerm");
+  term.textContent = ""; term.classList.toggle("hidden", !over);
+  if (over) term.append(el("h2", "serif", TERM_END), el("p", null, TERM_WISH));
+  $("clHint").textContent = over ? "" : "The current week updates automatically every Saturday.";
   const chips = $("clChips"); chips.textContent = "";
   [["", "All subjects"], ...D.subjects.map(s => [s, s])].forEach(([v, t]) => {
     const b = el("button", "chip", t); b.type = "button"; b.setAttribute("aria-pressed", String(calSubject === v));
@@ -2720,7 +2803,7 @@ function drawCalendar(id, scroll){
     row.appendChild(b);
     idx.forEach(i => {
       const lo = w[i], c = el("div", "c"); c.setAttribute("role", "cell"); c.dataset.label = D.subjects[i];
-      const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true");
+      const bar = el("span", "lobar"); bar.setAttribute("aria-hidden", "true");
       for (let k = 1; k <= 8; k++) bar.appendChild(el("i", k <= lo ? "on" : null));
       c.append(el("span", "lo", "LO " + lo), bar); row.appendChild(c);
     });
