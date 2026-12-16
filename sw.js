@@ -1,11 +1,11 @@
-const CACHE_NAME = "stem-collaboration-v1";
+const CACHE_NAME = "stem-collaboration-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./icon.png",
+  "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-maskable-512.png",
   "./logo.png",
   "./logo-white.png",
   "./og-image.png"
