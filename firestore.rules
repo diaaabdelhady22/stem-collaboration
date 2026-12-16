@@ -6,9 +6,16 @@ service cloud.firestore {
 
     // An admin is any signed-in user who has a document at admins/{their uid}.
     // Create that document by hand in the Firebase console; the app cannot write it.
+    // a_admins/{uid}: an admin who can also see which accounts are admins.
+    function isSuperAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/a_admins/$(request.auth.uid));
+    }
+
     function isAdmin() {
       return request.auth != null
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        && (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || isSuperAdmin());
     }
 
     // The signed-in student's own profile
@@ -58,8 +65,14 @@ service cloud.firestore {
 
     // ---------- admins ----------
     match /admins/{uid} {
-      // The owner can read the whole list, so only the owner sees which accounts are admins
-      allow read: if request.auth != null && (request.auth.uid == uid || isOwner());
+      // The owner and a_admins can read the whole list
+      allow read: if request.auth != null && (request.auth.uid == uid || isOwner() || isSuperAdmin());
+      allow write: if false;
+    }
+
+    // Added by hand in the Firebase console only
+    match /a_admins/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isOwner() || isSuperAdmin());
       allow write: if false;
     }
 
@@ -154,7 +167,8 @@ service cloud.firestore {
       // Any admin can delete a student; deleting another admin's account is for the owner only
       allow delete: if isAdmin()
         && (isOwner()
-            || !exists(/databases/$(database)/documents/admins/$(uid)));
+            || (!exists(/databases/$(database)/documents/admins/$(uid))
+                && !exists(/databases/$(database)/documents/a_admins/$(uid))));
     }
 
     // ---------- announcements (posted by admins, read by everyone signed in) ----------

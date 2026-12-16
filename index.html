@@ -1479,7 +1479,7 @@ dropdown($("slSchool"), { all: "All schools" });
 dropdown($("pCat"), { all: "All categories", sp: "Search categories", none: "No category matches your search." });
 
 // ---------- State and routing ----------
-let currentUser = null, profile = null, isAdmin = false, ready = false, busy = false;
+let currentUser = null, profile = null, isAdmin = false, isSuperAdmin = false, ready = false, busy = false;
 let rows = [], anns = [], usersLoading = false, compsLoading = false;
 
 function render(){
@@ -1617,7 +1617,9 @@ onAuthStateChanged(auth, async user => {
     say($("lMsg"), "This account was removed by an administrator. Contact your school or register again.");
     return;
   }
-  try { isAdmin = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch (_) { isAdmin = false; }
+  const has = c => getDoc(doc(db, c, user.uid)).then(d => d.exists()).catch(() => false);
+  const [inAdmins, inSuper] = await Promise.all([has("admins"), has("a_admins")]);
+  isSuperAdmin = inSuper; isAdmin = inAdmins || inSuper;
   profile = snap ? snap.data() : null;
   if (!currentUser || currentUser.uid !== user.uid) { stopQA(); stopQuestion(); }
   currentUser = user; render();
@@ -2005,15 +2007,16 @@ let adminIds = new Set(), hiddenIds = new Set();
 async function loadUsers(){
   usersLoading = true; say($("aMsg"), "", "ok"); $("aCount").textContent = ""; $("aBody").innerHTML = skRows(6);
   try {
-    // Only the owner can see which accounts are admins; everyone else sees every account without the tag
+    // Only the owner and a_admins can see which accounts are admins; everyone else sees every account without the tag
     const owner = currentUser && currentUser.uid === OWNER_UID;
     // Accounts the owner hid are left out of every other admin's list
     const [snap, adm, hid] = await Promise.all([
       getDocs(query(collection(db, "users"), orderBy("createdAt", "desc"))),
-      owner ? getDocs(collection(db, "admins")).catch(err => { console.error(err); return null; }) : Promise.resolve(null),
+      owner || isSuperAdmin ? Promise.all(["admins", "a_admins"].map(c => getDocs(collection(db, c))))
+        .catch(err => { console.error(err); return null; }) : Promise.resolve(null),
       getDocs(collection(db, "hiddenAccounts")).catch(err => { if (!owner) throw err; console.error(err); return null; })
     ]);
-    adminIds = new Set(adm ? adm.docs.map(d => d.id) : []);
+    adminIds = new Set(adm ? adm.flatMap(s => s.docs.map(d => d.id)) : []);
     hiddenIds = new Set(hid ? hid.docs.map(d => d.id) : []);
     rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       .filter(r => owner || !hiddenIds.has(r.id) || (currentUser && r.id === currentUser.uid));
