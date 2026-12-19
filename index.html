@@ -625,6 +625,64 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
 /* Password toggle */
 .pw{position:relative}.pw input{padding-right:68px}
 .pw button{position:absolute;right:4px;top:4px;bottom:4px;min-width:56px;border:0;background:none;color:var(--navy);font:600 .88rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
+/* Student portfolios */
+.pf-head{display:block}
+.pf-top{display:flex;gap:20px;align-items:center}
+.pf-av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:600 1.9rem 'Source Serif 4',Georgia,serif;letter-spacing:.02em}
+.pf-av.sm{width:46px;height:46px;font-size:1.05rem}
+.pf-av{overflow:hidden}.pf-av img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pf-img{display:block;width:100%;max-width:420px;aspect-ratio:16/10;object-fit:cover;margin-top:12px;border:1px solid var(--line);cursor:zoom-in;background:var(--tint)}
+.up-prev{display:block;width:96px;height:96px;object-fit:cover;margin-top:12px;border:1px solid var(--line)}
+#pfPrev{border-radius:50%}
+#itPrev{width:160px;height:110px}
+.up-row{display:flex;gap:8px;flex-wrap:wrap}.up-row .btn{padding:8px 16px;font-size:.93rem}
+.pf-line{margin-top:10px;color:#343a56;overflow-wrap:anywhere}.pf-line b{font-weight:600;color:var(--navy)}
+.pf-info{min-width:0;flex:1}
+.pf-info h1{overflow-wrap:anywhere}
+.pf-bio{margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#343a56;max-width:44em}
+.pf-links,.pf-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px;max-width:560px}
+.pf-actions .main{grid-column:1/-1}
+.cardacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.card .cardacts .btn{margin-top:0;flex:1 1 150px}
+.pf-sec-top .sm,.pf-item .acts .sm{min-height:40px;padding:6px 16px}
+.pf-item .acts{margin-top:12px}
+.pf-links .btn,.pf-actions .btn{margin-top:0;padding:10px 16px;font-size:.95rem;width:100%}
+.pf-sec{margin-top:20px}
+.pf-sec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.pf-sec-top h2{margin-bottom:0}
+.pf-sec-top .sm{margin-right:0}
+.pf-item .acts{margin-top:10px;display:flex;gap:6px}
+.pf-item .acts .sm{margin-right:0}
+.pf-item a.link{display:inline-block;margin-top:6px;font-size:.92rem;overflow-wrap:anywhere}
+.pf-start{max-width:640px}
+.pf-start p{margin-top:8px}
+.meter{height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--navy)}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.stc{display:flex;gap:14px;align-items:flex-start}
+.stc-tx{min-width:0;flex:1}
+.stc b{font-family:'Source Serif 4',Georgia,serif;color:var(--navy);font-size:1.08rem;overflow-wrap:anywhere}
+.stc .meta{overflow-wrap:anywhere}
+.stc .ex{color:var(--mute);font-size:.93rem;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+dialog.wide{width:min(560px,94vw)}
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cf-chips .chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.cf-add{display:flex;gap:8px;margin-top:10px}.cf-add .btn{padding:9px 18px;flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:22px}
+.chk input{width:auto;margin-top:6px;flex:none}
+.chk .hint{display:block;font-weight:400}
+@media(min-width:701px){.pf-links,.pf-actions{display:flex;flex-wrap:wrap;max-width:none}.pf-links .btn,.pf-actions .btn{width:auto;min-width:130px}}
+@media(max-width:700px){
+  .pf-top{gap:14px}.pf-av{width:72px;height:72px;font-size:1.6rem}
+  .pf-head h1{font-size:1.45rem}
+  .pf-head{padding:18px}.pf-sec{padding:18px;margin-top:14px}
+  .stgrid{grid-template-columns:1fr}.stc{padding:14px}
+  .pf-actions .btn,.pf-links .btn{min-height:46px}
+  .tools input,.tools select{width:100%}
+  dialog.wide .row{position:sticky;bottom:-20px;background:#fff;margin:14px -2px -2px;padding:12px 2px 2px;border-top:1px solid var(--line)}
+  dialog.wide .msg-line{min-height:0}
+}
+@media print{header,.appnav,.tabbar,footer,.noprint,dialog,#pfBack{display:none!important}body{background:#fff}.pg{padding:0}.card{break-inside:avoid;border-color:#bbb}}
+
 </style>
 </head>
 <body>
@@ -647,6 +705,8 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
   <a href="#calendars" data-v="vCalendars">Calendars</a>
   <a href="#rubrics" data-v="vRubrics">Rubrics</a>
   <a href="#qa" data-v="vQA">Q&amp;A</a>
+  <a href="#students" data-v="vStudents">Students</a>
+  <a href="#profile" data-v="vProfile">My profile</a>
   <a href="#admin" data-v="vAdmin" id="navAdmin" class="hidden">Admin</a>
 </div></nav>
 
@@ -658,6 +718,8 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
   <a href="#qa" data-v="vQA"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Q&amp;A</span></a>
   <button type="button" id="tabMore" aria-expanded="false" aria-controls="moreSheet"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
   <div class="sheet" id="moreSheet" hidden>
+    <a href="#students" data-v="vStudents"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Students</span></a>
+    <a href="#profile" data-v="vProfile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My profile</span></a>
     <a href="#calendars" data-v="vCalendars"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendars</span></a>
     <a href="#rubrics" data-v="vRubrics"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Rubrics</span></a>
     <a href="#admin" data-v="vAdmin" id="tabAdmin" class="hidden"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin</span></a>
@@ -769,6 +831,11 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
     </section>
     <aside>
       <div class="card">
+        <h2 class="serif">Your portfolio</h2>
+        <p>Your interests, skills, projects, competitions and certificates in one profile.</p>
+        <div class="cardacts"><a class="btn" href="#profile">Open my portfolio</a><a class="btn plain" href="#students">Browse students</a></div>
+      </div>
+      <div class="card">
         <h2 class="serif">Q&amp;A</h2>
         <p>Ask a question, or help another student by answering one. Add a photo or a link when it helps.</p>
         <a class="btn" href="#qa">Open Q&amp;A</a>
@@ -818,6 +885,29 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
       <div id="qdAnswers"></div>
     </section>
   </div>
+</main>
+
+<!-- Students directory -->
+<main id="vStudents" class="in pg hidden">
+  <h1 class="serif">Students</h1>
+  <p class="sub">Portfolios of STEM students from every school. Open one to see their projects, competitions and skills.</p>
+  <div class="tools">
+    <input id="stSearch" type="search" placeholder="Search by name or interest" aria-label="Search students">
+    <select id="stSchool" aria-label="School"><option value="">All schools</option></select>
+    <span class="count" id="stCount"></span>
+  </div>
+  <div class="msg-line" id="stMsg" role="alert" style="margin-top:0"></div>
+  <div id="stSkel" class="stgrid hidden" role="status" aria-label="Loading" aria-busy="true"></div>
+  <div class="stgrid" id="stList"></div>
+  <p class="empty hidden" id="stEmpty"></p>
+</main>
+
+<!-- A student's portfolio (your own, or another student's) -->
+<main id="vProfile" class="in pg hidden">
+  <a class="back link" id="pfBack" href="#"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span id="pfBackTx">Dashboard</span></a>
+  <div class="msg-line" id="pfMsg" role="alert" style="margin-top:0"></div>
+  <div id="pfSkel" class="hidden" role="status" aria-label="Loading" aria-busy="true"></div>
+  <div id="pfBody" class="hidden"></div>
 </main>
 
 <!-- Competitions -->
@@ -1199,6 +1289,57 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
   </form>
 </dialog>
 
+<dialog id="pfDlg" class="wide">
+  <form id="pfForm" novalidate>
+    <h2 class="serif" style="font-size:1.4rem">Edit portfolio</h2>
+    <div class="hint">Your name and school come from your account. Your phone number and student ID are never shown.</div>
+    <label>Profile photo (optional)</label>
+    <div class="up-row"><button class="btn plain" type="button" id="pfPhotoBtn">Choose a photo</button><button class="btn plain hidden" type="button" id="pfPhotoDel">Remove photo</button></div>
+    <input id="pfFile" type="file" accept="image/*" class="hidden">
+    <img id="pfPrev" class="up-prev hidden" alt="Profile photo preview">
+    <label for="pfGrade">Grade</label>
+    <select id="pfGrade"><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="alumni">Alumni</option></select>
+    <label for="pfBio">About you</label>
+    <textarea id="pfBio" rows="4" maxlength="500" dir="auto" style="resize:vertical" placeholder="Who you are, what you love building, what you want to do next."></textarea>
+    <label for="pfInterests">Interests</label>
+    <input id="pfInterests" dir="auto" maxlength="300" placeholder="Robotics, AI, Biology">
+    <div class="hint">Separate them with commas. Up to 12.</div>
+    <label for="pfSkills">Skills</label>
+    <input id="pfSkills" dir="auto" maxlength="500" placeholder="Python, Arduino, 3D design">
+    <div class="hint">Separate them with commas. Up to 20.</div>
+    <label for="pfGit">GitHub profile (optional)</label>
+    <input id="pfGit" type="url" inputmode="url" maxlength="200" placeholder="https://github.com/username">
+    <label for="pfLin">LinkedIn profile (optional)</label>
+    <input id="pfLin" type="url" inputmode="url" maxlength="200" placeholder="https://www.linkedin.com/in/username">
+    <label class="chk"><input type="checkbox" id="pfVis"><span>Show my portfolio to other STEM students<span class="hint">Off by default. Only signed-in students of this platform can see it, and you can turn it off at any time.</span></span></label>
+    <div class="msg-line" id="pdMsg" role="alert"></div>
+    <div class="row"><button class="btn plain" type="button" id="pdCancel">Cancel</button><button class="btn" type="submit" id="pdSave">Save portfolio</button></div>
+  </form>
+</dialog>
+
+<dialog id="itDlg" class="wide">
+  <form id="itForm" novalidate>
+    <h2 class="serif" style="font-size:1.4rem" id="itHead"></h2>
+    <label for="itTitle" id="itTitleLb"></label>
+    <input id="itTitle" maxlength="100" dir="auto">
+    <label for="itSub" id="itSubLb"></label>
+    <input id="itSub" maxlength="100" dir="auto">
+    <label for="itYear">Year</label>
+    <select id="itYear"></select>
+    <label for="itDesc" id="itDescLb"></label>
+    <textarea id="itDesc" rows="4" maxlength="600" dir="auto" style="resize:vertical"></textarea>
+    <label for="itLink">Link (optional)</label>
+    <input id="itLink" type="url" inputmode="url" maxlength="300" placeholder="https://">
+    <div class="hint">A project page, a photo album, or the certificate itself.</div>
+    <label>Photo (optional)</label>
+    <div class="up-row"><button class="btn plain" type="button" id="itPhotoBtn">Choose a photo</button><button class="btn plain hidden" type="button" id="itPhotoDel">Remove photo</button></div>
+    <input id="itFile" type="file" accept="image/*" class="hidden">
+    <img id="itPrev" class="up-prev hidden" alt="Photo preview">
+    <div class="msg-line" id="itMsg" role="alert"></div>
+    <div class="row"><button class="btn plain" type="button" id="itCancel">Cancel</button><button class="btn" type="submit" id="itSave">Save</button></div>
+  </form>
+</dialog>
+
 <dialog id="imgDlg" class="lb"><img id="lbImg" alt="Photo"></dialog>
 
 <template id="tplComposer">
@@ -1238,6 +1379,8 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
         <li class="f-in hidden"><a href="#">Dashboard</a></li>
         <li class="f-in hidden"><a href="#competitions">Competitions</a></li>
         <li class="f-in hidden"><a href="#qa">Q&amp;A</a></li>
+        <li class="f-in hidden"><a href="#students">Students</a></li>
+        <li class="f-in hidden"><a href="#profile">My profile</a></li>
         <li><a href="#terms">Terms &amp; copyright</a></li>
       </ul>
     </nav>
@@ -1488,8 +1631,8 @@ function render(){
   let view;
   if (h === "terms") view = "vTerms";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
-  else view = (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
+  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
@@ -1500,7 +1643,7 @@ function render(){
   document.body.dataset.view = view;
   $("navAdmin").classList.toggle("hidden", !isAdmin);
   $("tabAdmin").classList.toggle("hidden", !isAdmin);
-  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view === "vProfile" ? ((h0 === "student" && hid && decodeURIComponent(hid) !== currentUser.uid) ? "vStudents" : "vProfile") : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("whoId").textContent = inn && profile ? (profile.fullName || profile.studentId) : "";
   $("navSignin").classList.toggle("hidden", inn || view === "vAuth");
   $("whoId").classList.toggle("hidden", !inn);
@@ -1516,6 +1659,8 @@ function render(){
   if (view === "vQA") startQA();
   if (view === "vQuestion") startQuestion(decodeURIComponent(hid));
   if (view === "vComps") loadComps();
+  if (view === "vStudents") loadDirectory();
+  if (view === "vProfile") openProfile(h0 === "student" ? decodeURIComponent(hid) : currentUser.uid);
   if (view === "vStudy") drawSubjects();
   if (view === "vSubject") drawSubject(hid);
   if (view === "vStudyList") openStudyList(hid, h2);
@@ -2108,7 +2253,7 @@ async function toggleHide(r, btn){
 }
 async function removeUser(r){
   if (!confirm(`Delete the account ${r.studentId}?\nThe student will lose access and can register again.`)) return;
-  try { await deleteDoc(doc(db, "users", r.id)); if (currentUser && currentUser.uid === OWNER_UID) deleteDoc(doc(db, "hiddenAccounts", r.id)).catch(() => {}); loadUsers(); }
+  try { await deleteDoc(doc(db, "users", r.id)); purgePortfolio(r.id).catch(() => {}); if (currentUser && currentUser.uid === OWNER_UID) deleteDoc(doc(db, "hiddenAccounts", r.id)).catch(() => {}); loadUsers(); }
   catch (err) {
     console.error(err);
     say($("aMsg"), err.code === "permission-denied" ? "This account could not be deleted. Admin accounts can only be deleted by the owner." : adminErr(err));
@@ -3203,6 +3348,294 @@ $("sdForm").addEventListener("submit", async e => {
 });
 
 drawKCats(); drawKImgs(); drawKMode();
+
+// ======================================================================
+// Student portfolios: profile, skills, projects, competitions, certificates
+// ======================================================================
+const GRADES = { "10": "Grade 10", "11": "Grade 11", "12": "Grade 12", alumni: "Alumni" };
+const ITYPES = {
+  project:     { plural: "Projects", add: "Add project", edit: "Edit project", titleLb: "Project name", subLb: "Your role (optional)", subPh: "e.g. Team leader, Programmer", descLb: "What did you build or learn? (optional)", empty: "No projects yet. Add the first thing you built." },
+  competition: { plural: "Competitions & awards", add: "Add competition", edit: "Edit competition", titleLb: "Competition name", subLb: "Result or award", subPh: "e.g. 1st place, Finalist, Participant", descLb: "Details (optional)", empty: "No competitions yet." },
+  certificate: { plural: "Certificates & achievements", add: "Add certificate", edit: "Edit certificate", titleLb: "Certificate or achievement", subLb: "Issued by", subPh: "e.g. Coursera, my school", descLb: "Details (optional)", empty: "No certificates yet." }
+};
+const MAX_ITEMS = 15;
+const normUrl = u => { u = (u || "").trim(); if (!u) return ""; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u.replace(/^http:\/\//i, "https://"); };
+const safeUrl = u => /^https?:\/\/\S+$/i.test(u || "") ? u : "";
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return "link"; } };
+const initials = n => ((n || "?").trim().split(/\s+/).slice(0, 2).map(w => [...w][0] || "").join("") || "?").toUpperCase();
+const ms = t => (t && t.toMillis ? t.toMillis() : 0);
+
+let pfUid = null, pfData = null, pfItems = [], pfToken = 0, pfEditing = null, pfType = null;
+let dirAll = [], dirToken = 0;
+
+// "Robotics, AI, Biology" -> ["Robotics","AI","Biology"] (no repeats, trimmed)
+function splitList(text, max, maxLen) {
+  const out = [];
+  text.split(/[,،\n]/).map(x => x.trim().replace(/\s+/g, " ").slice(0, maxLen)).filter(Boolean).forEach(x => { if (!out.some(y => y.toLowerCase() === x.toLowerCase())) out.push(x); });
+  return out.slice(0, max);
+}
+function avatar(name, photo, cls) {
+  const a = el("div", "pf-av" + (cls ? " " + cls : "")); a.setAttribute("aria-hidden", "true");
+  if (/^data:image\/jpeg;base64,/.test(photo || "")) { const i = document.createElement("img"); i.src = photo; i.alt = ""; a.append(i); }
+  else a.textContent = initials(name);
+  return a;
+}
+
+// Directory filters
+SCHOOLS.forEach(s => opt($("stSchool"), s));
+dropdown($("stSchool"), { all: "All schools" });
+$("stSearch").addEventListener("input", drawDirectory);
+$("stSchool").addEventListener("change", drawDirectory);
+
+async function loadDirectory() {
+  const tok = ++dirToken;
+  skPut($("stSkel"), skRepeat(() => `<div class="qcard" aria-hidden="true" style="pointer-events:none">${skL("50%")}${skL("35%", "s")}${skL("85%")}</div>`, 6));
+  skShow("stSkel", true); $("stList").textContent = ""; $("stEmpty").classList.add("hidden");
+  try {
+    const s = await getDocs(query(collection(db, "portfolios"), where("visible", "==", true), limit(300)));
+    if (tok !== dirToken) return;
+    dirAll = s.docs.map(d => ({ uid: d.id, ...d.data() })).sort((a, b) => ms(b.updatedAt) - ms(a.updatedAt));
+    say($("stMsg"), "", "ok");
+  } catch (err) { if (tok !== dirToken) return; console.error(err); say($("stMsg"), errText(err)); }
+  skShow("stSkel", false); drawDirectory();
+}
+
+function drawDirectory() {
+  const box = $("stList"), q = $("stSearch").value.trim().toLowerCase(), sc = $("stSchool").value;
+  const list = dirAll.filter(p => (!q || (p.name || "").toLowerCase().includes(q) || (p.interests || []).some(x => x.toLowerCase().includes(q))) && (!sc || p.school === sc));
+  box.textContent = "";
+  $("stCount").textContent = dirAll.length ? `${list.length} of ${dirAll.length} students` : "";
+  const em = $("stEmpty");
+  em.classList.toggle("hidden", list.length > 0);
+  em.textContent = dirAll.length ? "No student matches your search." : "No portfolios are shared yet. Build yours and turn on sharing to be the first.";
+  list.forEach(p => {
+    const a = el("a", "qcard stc"); a.href = "#student/" + encodeURIComponent(p.uid);
+    const av = avatar(p.name, p.photo, "sm");
+    const tx = el("div", "stc-tx");
+    const n = el("b", null, p.name + (currentUser && p.uid === currentUser.uid ? " (you)" : "")); n.dir = "auto";
+    tx.append(n, el("div", "meta", `${p.school} · ${GRADES[p.grade] || ""}`));
+    if ((p.interests || []).length) { const t = el("div", "meta", p.interests.slice(0, 4).join(", ")); t.dir = "auto"; tx.append(t); }
+    if (p.bio) { const b = el("div", "ex", p.bio); b.dir = "auto"; tx.append(b); }
+    a.append(av, tx); box.append(a);
+  });
+}
+
+async function openProfile(uid) {
+  const tok = ++pfToken, mine = uid === currentUser.uid;
+  pfUid = uid; pfData = null; pfItems = [];
+  $("pfBackTx").textContent = mine ? "Dashboard" : "All students";
+  $("pfBack").setAttribute("href", mine ? "#" : "#students");
+  say($("pfMsg"), "", "ok"); skShow("pfBody", false);
+  skPut($("pfSkel"), `<div class="card" aria-hidden="true">${skL("35%", "h")}${skL("50%")}${skL("90%")}${skL("70%")}</div><div class="card" aria-hidden="true">${skL("25%", "t")}${skL("100%")}${skL("80%")}</div>`);
+  skShow("pfSkel", true);
+  try {
+    const ps = await getDoc(doc(db, "portfolios", uid));
+    if (tok !== pfToken) return;
+    pfData = ps.exists() ? ps.data() : null;
+    if (pfData) {
+      const is = await getDocs(query(collection(db, "portfolios", uid, "items"), limit(60)));
+      if (tok !== pfToken) return;
+      pfItems = is.docs.map(d => ({ id: d.id, ...d.data() }));
+    }
+  } catch (err) {
+    if (tok !== pfToken) return;
+    console.error(err); skShow("pfSkel", false);
+    say($("pfMsg"), !mine && err.code === "permission-denied" ? "This portfolio is private or does not exist." : errText(err));
+    return;
+  }
+  skShow("pfSkel", false); skShow("pfBody", true);
+  drawProfile();
+  // Keep the copied name and school in step with the account (an admin may have edited them)
+  if (mine && pfData && profile && (pfData.name !== profile.fullName || pfData.school !== profile.school)) {
+    updateDoc(doc(db, "portfolios", uid), { name: profile.fullName, school: profile.school, updatedAt: serverTimestamp() })
+      .then(() => { if (tok === pfToken && pfData) { pfData.name = profile.fullName; pfData.school = profile.school; drawProfile(); } }).catch(() => {});
+  }
+}
+
+function drawProfile() {
+  const box = $("pfBody"); box.textContent = "";
+  const mine = pfUid === currentUser.uid;
+  if (!pfData) {
+    if (!mine) { box.append(el("p", "empty", "This student has no portfolio yet.")); return; }
+    const c = el("section", "card pf-start");
+    c.append(el("h1", "serif", "Build your portfolio"));
+    c.append(el("p", null, "Keep your interests, skills, projects, competitions and certificates in one place. Add to it every year, show it to other STEM students, and use it when you apply for opportunities."));
+    const b = el("button", "btn", "Create my portfolio"); b.type = "button"; b.addEventListener("click", openProfDlg);
+    c.append(b); box.append(c); return;
+  }
+  const d = pfData, isAdm = isAdmin && !mine;
+
+  // Header
+  const head = el("section", "card pf-head");
+  const av = avatar(d.name, d.photo);
+  const info = el("div", "pf-info");
+  const h = el("h1", "serif", d.name); h.dir = "auto";
+  const top = el("div", "pf-top"), who = el("div", "pf-info");
+  who.append(h, el("p", "sub", `${d.school} · ${GRADES[d.grade] || ""}`)); top.append(av, who);
+  if ((d.interests || []).length) { const t = el("p", "pf-line"); t.dir = "auto"; t.append(el("b", null, "Interests: "), document.createTextNode(d.interests.join(", "))); info.append(t); }
+  if (d.bio) { const p = el("p", "pf-bio", d.bio); p.dir = "auto"; info.append(p); }
+  const links = el("div", "pf-links");
+  [["GitHub", d.github], ["LinkedIn", d.linkedin]].forEach(([label, url]) => {
+    if (!safeUrl(url)) return;
+    const a = el("a", "btn plain", label); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a);
+  });
+  if (links.children.length) info.append(links);
+  if (mine) info.append(el("p", "hint noprint", d.visible ? "Visible to all signed-in STEM students." : "Private: only you can see this portfolio. Turn on sharing in Edit portfolio."));
+  const acts = el("div", "pf-actions noprint");
+  if (mine) {
+    const e = el("button", "btn main", "Edit portfolio"); e.type = "button"; e.addEventListener("click", openProfDlg); acts.append(e);
+    if (d.visible) { const c = el("button", "btn plain", "Copy link"); c.type = "button"; c.addEventListener("click", copyProfileLink); acts.append(c); }
+  }
+  const pr = el("button", "btn plain", "Print / PDF"); pr.type = "button"; pr.addEventListener("click", () => window.print()); acts.append(pr);
+  if (isAdm) { const r = el("button", "btn plain", "Remove portfolio"); r.type = "button"; r.addEventListener("click", removePortfolio); acts.append(r); }
+  info.append(acts);
+  head.append(top, info); box.append(head);
+
+  // Skills
+  const sk = el("section", "card pf-sec"); sk.append(el("h2", "serif", "Skills"));
+  if ((d.skills || []).length) { const t = el("p", "pf-line", d.skills.join(", ")); t.dir = "auto"; sk.append(t); }
+  else sk.append(el("p", "empty", mine ? "No skills yet. Add them in Edit portfolio." : "No skills listed."));
+  box.append(sk);
+
+  ["project", "competition", "certificate"].forEach(t => box.append(itemSection(t, mine, isAdm)));
+}
+
+function itemSection(type, mine, isAdm) {
+  const T = ITYPES[type], sec = el("section", "card pf-sec"), top = el("div", "pf-sec-top");
+  top.append(el("h2", "serif", T.plural));
+  const list = pfItems.filter(i => i.type === type).sort((a, b) => (b.year - a.year) || (ms(b.createdAt) - ms(a.createdAt)));
+  if (mine) {
+    const add = el("button", "sm noprint", "+ Add"); add.type = "button"; add.setAttribute("aria-label", T.add);
+    if (list.length >= MAX_ITEMS) { add.disabled = true; add.title = `You can add up to ${MAX_ITEMS}.`; }
+    add.addEventListener("click", () => openItemDlg(type, null)); top.append(add);
+  }
+  sec.append(top);
+  if (!list.length) sec.append(el("p", "empty", mine ? T.empty : "Nothing added yet."));
+  list.forEach(it => {
+    const row = el("div", "item pf-item");
+    const t = el("b", null, it.title); t.dir = "auto"; row.append(t);
+    const meta = el("div", "meta", [it.sub, it.year].filter(Boolean).join(" · ")); meta.dir = "auto"; row.append(meta);
+    if (it.desc) { const p = el("p", "body", it.desc); p.dir = "auto"; row.append(p); }
+    if (/^data:image\/jpeg;base64,/.test(it.image || "")) { const im = document.createElement("img"); im.className = "pf-img"; im.src = it.image; im.alt = it.title; im.addEventListener("click", () => { $("lbImg").src = it.image; $("imgDlg").showModal(); }); row.append(im); }
+    if (safeUrl(it.link)) { const a = el("a", "link", "Open " + hostOf(it.link)); a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer"; row.append(a); }
+    if (mine || isAdm) {
+      const ac = el("div", "acts noprint");
+      if (mine) { const e = el("button", "sm", "Edit"); e.type = "button"; e.addEventListener("click", () => openItemDlg(type, it)); ac.append(e); }
+      const x = el("button", "sm del", "Delete"); x.type = "button"; x.addEventListener("click", () => removeItem(it)); ac.append(x);
+      row.append(ac);
+    }
+    sec.append(row);
+  });
+  return sec;
+}
+
+// ---------- Edit the profile ----------
+function openProfDlg() {
+  const d = pfData;
+  $("pfGrade").value = d ? d.grade : "10";
+  $("pfBio").value = d ? d.bio : "";
+  $("pfInterests").value = d ? d.interests.join(", ") : ""; $("pfSkills").value = d ? d.skills.join(", ") : "";
+  setPfPhoto(d && d.photo ? d.photo : "");
+  $("pfGit").value = d ? d.github : ""; $("pfLin").value = d ? d.linkedin : "";
+  $("pfVis").checked = d ? d.visible : false;
+  say($("pdMsg"), "", "ok"); $("pfDlg").showModal();
+}
+let pfPhoto = "", itImage = "";
+function setPfPhoto(v) { pfPhoto = v; $("pfPrev").classList.toggle("hidden", !v); if (v) $("pfPrev").src = v; else $("pfPrev").removeAttribute("src"); $("pfPhotoDel").classList.toggle("hidden", !v); }
+$("pfPhotoBtn").addEventListener("click", () => $("pfFile").click());
+$("pfPhotoDel").addEventListener("click", () => setPfPhoto(""));
+$("pfFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/^image\//.test(f.type)) return say($("pdMsg"), "Choose an image file.");
+  try { setPfPhoto(await packImage(f, 400, 90000)); say($("pdMsg"), "", "ok"); } catch (_) { say($("pdMsg"), "This photo could not be used. Try another one."); }
+});
+$("pdCancel").addEventListener("click", () => $("pfDlg").close());
+$("pfForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("pdMsg"), btn = $("pdSave");
+  const git = normUrl($("pfGit").value).split(/[?#]/)[0], lin = normUrl($("pfLin").value).split(/[?#]/)[0];
+  if (git && !/^https:\/\/(www\.)?github\.com\/[A-Za-z0-9._\/-]+$/.test(git)) return say(m, "Enter your GitHub profile link, for example https://github.com/username.");
+  if (lin && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/[A-Za-z0-9._%\/-]+$/.test(lin)) return say(m, "Enter your LinkedIn profile link, for example https://www.linkedin.com/in/username.");
+  const data = {
+    name: profile.fullName, school: profile.school, grade: $("pfGrade").value, bio: $("pfBio").value.trim(),
+    photo: pfPhoto, interests: splitList($("pfInterests").value, 12, 30), skills: splitList($("pfSkills").value, 20, 30), github: git, linkedin: lin, visible: $("pfVis").checked,
+    updatedAt: serverTimestamp()
+  };
+  btn.disabled = true; say(m, "Saving...", "ok");
+  try {
+    const ref = doc(db, "portfolios", currentUser.uid);
+    if (pfData) await updateDoc(ref, data); else await setDoc(ref, { ...data, createdAt: serverTimestamp() });
+    $("pfDlg").close(); openProfile(currentUser.uid);
+  } catch (err) { console.error(err); say(m, errText(err)); }
+  finally { btn.disabled = false; }
+});
+
+async function copyProfileLink() {
+  const url = location.href.split("#")[0] + "#student/" + encodeURIComponent(currentUser.uid);
+  try { await navigator.clipboard.writeText(url); say($("pfMsg"), "Link copied. Only signed-in STEM students can open it, and only while your portfolio is visible.", "ok"); }
+  catch (_) { prompt("Copy this link:", url); }
+}
+
+// ---------- Projects, competitions, certificates ----------
+const yearNow = new Date().getFullYear();
+for (let y = yearNow + 1; y >= 2015; y--) opt($("itYear"), String(y));
+function openItemDlg(type, it) {
+  const T = ITYPES[type]; pfType = type; pfEditing = it;
+  $("itHead").textContent = it ? T.edit : T.add;
+  $("itTitleLb").textContent = T.titleLb; $("itSubLb").textContent = T.subLb; $("itDescLb").textContent = T.descLb;
+  $("itSub").placeholder = T.subPh;
+  $("itTitle").value = it ? it.title : ""; $("itSub").value = it ? it.sub : "";
+  $("itYear").value = String(it ? it.year : yearNow);
+  $("itDesc").value = it ? it.desc : ""; $("itLink").value = it ? it.link : "";
+  setItImage(it && it.image ? it.image : "");
+  say($("itMsg"), "", "ok"); $("itDlg").showModal();
+}
+function setItImage(v) { itImage = v; $("itPrev").classList.toggle("hidden", !v); if (v) $("itPrev").src = v; else $("itPrev").removeAttribute("src"); $("itPhotoDel").classList.toggle("hidden", !v); }
+$("itPhotoBtn").addEventListener("click", () => $("itFile").click());
+$("itPhotoDel").addEventListener("click", () => setItImage(""));
+$("itFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/^image\//.test(f.type)) return say($("itMsg"), "Choose an image file.");
+  try { setItImage(await packImage(f, 1280, 250000)); say($("itMsg"), "", "ok"); } catch (_) { say($("itMsg"), "This photo could not be used. Try another one."); }
+});
+$("itCancel").addEventListener("click", () => $("itDlg").close());
+$("itForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("itMsg"), btn = $("itSave"), type = pfType;
+  const title = $("itTitle").value.trim().replace(/\s+/g, " "), link = normUrl($("itLink").value);
+  if (title.length < 3) return say(m, "Enter a name of at least 3 characters.");
+  if (link && !validLink(link)) return say(m, "Enter a valid link starting with https://.");
+  let id = pfEditing ? pfEditing.id : null;
+  if (!id) {
+    const used = new Set(pfItems.map(i => i.id));
+    for (let n = 0; n < MAX_ITEMS; n++) if (!used.has(`${type}_${n}`)) { id = `${type}_${n}`; break; }
+    if (!id) return say(m, `You can add up to ${MAX_ITEMS} in this section. Delete one first.`);
+  }
+  const data = { type, title, sub: $("itSub").value.trim(), desc: $("itDesc").value.trim(), link, image: itImage, year: parseInt($("itYear").value, 10), createdAt: pfEditing ? pfEditing.createdAt : serverTimestamp() };
+  btn.disabled = true; say(m, "Saving...", "ok");
+  try {
+    await setDoc(doc(db, "portfolios", currentUser.uid, "items", id), data);
+    $("itDlg").close(); openProfile(currentUser.uid);
+  } catch (err) { console.error(err); say(m, errText(err)); }
+  finally { btn.disabled = false; }
+});
+async function removeItem(it) {
+  if (!confirm(`Delete "${it.title}"?`)) return;
+  try { await deleteDoc(doc(db, "portfolios", pfUid, "items", it.id)); openProfile(pfUid); }
+  catch (err) { console.error(err); say($("pfMsg"), errText(err)); }
+}
+
+// ---------- Removing a portfolio ----------
+async function purgePortfolio(uid) {
+  const s = await getDocs(collection(db, "portfolios", uid, "items"));
+  await Promise.all(s.docs.map(d => deleteDoc(d.ref)));
+  await deleteDoc(doc(db, "portfolios", uid));
+}
+async function removePortfolio() {
+  if (!confirm("Remove this portfolio completely? The student can create a new one.")) return;
+  try { await purgePortfolio(pfUid); location.hash = "#students"; }
+  catch (err) { console.error(err); say($("pfMsg"), adminErr(err)); }
+}
 </script>
 <script>
 (() => {

@@ -535,6 +535,86 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- student portfolios ----------
+    // portfolios/{uid}: the student's public profile (one document per student).
+    // The name and school are copied from users/{uid} (other students cannot read that document),
+    // and the rules check the copy is true. Phone number and student ID are never stored here.
+    // A portfolio is visible to other signed-in students only while 'visible' is true.
+    function validPortfolio(d) {
+      return d.keys().hasOnly(['name', 'school', 'grade', 'bio', 'photo', 'interests', 'skills', 'github', 'linkedin', 'visible', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'school', 'grade', 'bio', 'interests', 'skills', 'github', 'linkedin', 'visible', 'createdAt', 'updatedAt'])
+        && d.name == me().fullName
+        && d.school == me().school
+        && d.grade in ['10', '11', '12', 'alumni']
+        && d.bio is string && d.bio.size() <= 500
+        && d.interests is list && d.interests.size() <= 12
+        && d.skills is list && d.skills.size() <= 20
+        && d.github is string && d.github.size() <= 200
+        && (d.github == '' || d.github.matches('^https://(www\\.)?github\\.com/[A-Za-z0-9._/-]+$'))
+        && d.linkedin is string && d.linkedin.size() <= 200
+        && (d.linkedin == '' || d.linkedin.matches('^https://([a-z]{2,3}\\.)?linkedin\\.com/[A-Za-z0-9._%/-]+$'))
+        && (!('photo' in d) || (d.photo is string && d.photo.size() <= 100000
+            && (d.photo == '' || d.photo.matches('data:image/jpeg;base64,.*'))))
+        && d.visible is bool
+        && d.updatedAt == request.time;
+    }
+
+    // One item = a project, a competition result or a certificate.
+    // The document ID is <type>_<0-14>, so a student can have at most 15 of each type.
+    function validItem(d, iid) {
+      return d.keys().hasOnly(['type', 'title', 'sub', 'desc', 'link', 'image', 'year', 'createdAt'])
+        && d.keys().hasAll(['type', 'title', 'sub', 'desc', 'link', 'year', 'createdAt'])
+        && d.type in ['project', 'competition', 'certificate']
+        && iid.matches('^' + d.type + '_([0-9]|1[0-4])$')
+        && d.title is string && d.title.size() >= 3 && d.title.size() <= 100
+        && d.sub is string && d.sub.size() <= 100
+        && d.desc is string && d.desc.size() <= 600
+        && validLink(d.link)
+        && (!('image' in d) || (d.image is string && d.image.size() <= 300000
+            && (d.image == '' || d.image.matches('data:image/jpeg;base64,.*'))))
+        && d.year is int && d.year >= 2000 && d.year <= 2100;
+    }
+
+    match /portfolios/{uid} {
+      allow read: if request.auth != null
+        && (request.auth.uid == uid || isAdmin() || resource.data.visible == true);
+
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && validPortfolio(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && validPortfolio(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // The student, or an admin (to remove inappropriate content)
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+
+      match /items/{iid} {
+        allow read: if request.auth != null
+          && (request.auth.uid == uid
+              || isAdmin()
+              || (exists(/databases/$(database)/documents/portfolios/$(uid))
+                  && get(/databases/$(database)/documents/portfolios/$(uid)).data.visible == true));
+
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/portfolios/$(uid))
+          && validItem(request.resource.data, iid)
+          && request.resource.data.createdAt == request.time;
+
+        allow update: if request.auth != null
+          && request.auth.uid == uid
+          && validItem(request.resource.data, iid)
+          && request.resource.data.type == resource.data.type
+          && request.resource.data.createdAt == resource.data.createdAt;
+
+        allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      }
+    }
+
     // Everything else stays closed
     match /{document=**} {
       allow read, write: if false;
