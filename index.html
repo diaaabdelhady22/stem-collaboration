@@ -626,63 +626,122 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
 .pw{position:relative}.pw input{padding-right:68px}
 .pw button{position:absolute;right:4px;top:4px;bottom:4px;min-width:56px;border:0;background:none;color:var(--navy);font:600 .88rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
 /* Student portfolios */
+.pf-layout{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
 .pf-head{display:block}
-.pf-top{display:flex;gap:20px;align-items:center}
-.pf-av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:600 1.9rem 'Source Serif 4',Georgia,serif;letter-spacing:.02em}
-.pf-av.sm{width:46px;height:46px;font-size:1.05rem}
-.pf-av{overflow:hidden}.pf-av img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.pf-img{display:block;width:100%;max-width:420px;aspect-ratio:16/10;object-fit:cover;margin-top:12px;border:1px solid var(--line);cursor:zoom-in;background:var(--tint)}
-.up-prev{display:block;width:96px;height:96px;object-fit:cover;margin-top:12px;border:1px solid var(--line)}
-#pfPrev{border-radius:50%}
-#itPrev{width:160px;height:110px}
-.up-row{display:flex;gap:8px;flex-wrap:wrap}.up-row .btn{padding:8px 16px;font-size:.93rem}
-.pf-line{margin-top:10px;color:#343a56;overflow-wrap:anywhere}.pf-line b{font-weight:600;color:var(--navy)}
-.pf-info{min-width:0;flex:1}
-.pf-info h1{overflow-wrap:anywhere}
-.pf-bio{margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#343a56;max-width:44em}
-.pf-links,.pf-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px;max-width:560px}
-.pf-actions .main{grid-column:1/-1}
+.pf-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pf-av{position:relative;flex:none;width:96px;height:96px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:600 2.1rem 'Source Serif 4',Georgia,serif;letter-spacing:.02em;overflow:hidden}
+.pf-av img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pf-av.md{width:58px;height:58px;font-size:1.25rem}
+.pf-info{min-width:0}
+.pf-info h1{overflow-wrap:anywhere;margin-bottom:2px;font-size:1.75rem;line-height:1.2}
+.pf-bio{margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#343a56}
+.pf-kv{margin-top:16px;border-top:1px solid var(--line)}
+.kv-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.kv-k{display:block;font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.kv-v{display:block;color:#343a56;overflow-wrap:anywhere}
+.pf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px;min-width:0}
+.pf-actions .main{grid-column:1/-1;min-height:58px;padding:12px 16px;font-size:1rem;line-height:1.35}
+.pf-actions .pf-social{grid-column:auto}
+.pf-actions.social-count-1 .pf-social{grid-column:1/-1}
+.pf-actions .copy,.pf-actions .pf-remove{grid-column:1/-1}
+.pf-actions .btn{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;font-size:.95rem;line-height:1.35;width:100%;min-width:0;min-height:48px;text-align:center;white-space:normal;overflow-wrap:anywhere;transition:background .18s,border-color .18s,transform .18s}
+.pf-actions .btn:hover{transform:translateY(-1px)}
+.pf-actions .btn .ic{width:19px;height:19px;flex:none}
+.pf-actions .pf-social{background:#fff;border-color:#cbd0df;font-weight:600}
+.pf-actions .pf-social:hover{background:var(--tint);border-color:var(--navy)}
+.pf-actions .pf-remove{color:var(--err);border-color:#e3c5c1;background:#fff}
+.pf-actions .pf-remove:hover{background:#fdf3f1;border-color:var(--err)}
+.pf-vis{margin:14px 0 0;font-size:.9rem;color:var(--mute)}
 .cardacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.card .cardacts .btn{margin-top:0;flex:1 1 150px}
-.pf-sec-top .sm,.pf-item .acts .sm{min-height:40px;padding:6px 16px}
-.pf-item .acts{margin-top:12px}
-.pf-links .btn,.pf-actions .btn{margin-top:0;padding:10px 16px;font-size:.95rem;width:100%}
-.pf-sec{margin-top:20px}
-.pf-sec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.pf-sec-top h2{margin-bottom:0}
-.pf-sec-top .sm{margin-right:0}
-.pf-item .acts{margin-top:10px;display:flex;gap:6px}
-.pf-item .acts .sm{margin-right:0}
-.pf-item a.link{display:inline-block;margin-top:6px;font-size:.92rem;overflow-wrap:anywhere}
-.pf-start{max-width:640px}
-.pf-start p{margin-top:8px}
-.meter{height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin:8px 0}
-.meter i{display:block;height:100%;background:var(--navy)}
-.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
-.stc{display:flex;gap:14px;align-items:flex-start}
-.stc-tx{min-width:0;flex:1}
-.stc b{font-family:'Source Serif 4',Georgia,serif;color:var(--navy);font-size:1.08rem;overflow-wrap:anywhere}
-.stc .meta{overflow-wrap:anywhere}
-.stc .ex{color:var(--mute);font-size:.93rem;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.dinv{margin-top:10px;font-weight:600;color:var(--navy)}
+.pf-start{max-width:640px}.pf-start p{margin-top:8px}
+.nbadge{display:inline-block;margin-left:6px;min-width:20px;padding:1px 6px;border-radius:10px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:600;line-height:1.5;text-align:center}
+.sm.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.sm.pri:hover{background:#0c1647}
+.sm{min-height:40px}
+.meter{height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+
+/* the work: three buttons that open the projects, competitions and certificates */
+.pf-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pf-h{font:600 .8rem 'Source Sans 3',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:4px 0 0}
+.pf-tile{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);padding:20px;cursor:pointer;display:flex;align-items:center;gap:16px;color:inherit;min-width:0;width:100%}
+.pf-tile:hover{border-color:var(--navy);background:var(--tint)}
+.pf-tile .tl-ic{color:var(--navy);display:flex;flex:none}
+.pf-tile .tl-tx{flex:1;min-width:0}
+.pf-tile b{display:block;font:600 1.15rem 'Source Serif 4',Georgia,serif;color:var(--navy);overflow-wrap:anywhere}
+.pf-tile .tl-n{display:block;color:var(--mute);font-size:.93rem;margin-top:2px}
+.pf-tile .tl-thumbs{display:flex;gap:6px;flex:none}
+.pf-tile .tl-thumbs img{width:46px;height:46px;object-fit:cover;border:1px solid var(--line);display:block;max-width:none}
+.pf-tile .tl-go{display:flex;color:var(--navy);flex:none}
+
+/* list dialog */
+dialog.full{width:min(860px,96vw);padding:20px}
+.ls-head{position:sticky;top:-20px;z-index:2;background:#fff;margin:-20px -20px 16px;padding:16px 20px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ls-head h2{font-size:1.35rem;margin:0}
+.ls-head .acts{display:flex;gap:8px}.ls-head .sm{margin:0}
+.itgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.icard{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-width:0}
+.icover{aspect-ratio:16/10;background:var(--tint);display:flex;align-items:center;justify-content:center;color:#a3a9c9;overflow:hidden}
+.icover.has{cursor:zoom-in}
+.icover:not(.has){aspect-ratio:16/5}
+.icover img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.ibody{padding:14px 14px 4px;flex:1;min-width:0}
+.ibody h3{font:600 1.08rem/1.3 'Source Serif 4',Georgia,serif;color:var(--navy);margin:0;overflow-wrap:anywhere}
+.ibody .meta{margin-top:4px;overflow-wrap:anywhere}
+.ibody p{margin-top:8px;font-size:.95rem;color:#343a56;overflow-wrap:anywhere;white-space:pre-wrap}
+.ifoot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;align-items:center}
+.ifoot .sm{margin:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.ifoot .sp{flex:1}
+
+/* invitations */
+.pf-inv{margin:0 0 20px}.pf-inv h2{margin-bottom:4px;font-size:1.25rem}
+.inv-row{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.inv-row .txt{flex:1 1 280px;min-width:0}
+.inv-row .note{margin-top:6px;color:#343a56;font-style:italic}
+.inv-row .acts{display:flex;flex-wrap:wrap;gap:8px}.inv-row .acts .sm{margin:0}
+.inv-sent{margin-top:4px}.inv-sent summary{cursor:pointer;font-weight:600;color:var(--navy);padding:12px 0;border-top:1px solid var(--line);list-style-position:inside}
+.inv-sent .inv-row{padding:10px 0}
+.rq-team{margin-top:16px;padding:14px;border:1px solid var(--line);background:var(--tint)}
+.rq-team p{margin:0 0 8px}.rq-team .btn{margin-top:4px}
+
+/* students directory */
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:8px}
+.stcard{display:flex;flex-direction:column;gap:12px;padding:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;min-width:0}
+.stcard:hover{border-color:var(--navy);box-shadow:0 2px 10px rgba(20,26,61,.08)}
+.stcard .st-top{display:flex;gap:14px;align-items:center}
+.stcard .st-id{min-width:0;flex:1}
+.stcard .st-name{display:block;font:600 1.1rem/1.25 'Source Serif 4',Georgia,serif;color:var(--navy);overflow-wrap:anywhere}
+.stcard .st-grade{display:block;font-size:.85rem;font-weight:600;color:var(--mute);margin-top:3px}
+.stcard .st-school{font-size:.92rem;color:var(--mute);overflow-wrap:anywhere}
+.stcard .st-int{font-size:.93rem;color:#343a56;border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere}
+.stcard .st-int b{color:var(--navy);font-weight:600}
+.stcard .st-bio{font-size:.93rem;color:#343a56;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stcard .st-go{margin-top:auto;display:flex;align-items:center;gap:6px;font-weight:600;font-size:.93rem;color:var(--navy)}
+
 dialog.wide{width:min(560px,94vw)}
-.cf-chips{display:flex;flex-wrap:wrap;gap:8px}
-.cf-chips .chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
-.cf-add{display:flex;gap:8px;margin-top:10px}.cf-add .btn{padding:9px 18px;flex:none}
+.up-prev{display:block;width:96px;height:96px;object-fit:cover;margin-top:12px;border:1px solid var(--line)}
+#pfPrev{border-radius:50%}#itPrev{width:160px;height:110px}
+.up-row{display:flex;gap:8px;flex-wrap:wrap}.up-row .btn{padding:8px 16px;font-size:.93rem}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:22px}
 .chk input{width:auto;margin-top:6px;flex:none}
 .chk .hint{display:block;font-weight:400}
-@media(min-width:701px){.pf-links,.pf-actions{display:flex;flex-wrap:wrap;max-width:none}.pf-links .btn,.pf-actions .btn{width:auto;min-width:130px}}
-@media(max-width:700px){
-  .pf-top{gap:14px}.pf-av{width:72px;height:72px;font-size:1.6rem}
-  .pf-head h1{font-size:1.45rem}
-  .pf-head{padding:18px}.pf-sec{padding:18px;margin-top:14px}
-  .stgrid{grid-template-columns:1fr}.stc{padding:14px}
-  .pf-actions .btn,.pf-links .btn{min-height:46px}
-  .tools input,.tools select{width:100%}
-  dialog.wide .row{position:sticky;bottom:-20px;background:#fff;margin:14px -2px -2px;padding:12px 2px 2px;border-top:1px solid var(--line)}
-  dialog.wide .msg-line{min-height:0}
-}
-@media print{header,.appnav,.tabbar,footer,.noprint,dialog,#pfBack{display:none!important}body{background:#fff}.pg{padding:0}.card{break-inside:avoid;border-color:#bbb}}
 
+@media(max-width:860px){
+  .pf-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pf-top{flex-direction:row;align-items:center;gap:14px}
+  .pf-av{width:72px;height:72px;font-size:1.6rem}
+}
+@media(max-width:700px){
+  .pf-head h1{font-size:1.45rem}
+  .pf-head,.pf-inv{padding:18px}
+  .pf-tile{padding:16px;gap:14px}
+  .pf-tile .tl-thumbs{display:none}
+  .stgrid{grid-template-columns:1fr}
+  .tools input,.tools select{width:100%}
+  dialog.full{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-width:0;padding:16px}
+  .ls-head{top:-16px;margin:-16px -16px 14px;padding:14px 16px 10px}
+  .itgrid{grid-template-columns:1fr}
+  dialog.wide .row{position:sticky;bottom:-20px;background:#fff;margin:14px -2px -2px;padding:12px 2px 2px;border-top:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
@@ -833,6 +892,7 @@ dialog.wide{width:min(560px,94vw)}
       <div class="card">
         <h2 class="serif">Your portfolio</h2>
         <p>Your interests, skills, projects, competitions and certificates in one profile.</p>
+        <p class="dinv hidden" id="dashInv"></p>
         <div class="cardacts"><a class="btn" href="#profile">Open my portfolio</a><a class="btn plain" href="#students">Browse students</a></div>
       </div>
       <div class="card">
@@ -1340,6 +1400,26 @@ dialog.wide{width:min(560px,94vw)}
   </form>
 </dialog>
 
+<dialog id="lsDlg" class="full" aria-labelledby="lsTitle">
+  <div class="ls-head"><h2 class="serif" id="lsTitle"></h2><div class="acts"><button class="sm pri" type="button" id="lsAdd">+ Add</button><button class="sm" type="button" id="lsClose">Close</button></div></div>
+  <div id="lsBody"></div>
+</dialog>
+
+<dialog id="rqDlg" class="wide">
+  <h2 class="serif" style="font-size:1.4rem">Request to join a competition with you</h2>
+  <p class="hint" id="rqSub"></p>
+  <div class="hint hidden" id="rqLoad">Loading...</div>
+  <div id="rqBody" class="hidden">
+    <label for="rqComp">Competition</label>
+    <select id="rqComp"></select>
+    <div class="rq-team" id="rqTeam"></div>
+    <label for="rqNote">Message (optional)</label>
+    <textarea id="rqNote" rows="3" maxlength="200" dir="auto" style="resize:vertical" placeholder="Tell them why you want them on your team."></textarea>
+  </div>
+  <div class="msg-line" id="rqMsg" role="alert"></div>
+  <div class="row"><button class="btn plain" type="button" id="rqCancel">Cancel</button><button class="btn" type="button" id="rqSend" disabled>Send request</button></div>
+</dialog>
+
 <dialog id="imgDlg" class="lb"><img id="lbImg" alt="Photo"></dialog>
 
 <template id="tplComposer">
@@ -1660,6 +1740,7 @@ function render(){
   if (view === "vQuestion") startQuestion(decodeURIComponent(hid));
   if (view === "vComps") loadComps();
   if (view === "vStudents") loadDirectory();
+  if (!currentUser) { invLoaded = false; invIn = []; invOut = []; } else if (profile && !invLoaded) { invLoaded = true; refreshInvites(); }
   if (view === "vProfile") openProfile(h0 === "student" ? decodeURIComponent(hid) : currentUser.uid);
   if (view === "vStudy") drawSubjects();
   if (view === "vSubject") drawSubject(hid);
@@ -3350,13 +3431,28 @@ $("sdForm").addEventListener("submit", async e => {
 drawKCats(); drawKImgs(); drawKMode();
 
 // ======================================================================
-// Student portfolios: profile, skills, projects, competitions, certificates
+// Student portfolios: profile, skills, projects, competitions, certificates, team invitations
 // ======================================================================
+var invLoaded = false, invIn = [], invOut = [];
 const GRADES = { "10": "Grade 10", "11": "Grade 11", "12": "Grade 12", alumni: "Alumni" };
+const ICONS = {
+  github: { fill: 1, d: '<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>' },
+  linkedin: { fill: 1, d: '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>' },
+  link: { d: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' },
+  ext: { d: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>' },
+  folder: { d: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>' },
+  trophy: { d: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+  award: { d: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>' },
+  userplus: { d: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>' },
+  chev: { d: '<path d="m9 18 6-6-6-6"/>' }
+};
+const svgi = (n, s = 18) => { const i = ICONS[n]; return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" ${i.fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${i.d}</svg>`; };
+function iconBtn(tag, cls, icon, label) { const b = el(tag, cls); b.insertAdjacentHTML("beforeend", svgi(icon)); b.append(document.createTextNode(label)); if (tag === "button") b.type = "button"; return b; }
+
 const ITYPES = {
-  project:     { plural: "Projects", add: "Add project", edit: "Edit project", titleLb: "Project name", subLb: "Your role (optional)", subPh: "e.g. Team leader, Programmer", descLb: "What did you build or learn? (optional)", empty: "No projects yet. Add the first thing you built." },
-  competition: { plural: "Competitions & awards", add: "Add competition", edit: "Edit competition", titleLb: "Competition name", subLb: "Result or award", subPh: "e.g. 1st place, Finalist, Participant", descLb: "Details (optional)", empty: "No competitions yet." },
-  certificate: { plural: "Certificates & achievements", add: "Add certificate", edit: "Edit certificate", titleLb: "Certificate or achievement", subLb: "Issued by", subPh: "e.g. Coursera, my school", descLb: "Details (optional)", empty: "No certificates yet." }
+  project:     { plural: "Projects", one: "project", pl: "projects", icon: "folder", add: "Add project", edit: "Edit project", titleLb: "Project name", subLb: "Your role (optional)", subPh: "e.g. Team leader, Programmer", descLb: "What did you build or learn? (optional)", empty: "No projects yet. Add the first thing you built." },
+  competition: { plural: "Competitions & awards", one: "competition", pl: "competitions", icon: "trophy", add: "Add competition", edit: "Edit competition", titleLb: "Competition name", subLb: "Result or award", subPh: "e.g. 1st place, Finalist, Participant", descLb: "Details (optional)", empty: "No competitions yet." },
+  certificate: { plural: "Certificates", one: "certificate", pl: "certificates", icon: "award", add: "Add certificate", edit: "Edit certificate", titleLb: "Certificate or achievement", subLb: "Issued by", subPh: "e.g. Coursera, my school", descLb: "Details (optional)", empty: "No certificates yet." }
 };
 const MAX_ITEMS = 15;
 const normUrl = u => { u = (u || "").trim(); if (!u) return ""; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u.replace(/^http:\/\//i, "https://"); };
@@ -3364,11 +3460,12 @@ const safeUrl = u => /^https?:\/\/\S+$/i.test(u || "") ? u : "";
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return "link"; } };
 const initials = n => ((n || "?").trim().split(/\s+/).slice(0, 2).map(w => [...w][0] || "").join("") || "?").toUpperCase();
 const ms = t => (t && t.toMillis ? t.toMillis() : 0);
+const isJpeg = v => /^data:image\/jpeg;base64,/.test(v || "");
 
-let pfUid = null, pfData = null, pfItems = [], pfToken = 0, pfEditing = null, pfType = null;
+let pfUid = null, pfData = null, pfItems = [], pfToken = 0, pfEditing = null, pfType = null, lsType = null;
 let dirAll = [], dirToken = 0;
 
-// "Robotics, AI, Biology" -> ["Robotics","AI","Biology"] (no repeats, trimmed)
+// "Robotics, AI, Biology" -> ["Robotics","AI","Biology"] (trimmed, no repeats)
 function splitList(text, max, maxLen) {
   const out = [];
   text.split(/[,،\n]/).map(x => x.trim().replace(/\s+/g, " ").slice(0, maxLen)).filter(Boolean).forEach(x => { if (!out.some(y => y.toLowerCase() === x.toLowerCase())) out.push(x); });
@@ -3376,12 +3473,11 @@ function splitList(text, max, maxLen) {
 }
 function avatar(name, photo, cls) {
   const a = el("div", "pf-av" + (cls ? " " + cls : "")); a.setAttribute("aria-hidden", "true");
-  if (/^data:image\/jpeg;base64,/.test(photo || "")) { const i = document.createElement("img"); i.src = photo; i.alt = ""; a.append(i); }
-  else a.textContent = initials(name);
+  if (isJpeg(photo)) { const i = document.createElement("img"); i.src = photo; i.alt = ""; a.append(i); } else a.textContent = initials(name);
   return a;
 }
 
-// Directory filters
+// ---------- Students directory ----------
 SCHOOLS.forEach(s => opt($("stSchool"), s));
 dropdown($("stSchool"), { all: "All schools" });
 $("stSearch").addEventListener("input", drawDirectory);
@@ -3389,7 +3485,7 @@ $("stSchool").addEventListener("change", drawDirectory);
 
 async function loadDirectory() {
   const tok = ++dirToken;
-  skPut($("stSkel"), skRepeat(() => `<div class="qcard" aria-hidden="true" style="pointer-events:none">${skL("50%")}${skL("35%", "s")}${skL("85%")}</div>`, 6));
+  skPut($("stSkel"), skRepeat(() => `<div class="stcard" aria-hidden="true" style="pointer-events:none">${skL("55%")}${skL("40%", "s")}${skL("90%")}</div>`, 6));
   skShow("stSkel", true); $("stList").textContent = ""; $("stEmpty").classList.add("hidden");
   try {
     const s = await getDocs(query(collection(db, "portfolios"), where("visible", "==", true), limit(300)));
@@ -3409,17 +3505,20 @@ function drawDirectory() {
   em.classList.toggle("hidden", list.length > 0);
   em.textContent = dirAll.length ? "No student matches your search." : "No portfolios are shared yet. Build yours and turn on sharing to be the first.";
   list.forEach(p => {
-    const a = el("a", "qcard stc"); a.href = "#student/" + encodeURIComponent(p.uid);
-    const av = avatar(p.name, p.photo, "sm");
-    const tx = el("div", "stc-tx");
-    const n = el("b", null, p.name + (currentUser && p.uid === currentUser.uid ? " (you)" : "")); n.dir = "auto";
-    tx.append(n, el("div", "meta", `${p.school} · ${GRADES[p.grade] || ""}`));
-    if ((p.interests || []).length) { const t = el("div", "meta", p.interests.slice(0, 4).join(", ")); t.dir = "auto"; tx.append(t); }
-    if (p.bio) { const b = el("div", "ex", p.bio); b.dir = "auto"; tx.append(b); }
-    a.append(av, tx); box.append(a);
+    const a = el("a", "stcard"); a.href = "#student/" + encodeURIComponent(p.uid);
+    const top = el("div", "st-top"), id = el("div", "st-id");
+    const n = el("span", "st-name", p.name + (currentUser && p.uid === currentUser.uid ? " (you)" : "")); n.dir = "auto";
+    id.append(n, el("span", "st-grade", GRADES[p.grade] || ""));
+    top.append(avatar(p.name, p.photo, "md"), id); a.append(top);
+    const sch = el("div", "st-school", p.school); a.append(sch);
+    if ((p.interests || []).length) { const t = el("div", "st-int"); t.dir = "auto"; t.append(el("b", null, "Interests: "), document.createTextNode(p.interests.slice(0, 5).join(", "))); a.append(t); }
+    if (p.bio) { const b = el("div", "st-bio", p.bio); b.dir = "auto"; a.append(b); }
+    const go = el("div", "st-go", "View portfolio"); go.insertAdjacentHTML("beforeend", svgi("chev", 16)); a.append(go);
+    box.append(a);
   });
 }
 
+// ---------- One portfolio ----------
 async function openProfile(uid) {
   const tok = ++pfToken, mine = uid === currentUser.uid;
   pfUid = uid; pfData = null; pfItems = [];
@@ -3428,6 +3527,7 @@ async function openProfile(uid) {
   say($("pfMsg"), "", "ok"); skShow("pfBody", false);
   skPut($("pfSkel"), `<div class="card" aria-hidden="true">${skL("35%", "h")}${skL("50%")}${skL("90%")}${skL("70%")}</div><div class="card" aria-hidden="true">${skL("25%", "t")}${skL("100%")}${skL("80%")}</div>`);
   skShow("pfSkel", true);
+  if (mine) refreshInvites();
   try {
     const ps = await getDoc(doc(db, "portfolios", uid));
     if (tok !== pfToken) return;
@@ -3445,6 +3545,7 @@ async function openProfile(uid) {
   }
   skShow("pfSkel", false); skShow("pfBody", true);
   drawProfile();
+  if ($("lsDlg").open) drawList();
   // Keep the copied name and school in step with the account (an admin may have edited them)
   if (mine && pfData && profile && (pfData.name !== profile.fullName || pfData.school !== profile.school)) {
     updateDoc(doc(db, "portfolios", uid), { name: profile.fullName, school: profile.school, updatedAt: serverTimestamp() })
@@ -3452,6 +3553,7 @@ async function openProfile(uid) {
   }
 }
 
+// ---------- Drawing the portfolio page ----------
 function drawProfile() {
   const box = $("pfBody"); box.textContent = "";
   const mine = pfUid === currentUser.uid;
@@ -3465,71 +3567,97 @@ function drawProfile() {
   }
   const d = pfData, isAdm = isAdmin && !mine;
 
-  // Header
-  const head = el("section", "card pf-head");
-  const av = avatar(d.name, d.photo);
-  const info = el("div", "pf-info");
+  // Invitations waiting for you come first
+  if (mine) { const iv = invitesCard(); if (iv) box.append(iv); }
+
+  const lay = el("div", "pf-layout");
+
+  // Left: who this is
+  const head = el("section", "card pf-head"), top = el("div", "pf-top"), who = el("div", "pf-info");
   const h = el("h1", "serif", d.name); h.dir = "auto";
-  const top = el("div", "pf-top"), who = el("div", "pf-info");
-  who.append(h, el("p", "sub", `${d.school} · ${GRADES[d.grade] || ""}`)); top.append(av, who);
-  if ((d.interests || []).length) { const t = el("p", "pf-line"); t.dir = "auto"; t.append(el("b", null, "Interests: "), document.createTextNode(d.interests.join(", "))); info.append(t); }
-  if (d.bio) { const p = el("p", "pf-bio", d.bio); p.dir = "auto"; info.append(p); }
-  const links = el("div", "pf-links");
-  [["GitHub", d.github], ["LinkedIn", d.linkedin]].forEach(([label, url]) => {
-    if (!safeUrl(url)) return;
-    const a = el("a", "btn plain", label); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a);
+  who.append(h, el("p", "sub", `${d.school} · ${GRADES[d.grade] || ""}`)); top.append(avatar(d.name, d.photo), who);
+  head.append(top);
+  if (d.bio) { const p = el("p", "pf-bio", d.bio); p.dir = "auto"; head.append(p); }
+  const kv = el("div", "pf-kv");
+  [["Interests", d.interests], ["Skills", d.skills]].forEach(([k, list]) => {
+    if (!(list || []).length) return;
+    const r = el("div", "kv-row"), v = el("span", "kv-v", list.join(", ")); v.dir = "auto"; r.append(el("span", "kv-k", k), v); kv.append(r);
   });
-  if (links.children.length) info.append(links);
-  if (mine) info.append(el("p", "hint noprint", d.visible ? "Visible to all signed-in STEM students." : "Private: only you can see this portfolio. Turn on sharing in Edit portfolio."));
-  const acts = el("div", "pf-actions noprint");
+  if (kv.children.length) head.append(kv);
+  else if (mine) head.append(el("p", "hint", "Add a short bio, your interests and skills in Edit portfolio."));
+  const acts = el("div", "pf-actions");
   if (mine) {
     const e = el("button", "btn main", "Edit portfolio"); e.type = "button"; e.addEventListener("click", openProfDlg); acts.append(e);
-    if (d.visible) { const c = el("button", "btn plain", "Copy link"); c.type = "button"; c.addEventListener("click", copyProfileLink); acts.append(c); }
+  } else {
+    const r = iconBtn("button", "btn main", "userplus", "Request to join a competition with you"); r.addEventListener("click", openRequest); acts.append(r);
   }
-  const pr = el("button", "btn plain", "Print / PDF"); pr.type = "button"; pr.addEventListener("click", () => window.print()); acts.append(pr);
-  if (isAdm) { const r = el("button", "btn plain", "Remove portfolio"); r.type = "button"; r.addEventListener("click", removePortfolio); acts.append(r); }
-  info.append(acts);
-  head.append(top, info); box.append(head);
-
-  // Skills
-  const sk = el("section", "card pf-sec"); sk.append(el("h2", "serif", "Skills"));
-  if ((d.skills || []).length) { const t = el("p", "pf-line", d.skills.join(", ")); t.dir = "auto"; sk.append(t); }
-  else sk.append(el("p", "empty", mine ? "No skills yet. Add them in Edit portfolio." : "No skills listed."));
-  box.append(sk);
-
-  ["project", "competition", "certificate"].forEach(t => box.append(itemSection(t, mine, isAdm)));
-}
-
-function itemSection(type, mine, isAdm) {
-  const T = ITYPES[type], sec = el("section", "card pf-sec"), top = el("div", "pf-sec-top");
-  top.append(el("h2", "serif", T.plural));
-  const list = pfItems.filter(i => i.type === type).sort((a, b) => (b.year - a.year) || (ms(b.createdAt) - ms(a.createdAt)));
-  if (mine) {
-    const add = el("button", "sm noprint", "+ Add"); add.type = "button"; add.setAttribute("aria-label", T.add);
-    if (list.length >= MAX_ITEMS) { add.disabled = true; add.title = `You can add up to ${MAX_ITEMS}.`; }
-    add.addEventListener("click", () => openItemDlg(type, null)); top.append(add);
-  }
-  sec.append(top);
-  if (!list.length) sec.append(el("p", "empty", mine ? T.empty : "Nothing added yet."));
-  list.forEach(it => {
-    const row = el("div", "item pf-item");
-    const t = el("b", null, it.title); t.dir = "auto"; row.append(t);
-    const meta = el("div", "meta", [it.sub, it.year].filter(Boolean).join(" · ")); meta.dir = "auto"; row.append(meta);
-    if (it.desc) { const p = el("p", "body", it.desc); p.dir = "auto"; row.append(p); }
-    if (/^data:image\/jpeg;base64,/.test(it.image || "")) { const im = document.createElement("img"); im.className = "pf-img"; im.src = it.image; im.alt = it.title; im.addEventListener("click", () => { $("lbImg").src = it.image; $("imgDlg").showModal(); }); row.append(im); }
-    if (safeUrl(it.link)) { const a = el("a", "link", "Open " + hostOf(it.link)); a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer"; row.append(a); }
-    if (mine || isAdm) {
-      const ac = el("div", "acts noprint");
-      if (mine) { const e = el("button", "sm", "Edit"); e.type = "button"; e.addEventListener("click", () => openItemDlg(type, it)); ac.append(e); }
-      const x = el("button", "sm del", "Delete"); x.type = "button"; x.addEventListener("click", () => removeItem(it)); ac.append(x);
-      row.append(ac);
-    }
-    sec.append(row);
+  const socialLinks = [["GitHub", "github", d.github], ["LinkedIn", "linkedin", d.linkedin]].filter(([, , url]) => safeUrl(url));
+  acts.classList.add(`social-count-${socialLinks.length}`);
+  socialLinks.forEach(([label, ic, url]) => {
+    const a = iconBtn("a", "btn plain pf-social", ic, label); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; acts.append(a);
   });
-  return sec;
+  if (mine && d.visible) { const c = iconBtn("button", "btn plain copy", "link", "Copy link"); c.addEventListener("click", copyProfileLink); acts.append(c); }
+  if (isAdm) { const r = el("button", "btn plain pf-remove", "Remove portfolio"); r.type = "button"; r.addEventListener("click", removePortfolio); acts.append(r); }
+  head.append(acts);
+  if (mine) head.append(el("p", "pf-vis", d.visible ? "Visible to all signed-in STEM students." : "Private: only you can see this. Turn on sharing in Edit portfolio."));
+  lay.append(head);
+
+  // Right: the work
+  const main = el("div", "pf-main");
+  main.append(el("h2", "pf-h", "Portfolio"));
+  ["project", "competition", "certificate"].forEach(t => main.append(tile(t, mine)));
+  lay.append(main);
+  box.append(lay);
 }
+
+function tile(type, mine) {
+  const T = ITYPES[type], all = pfItems.filter(i => i.type === type), n = all.length;
+  const b = el("button", "pf-tile"); b.type = "button";
+  const ic = el("span", "tl-ic"); ic.insertAdjacentHTML("beforeend", svgi(T.icon, 26));
+  const tx = el("span", "tl-tx"); tx.append(el("b", null, T.plural), el("span", "tl-n", n ? `${n} ${n === 1 ? T.one : T.pl}` : (mine ? "Nothing yet. Tap to add" : "Nothing yet")));
+  b.append(ic, tx);
+  const pics = all.filter(i => isJpeg(i.image)).sort((x, y) => (y.year - x.year) || (ms(y.createdAt) - ms(x.createdAt))).slice(0, 3);
+  if (pics.length) { const th = el("span", "tl-thumbs"); pics.forEach(i => { const im = document.createElement("img"); im.src = i.image; im.alt = ""; th.append(im); }); b.append(th); }
+  const go = el("span", "tl-go"); go.insertAdjacentHTML("beforeend", svgi("chev", 20));
+  b.append(go); b.addEventListener("click", () => { lsType = type; drawList(); $("lsDlg").showModal(); });
+  return b;
+}
+
+// ---------- The list of projects / competitions / certificates ----------
+function drawList() {
+  const type = lsType, T = ITYPES[type], mine = pfUid === currentUser.uid, isAdm = isAdmin && !mine;
+  const list = pfItems.filter(i => i.type === type).sort((a, b) => (b.year - a.year) || (ms(b.createdAt) - ms(a.createdAt)));
+  $("lsTitle").textContent = T.plural;
+  const add = $("lsAdd"); add.classList.toggle("hidden", !mine); add.disabled = list.length >= MAX_ITEMS; add.title = add.disabled ? `You can add up to ${MAX_ITEMS}.` : "";
+  const box = $("lsBody"); box.textContent = "";
+  if (!list.length) { box.className = ""; box.append(el("p", "empty", mine ? T.empty : "Nothing added yet.")); return; }
+  box.className = "itgrid";
+  list.forEach(it => box.append(itemCard(it, type, mine, isAdm)));
+}
+function itemCard(it, type, mine, isAdm) {
+  const card = el("article", "icard"), cover = el("div", "icover");
+  if (isJpeg(it.image)) {
+    cover.classList.add("has"); const im = document.createElement("img"); im.src = it.image; im.alt = it.title; cover.append(im);
+    cover.addEventListener("click", () => { $("lbImg").src = it.image; $("imgDlg").showModal(); });
+  } else cover.insertAdjacentHTML("beforeend", svgi(ITYPES[type].icon, 40));
+  const body = el("div", "ibody"), t = el("h3", null, it.title); t.dir = "auto"; body.append(t);
+  const meta = el("div", "meta", [it.sub, it.year].filter(Boolean).join(" · ")); meta.dir = "auto"; body.append(meta);
+  if (it.desc) { const p = el("p", null, it.desc); p.dir = "auto"; body.append(p); }
+  const foot = el("div", "ifoot");
+  if (safeUrl(it.link)) { const a = iconBtn("a", "sm", "ext", hostOf(it.link)); a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer"; foot.append(a); }
+  if (mine || isAdm) {
+    foot.append(el("span", "sp"));
+    if (mine) { const e = el("button", "sm", "Edit"); e.type = "button"; e.addEventListener("click", () => openItemDlg(type, it)); foot.append(e); }
+    const x = el("button", "sm del", "Delete"); x.type = "button"; x.addEventListener("click", () => removeItem(it)); foot.append(x);
+  }
+  card.append(cover, body); if (foot.children.length) card.append(foot);
+  return card;
+}
+$("lsClose").addEventListener("click", () => $("lsDlg").close());
+$("lsAdd").addEventListener("click", () => openItemDlg(lsType, null));
 
 // ---------- Edit the profile ----------
+let pfPhoto = "", itImage = "";
 function openProfDlg() {
   const d = pfData;
   $("pfGrade").value = d ? d.grade : "10";
@@ -3540,7 +3668,6 @@ function openProfDlg() {
   $("pfVis").checked = d ? d.visible : false;
   say($("pdMsg"), "", "ok"); $("pfDlg").showModal();
 }
-let pfPhoto = "", itImage = "";
 function setPfPhoto(v) { pfPhoto = v; $("pfPrev").classList.toggle("hidden", !v); if (v) $("pfPrev").src = v; else $("pfPrev").removeAttribute("src"); $("pfPhotoDel").classList.toggle("hidden", !v); }
 $("pfPhotoBtn").addEventListener("click", () => $("pfFile").click());
 $("pfPhotoDel").addEventListener("click", () => setPfPhoto(""));
@@ -3576,7 +3703,7 @@ async function copyProfileLink() {
   catch (_) { prompt("Copy this link:", url); }
 }
 
-// ---------- Projects, competitions, certificates ----------
+// ---------- Add or edit a project, competition or certificate ----------
 const yearNow = new Date().getFullYear();
 for (let y = yearNow + 1; y >= 2015; y--) opt($("itYear"), String(y));
 function openItemDlg(type, it) {
@@ -3624,6 +3751,141 @@ async function removeItem(it) {
   try { await deleteDoc(doc(db, "portfolios", pfUid, "items", it.id)); openProfile(pfUid); }
   catch (err) { console.error(err); say($("pfMsg"), errText(err)); }
 }
+
+// ---------- Team invitations ----------
+function setNavBadge(n) {
+  document.querySelectorAll('a[href="#profile"][data-v="vProfile"]').forEach(a => {
+    a.querySelectorAll(".nbadge").forEach(x => x.remove());
+    if (n > 0) { const s = el("span", "nbadge", String(n)); s.setAttribute("aria-label", `${n} invitation${n > 1 ? "s" : ""}`); a.append(s); }
+  });
+  const di = $("dashInv");
+  if (di) { di.classList.toggle("hidden", !n); di.textContent = n ? `You have ${n} team invitation${n > 1 ? "s" : ""} waiting.` : ""; }
+}
+async function refreshInvites() {
+  if (!currentUser) return;
+  try {
+    const me = currentUser.uid;
+    const [a, b] = await Promise.all([
+      getDocs(query(collection(db, "invites"), where("toUid", "==", me), limit(50))),
+      getDocs(query(collection(db, "invites"), where("fromUid", "==", me), limit(50)))
+    ]);
+    const byNew = (x, y) => ms(y.createdAt) - ms(x.createdAt);
+    invIn = a.docs.map(d => ({ id: d.id, ...d.data() })).filter(i => i.toUid === me && i.status === "pending").sort(byNew);
+    invOut = b.docs.map(d => ({ id: d.id, ...d.data() })).filter(i => i.fromUid === me).sort(byNew);
+    setNavBadge(invIn.length);
+    if (/^#(profile|student)/.test(location.hash) && pfUid === me && pfData && !$("pfBody").classList.contains("hidden")) drawProfile();
+  } catch (err) { console.error(err); }
+}
+function invitesCard() {
+  if (!invIn.length && !invOut.length) return null;
+  const c = el("section", "card pf-inv");
+  if (invIn.length) {
+    c.append(el("h2", "serif", invIn.length === 1 ? "You have a team invitation" : `You have ${invIn.length} team invitations`));
+    invIn.forEach(inv => {
+      const r = el("div", "inv-row"), tx = el("div", "txt"), p = el("div"); p.dir = "auto";
+      p.append(el("b", null, inv.fromName), document.createTextNode(" invited you to join the team "), el("b", null, inv.teamName), document.createTextNode(" in " + inv.compTitle + "."));
+      tx.append(p);
+      if (inv.note) { const n = el("div", "note", "“" + inv.note + "”"); n.dir = "auto"; tx.append(n); }
+      const ac = el("div", "acts"), y = el("button", "sm pri", "Accept"), n = el("button", "sm", "Decline"); y.type = n.type = "button";
+      y.addEventListener("click", () => acceptInvite(inv, y)); n.addEventListener("click", () => declineInvite(inv, n));
+      ac.append(y, n); r.append(tx, ac); c.append(r);
+    });
+  }
+  if (invOut.length) {
+    const d = el("details", "inv-sent"), sm = el("summary", null, `Requests you sent (${invOut.length})`);
+    d.append(sm);
+    invOut.forEach(inv => {
+      const r = el("div", "inv-row"), tx = el("div", "txt"), p = el("div"); p.dir = "auto";
+      p.append(document.createTextNode("To "), el("b", null, inv.toName), document.createTextNode(` · ${inv.teamName} · ${inv.compTitle} · ${inv.status === "declined" ? "Declined" : "Waiting for an answer"}`));
+      tx.append(p);
+      const ac = el("div", "acts"), x = el("button", "sm", inv.status === "declined" ? "Remove" : "Cancel request"); x.type = "button";
+      x.addEventListener("click", async () => { x.disabled = true; try { await deleteDoc(doc(db, "invites", inv.id)); await refreshInvites(); } catch (err) { console.error(err); x.disabled = false; say($("pfMsg"), errText(err)); } });
+      ac.append(x); r.append(tx, ac); d.append(r);
+    });
+    c.append(d);
+  }
+  return c;
+}
+async function acceptInvite(inv, btn) {
+  btn.disabled = true; say($("pfMsg"), "", "ok");
+  try {
+    const uid = currentUser.uid, tref = doc(db, "competitions", inv.cid, "teams", inv.tid), ts = await getDoc(tref);
+    if (!ts.exists()) { await deleteDoc(doc(db, "invites", inv.id)); await refreshInvites(); return say($("pfMsg"), "This team no longer exists, so the invitation was removed."); }
+    const t = ts.data();
+    if ((t.memberIds || []).length >= t.max) { btn.disabled = false; return say($("pfMsg"), "This team is already full."); }
+    const b = writeBatch(db);
+    b.update(tref, { memberIds: [...t.memberIds, uid], members: [...t.members, { uid, name: profile.fullName, school: profile.school }] });
+    b.set(doc(db, "competitions", inv.cid, "members", uid), { teamId: inv.tid });
+    b.delete(doc(db, "invites", inv.id));
+    await b.commit();
+    await refreshInvites();
+    say($("pfMsg"), `You joined the team ${inv.teamName}. You can find it in the competition's Teams page.`, "ok");
+    const a = el("a", "link", " Open the team"); a.href = `#team/${encodeURIComponent(inv.cid)}/${encodeURIComponent(inv.tid)}`; $("pfMsg").append(a);
+  } catch (err) { console.error(err); btn.disabled = false; say($("pfMsg"), err.code === "permission-denied" ? "You could not join. You may already be in a team in this competition, or the team is full. You can decline the invitation." : errText(err)); }
+}
+async function declineInvite(inv, btn) {
+  btn.disabled = true;
+  try { await updateDoc(doc(db, "invites", inv.id), { status: "declined" }); await refreshInvites(); }
+  catch (err) { console.error(err); btn.disabled = false; say($("pfMsg"), errText(err)); }
+}
+
+// ---------- "Request to join a competition with you" ----------
+let rq = { rows: [], sent: [], sel: null };
+async function openRequest() {
+  const uid = currentUser.uid, target = pfData.name;
+  $("rqSub").textContent = `Invite ${target} to join your team in a competition. ${target} will see your request in their portfolio and can accept or decline.`;
+  $("rqSub").dir = "auto";
+  $("rqBody").classList.add("hidden"); $("rqLoad").classList.remove("hidden"); $("rqSend").disabled = true; say($("rqMsg"), "", "ok");
+  $("rqNote").value = ""; $("rqDlg").showModal();
+  try {
+    const cs = await getDocs(collection(db, "competitions"));
+    const today = todayCairo();
+    const list = cs.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.mode === "team" && c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+    const rows = await Promise.all(list.map(async c => {
+      const m = await getDoc(memberRef(c.id, uid));
+      if (!m.exists()) return { c, team: null };
+      const t = await getDoc(teamRef(c.id, m.data().teamId));
+      return { c, team: t.exists() ? { id: t.id, ...t.data() } : null };
+    }));
+    const sent = (await getDocs(query(collection(db, "invites"), where("fromUid", "==", uid), limit(100)))).docs.map(d => ({ id: d.id, ...d.data() })).filter(i => i.fromUid === uid);
+    rq = { rows, sent, sel: null };
+    $("rqLoad").classList.add("hidden");
+    if (!rows.length) { say($("rqMsg"), "There are no upcoming team competitions right now."); return; }
+    const sel = $("rqComp"); sel.textContent = "";
+    rows.forEach(r => { const o = document.createElement("option"); o.value = r.c.id; o.textContent = `${r.c.title} · ${fmtDay(r.c.date)}`; sel.appendChild(o); });
+    $("rqBody").classList.remove("hidden"); drawRqTeam();
+  } catch (err) { console.error(err); $("rqLoad").classList.add("hidden"); say($("rqMsg"), errText(err)); }
+}
+function drawRqTeam() {
+  const box = $("rqTeam"); box.textContent = ""; $("rqSend").disabled = true; say($("rqMsg"), "", "ok");
+  const sel = rq.rows.find(r => r.c.id === $("rqComp").value); rq.sel = sel || null;
+  if (!sel) return;
+  const { c, team } = sel, uid = currentUser.uid, target = pfData.name, say1 = t => { const p = el("p", null, t); p.dir = "auto"; box.append(p); };
+  if (!team) {
+    say1("You do not have a team in this competition yet. Create one first, then come back and send the request.");
+    const a = el("a", "btn plain", "Create a team"); a.href = `#competition/${encodeURIComponent(c.id)}/teams`; a.addEventListener("click", () => $("rqDlg").close()); box.append(a); return;
+  }
+  const h = el("p"); h.dir = "auto"; h.append(el("b", null, team.name), document.createTextNode(` · ${team.memberIds.length} of ${team.max} members`)); box.append(h);
+  if (team.ownerUid !== uid) return say1(`Only the owner of the team (${team.ownerName}) can send requests. Ask them to send it.`);
+  if (team.memberIds.includes(pfUid)) return say1(`${target} is already in this team.`);
+  if (team.memberIds.length >= team.max) return say1("Your team is full.");
+  const old = rq.sent.find(i => i.id === `${c.id}_${team.id}_${pfUid}`);
+  if (old && old.status === "pending") return say1(`You already sent this request. Waiting for ${target} to answer.`);
+  if (old) say1(`${target} declined an earlier request. You can send it again.`);
+  $("rqSend").disabled = false;
+}
+$("rqComp").addEventListener("change", drawRqTeam);
+$("rqCancel").addEventListener("click", () => $("rqDlg").close());
+$("rqSend").addEventListener("click", async () => {
+  const sel = rq.sel; if (!sel || !sel.team) return;
+  const { c, team } = sel, uid = currentUser.uid, btn = $("rqSend"), id = `${c.id}_${team.id}_${pfUid}`;
+  btn.disabled = true; say($("rqMsg"), "Sending...", "ok");
+  try {
+    if (rq.sent.some(i => i.id === id)) await deleteDoc(doc(db, "invites", id));
+    await setDoc(doc(db, "invites", id), { cid: c.id, tid: team.id, compTitle: c.title, teamName: team.name, fromUid: uid, fromName: profile.fullName, toUid: pfUid, toName: pfData.name, note: $("rqNote").value.trim(), status: "pending", createdAt: serverTimestamp() });
+    $("rqDlg").close(); say($("pfMsg"), `Request sent to ${pfData.name}. You will see their answer under Team invitations in your portfolio.`, "ok"); refreshInvites();
+  } catch (err) { console.error(err); btn.disabled = false; say($("rqMsg"), err.code === "permission-denied" ? `The request was not sent. ${pfData.name} may already be in a team in this competition, or your team is full.` : errText(err)); }
+});
 
 // ---------- Removing a portfolio ----------
 async function purgePortfolio(uid) {
