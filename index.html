@@ -333,6 +333,48 @@ dialog.lb img{display:block;max-width:92vw;max-height:86vh}
   .docrow{flex-wrap:wrap;padding:14px 16px}.docrow.hasinfo{padding-right:16px}.docrow.hasinfo .dn{padding-right:34px}.docrow .btn{width:100%;justify-content:center}
 }
 
+@keyframes sheetIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetItem{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tabbar .sheet:not([hidden]){animation:sheetIn .16s ease-out}
+.tabbar .sheet:not([hidden]) a{animation:sheetItem .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@media(prefers-reduced-motion:reduce){.tabbar .sheet:not([hidden]),.tabbar .sheet:not([hidden]) a{animation:none}}
+/* Reference library */
+.shelf{margin-top:8px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 18px}
+.bk{display:block;color:var(--navy);text-decoration:none;min-width:0}
+.bk .bc{aspect-ratio:3/4;background:var(--tint);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#8a93bd;overflow:hidden;border-radius:3px;box-shadow:0 2px 6px rgba(15,27,92,.08);transition:transform .15s,box-shadow .15s}
+.bk .bc img{width:100%;height:100%;object-fit:cover;display:block}
+.bk:hover .bc,.bk:focus-visible .bc{transform:translateY(-3px);box-shadow:0 8px 18px rgba(15,27,92,.18)}
+.bk .bt{margin-top:10px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk .ba{margin-top:2px;color:var(--mute);font-size:.88rem;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bkhead{display:flex;gap:32px;align-items:flex-start;margin-top:8px}
+.bkcover{flex:none;width:220px;aspect-ratio:3/4;background:var(--tint);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 18px rgba(15,27,92,.16);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8a93bd}
+.bkcover img{width:100%;height:100%;object-fit:cover;display:block}
+.bkinfo{flex:1;min-width:0}
+.bkinfo h1{margin:10px 0 6px;overflow-wrap:anywhere}
+.bsubj{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--navy);font:600 .78rem/1.3 'Source Sans 3',system-ui,sans-serif;box-shadow:inset 0 0 0 1px var(--navy)}
+.bkauthor{color:var(--mute);font-size:1.05rem;margin:0}
+.bkauthor b{color:var(--navy);font-weight:600}
+.bkact{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.bkact .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px}
+.bkext{margin-top:14px}
+.reader{margin-top:30px;border:1px solid var(--line);background:#fff}
+.reader .rtool{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.reader .rtool b{flex:1;min-width:0;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader .rtool .sm{display:inline-flex;align-items:center;gap:6px}
+.reader .rwrap{position:relative;height:min(82vh,860px);min-height:420px;background:var(--tint)}
+.reader .rwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.reader .rwrap .sk{position:absolute;inset:0;border-radius:0;z-index:1}
+.reader .rhint{padding:10px 14px;color:var(--mute);font-size:.86rem;border-top:1px solid var(--line)}
+@media(max-width:700px){
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .bkhead{flex-direction:column;align-items:center;gap:20px;text-align:center}
+  .bkcover{width:min(220px,62vw)}
+  .bkact{justify-content:center}.bkact .btn{flex:1 1 100%;justify-content:center}
+  .reader .rwrap{height:75vh;min-height:360px}
+}
+.pv.book{width:150px;aspect-ratio:3/4;object-fit:cover}
+
 /* Skeleton loading */
 .sk{display:block;position:relative;overflow:hidden;background:#e6e9f2;border-radius:4px}
 .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:sk-shimmer 1.4s ease-in-out infinite}
@@ -652,7 +694,7 @@ main:not(.hidden):not(#vBoot){animation:pageIn .25s ease-out}
 .pf-actions .pf-remove{color:var(--err);border-color:#e3c5c1;background:#fff}
 .pf-actions .pf-remove:hover{background:#fdf3f1;border-color:var(--err)}
 .pf-vis{margin:14px 0 0;font-size:.9rem;color:var(--mute)}
-.cardacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.card .cardacts .btn{margin-top:0;flex:1 1 150px}
+.cardacts{display:flex;flex-direction:column;gap:10px;margin-top:18px}.card .cardacts .btn{margin-top:0;width:100%;white-space:nowrap;padding:13px 20px}
 .dinv{margin-top:10px;font-weight:600;color:var(--navy)}
 .pf-start{max-width:640px}.pf-start p{margin-top:8px}
 .nbadge{display:inline-block;margin-left:6px;min-width:20px;padding:1px 6px;border-radius:10px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:600;line-height:1.5;text-align:center}
@@ -761,6 +803,7 @@ dialog.wide{width:min(560px,94vw)}
   <a href="#" data-v="vDash">Dashboard</a>
   <a href="#competitions" data-v="vComps">Competitions</a>
   <a href="#study" data-v="vStudy">Study</a>
+  <a href="#library" data-v="vLibrary">Library</a>
   <a href="#calendars" data-v="vCalendars">Calendars</a>
   <a href="#rubrics" data-v="vRubrics">Rubrics</a>
   <a href="#qa" data-v="vQA">Q&amp;A</a>
@@ -779,6 +822,7 @@ dialog.wide{width:min(560px,94vw)}
   <div class="sheet" id="moreSheet" hidden>
     <a href="#students" data-v="vStudents"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Students</span></a>
     <a href="#profile" data-v="vProfile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My profile</span></a>
+    <a href="#library" data-v="vLibrary"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Library</span></a>
     <a href="#calendars" data-v="vCalendars"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendars</span></a>
     <a href="#rubrics" data-v="vRubrics"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Rubrics</span></a>
     <a href="#admin" data-v="vAdmin" id="tabAdmin" class="hidden"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin</span></a>
@@ -1074,6 +1118,42 @@ dialog.wide{width:min(560px,94vw)}
   <div id="slList" style="margin-top:20px"></div>
 </main>
 
+<!-- Reference library -->
+<main id="vLibrary" class="in pg hidden">
+  <h1 class="serif">Reference Library</h1>
+  <p class="sub">Reference books for every subject. Open a book to read it here or download it.</p>
+  <div class="msg-line" id="lbMsg" role="alert"></div>
+  <div class="sltools hidden" id="lbTools">
+    <div class="sbox"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="lbSearch" type="search" placeholder="Search by title or author" aria-label="Search the library" autocomplete="off" dir="auto"></div>
+    <span id="lbSubjWrap"><select id="lbSubject" aria-label="Filter by subject"><option value="">All subjects</option></select></span>
+    <span class="count" id="lbCount" aria-live="polite"></span>
+  </div>
+  <div id="lbShelves"></div>
+</main>
+
+<main id="vBook" class="in pg hidden">
+  <a class="back link" href="#library"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All references</a>
+  <div class="msg-line" id="bkMsg" role="alert"></div>
+  <div id="bkSkel" class="hidden"></div>
+  <div id="bkBody" class="hidden">
+    <div class="bkhead">
+      <div class="bkcover" id="bkCover"></div>
+      <div class="bkinfo">
+        <span class="bsubj" id="bkSubj"></span>
+        <h1 class="serif" id="bkTitle" dir="auto"></h1>
+        <p class="bkauthor" id="bkAuthor" dir="auto"></p>
+        <div class="bkact" id="bkAct"></div>
+        <div class="bkext" id="bkExt"></div>
+      </div>
+    </div>
+    <section class="reader hidden" id="bkReader" aria-label="Book reader">
+      <div class="rtool"><b id="bkRName" dir="auto"></b><button class="sm" type="button" id="bkFull"></button><button class="sm" type="button" id="bkClose"></button></div>
+      <div class="rwrap" id="bkWrap"><div class="sk" id="bkRSk" aria-hidden="true"></div><iframe id="bkFrame" title="Book reader" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
+      <div class="rhint">If the book does not load, the Drive file may not be shared with "Anyone with the link". Try the Download button instead.</div>
+    </section>
+  </div>
+</main>
+
 <!-- Calendars -->
 <main id="vCalendars" class="in pg hidden">
   <h1 class="serif">Calendars</h1>
@@ -1291,6 +1371,23 @@ dialog.wide{width:min(560px,94vw)}
       <div class="msg-line" id="sdMsg" role="alert"></div>
     </form>
     <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Documents</h2><div id="sdList"></div></div>
+
+    <form class="box wide" id="rfForm" novalidate style="margin-top:40px">
+      <h2 class="serif">Add a reference book</h2>
+      <label for="rfSubject">Subject</label><select id="rfSubject"></select>
+      <label for="rfTitle">Book title</label><input id="rfTitle" maxlength="150" dir="auto">
+      <label for="rfAuthor">Author</label><input id="rfAuthor" maxlength="100" dir="auto">
+      <label>Cover image</label>
+      <button class="btn plain" type="button" id="rfCovBtn">Choose cover image</button>
+      <input id="rfCovFile" type="file" accept="image/*" class="hidden">
+      <img id="rfCovPrev" class="pv book hidden" alt="Cover preview">
+      <div class="hint">A portrait photo of the front cover works best.</div>
+      <label for="rfLink">Google Drive link</label><input id="rfLink" type="url" placeholder="https://drive.google.com/file/d/.../view" maxlength="300">
+      <div class="hint">Set the file to "Anyone with the link" in Google Drive so students can read and download it.</div>
+      <button class="btn full" type="submit" id="rfSubmit">Add reference</button>
+      <div class="msg-line" id="rfMsg" role="alert"></div>
+    </form>
+    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Reference books</h2><div id="rfList"></div></div>
   </section>
 </main>
 
@@ -1711,8 +1808,8 @@ function render(){
   let view;
   if (h === "terms") view = "vTerms";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
-  else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
+  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
@@ -1723,7 +1820,7 @@ function render(){
   document.body.dataset.view = view;
   $("navAdmin").classList.toggle("hidden", !isAdmin);
   $("tabAdmin").classList.toggle("hidden", !isAdmin);
-  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view === "vProfile" ? ((h0 === "student" && hid && decodeURIComponent(hid) !== currentUser.uid) ? "vStudents" : "vProfile") : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vBook" ? "vLibrary" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view === "vProfile" ? ((h0 === "student" && hid && decodeURIComponent(hid) !== currentUser.uid) ? "vStudents" : "vProfile") : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("whoId").textContent = inn && profile ? (profile.fullName || profile.studentId) : "";
   $("navSignin").classList.toggle("hidden", inn || view === "vAuth");
   $("whoId").classList.toggle("hidden", !inn);
@@ -1745,6 +1842,9 @@ function render(){
   if (view === "vStudy") drawSubjects();
   if (view === "vSubject") drawSubject(hid);
   if (view === "vStudyList") openStudyList(hid, h2);
+  if (view !== "vBook") closeReader();
+  if (view === "vLibrary") drawLibrary();
+  if (view === "vBook") openBook(decodeURIComponent(hid));
   if (view === "vCalendars") drawCalendars();
   if (view === "vCalendar") drawCalendar(hid, true);
   if (view === "vRubrics") drawRubrics();
@@ -3362,6 +3462,7 @@ pickPhoto($("scProfBtn"), $("scProfFile"), $("scProfPrev"), 240, 50000, d => scP
 pickPhoto($("scCovBtn"), $("scCovFile"), $("scCovPrev"), 1000, 130000, d => scCov = d, $("scMsg"));
 
 async function loadStudyAdmin(){
+  loadRefAdmin();
   skPut($("scList"), skAnn(2)); skPut($("sdList"), skAnn(2));
   try {
     const [a, b] = await Promise.all([getDocs(query(collection(db, "studyChannels"), orderBy("createdAt", "desc"), limit(200))), getDocs(query(collection(db, "studyDocs"), orderBy("createdAt", "desc"), limit(300)))]);
@@ -3427,6 +3528,175 @@ $("sdForm").addEventListener("submit", async e => {
   } catch (err) { console.error(err); say(m, adminErr(err)); }
   finally { btn.disabled = false; }
 });
+
+// ---------- Reference library ----------
+Object.assign(ICON, {
+  library: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+  bookopen: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  expand: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  xmark: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+});
+const driveView = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+const drivePreview = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+const isDriveFile = u => { try { return new URL(u).hostname === "drive.google.com" && !!driveId(u); } catch (_) { return false; } };
+const skBook = n => skRepeat(() => `<div class="bk" aria-hidden="true" style="pointer-events:none"><div class="bc sk" style="border:0;box-shadow:none"></div>${skL("85%")}${skL("55%", "s")}</div>`, n);
+const skShelf = () => `<div class="bgrid" aria-hidden="true">${skBook(8)}</div>`;
+
+// Cover image with a shimmer until it has loaded
+function coverInto(box, src, alt, iconSize){
+  box.textContent = "";
+  if (!isImg(src)) { box.insertAdjacentHTML("beforeend", icon("bookopen", iconSize)); return; }
+  box.classList.add("sk");
+  const im = el("img"); im.alt = alt || ""; im.decoding = "async";
+  im.onload = () => box.classList.remove("sk");
+  im.onerror = () => { box.classList.remove("sk"); box.textContent = ""; box.insertAdjacentHTML("beforeend", icon("bookopen", iconSize)); };
+  im.src = src; box.appendChild(im);
+}
+
+let libData = [], libTok = 0;
+function bookCard(b){
+  const a = el("a", "bk"); a.href = "#library/" + encodeURIComponent(b.id);
+  const bc = el("div", "bc"); coverInto(bc, b.cover, "", 40);
+  const t = el("div", "bt", b.title); t.dir = "auto";
+  const au = el("div", "ba", b.author || ""); au.dir = "auto";
+  a.setAttribute("aria-label", b.title + (b.author ? " by " + b.author : ""));
+  a.append(bc, t, au); return a;
+}
+function fillLibSubjects(){
+  const sel = $("lbSubject"), have = new Set(libData.map(b => b.subject));
+  sel.textContent = ""; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "All subjects"; sel.appendChild(o0);
+  Object.entries(SUBJECTS).filter(([k]) => have.has(k)).forEach(([k, v]) => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name; sel.appendChild(o); });
+  sel.value = ""; sel._sync();
+  $("lbSubjWrap").classList.toggle("hidden", have.size < 2);
+}
+function drawShelves(){
+  const box = $("lbShelves"), q = normQ($("lbSearch").value), name = $("lbSubject").value;
+  const rows = libData.filter(b => (!name || SUBJECTS[b.subject]?.name === name) && (!q || normQ(b.title).includes(q) || normQ(b.author).includes(q)));
+  box.textContent = "";
+  $("lbCount").textContent = (q || name) ? `${rows.length} of ${libData.length}` : `${libData.length} book${libData.length === 1 ? "" : "s"}`;
+  if (!rows.length) return box.appendChild(el("p", "empty", "Nothing matches your search."));
+  const g = el("div", "bgrid"); rows.forEach(b => g.appendChild(bookCard(b))); box.appendChild(g);
+}
+$("lbSearch").addEventListener("input", drawShelves);
+dropdown($("lbSubject"), { all: "All subjects", sp: "Search subjects", none: "No subject matches your search." });
+$("lbSubject").addEventListener("change", drawShelves);
+async function drawLibrary(){
+  const tok = ++libTok, box = $("lbShelves");
+  say($("lbMsg"), "", "ok"); $("lbTools").classList.add("hidden"); $("lbSearch").value = "";
+  box.textContent = ""; box.appendChild(skFrag(skShelf() + skShelf()));
+  try {
+    const s = await getDocs(query(collection(db, "references"), orderBy("createdAt", "desc"), limit(300)));
+    if (tok !== libTok) return;
+    libData = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    box.textContent = "";
+    if (!libData.length) return box.appendChild(el("p", "empty", "No reference books have been added yet."));
+    $("lbTools").classList.remove("hidden"); fillLibSubjects(); drawShelves();
+  } catch (err) { console.error(err); if (tok === libTok) { box.textContent = ""; say($("lbMsg"), errText(err)); } }
+}
+
+// Book page and embedded reader
+let curBook = null;
+function closeReader(){
+  const f = $("bkFrame"); f.removeAttribute("src");
+  $("bkReader").classList.add("hidden");
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+function openReader(b){
+  const f = $("bkFrame"), sk = $("bkRSk"), id = driveId(b.link || "");
+  if (!id) return;
+  sk.classList.remove("hidden");
+  f.onload = () => { if (f.getAttribute("src")) sk.classList.add("hidden"); };
+  f.setAttribute("src", drivePreview(id));
+  $("bkRName").textContent = b.title;
+  $("bkReader").classList.remove("hidden");
+  $("bkReader").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("bkFull").append(...[skFrag(icon("expand", 16)), document.createTextNode("Full screen")]);
+$("bkClose").append(...[skFrag(icon("xmark", 16)), document.createTextNode("Close")]);
+$("bkFull").type = "button"; $("bkClose").type = "button";
+$("bkFull").addEventListener("click", () => { const w = $("bkWrap"); (w.requestFullscreen || w.webkitRequestFullscreen)?.call(w); });
+$("bkClose").addEventListener("click", closeReader);
+
+function showBook(b){
+  curBook = b;
+  coverInto($("bkCover"), b.cover, b.title, 56);
+  $("bkSubj").textContent = SUBJECTS[b.subject]?.name || b.subject;
+  $("bkTitle").textContent = b.title;
+  const au = $("bkAuthor"); au.textContent = ""; if (b.author) { au.append("By ", el("b", null, b.author)); }
+  const act = $("bkAct"), ext = $("bkExt"); act.textContent = ""; ext.textContent = "";
+  const id = driveId(b.link || "");
+  if (id) {
+    const o = el("button", "btn"); o.type = "button"; o.insertAdjacentHTML("beforeend", icon("bookopen", 18)); o.append(document.createTextNode("Read here"));
+    o.addEventListener("click", () => openReader(b));
+    const d = el("a", "btn plain"); d.href = driveDl(id); d.target = "_blank"; d.rel = "noopener noreferrer"; d.setAttribute("download", ""); d.insertAdjacentHTML("beforeend", icon("download", 18)); d.append(document.createTextNode("Download"));
+    act.append(o, d);
+    const x = el("a", "link"); x.href = driveView(id); x.target = "_blank"; x.rel = "noopener noreferrer"; x.append(document.createTextNode("Open in Google Drive")); x.insertAdjacentHTML("beforeend", " " + icon("external", 14));
+    ext.appendChild(x);
+  }
+  $("bkBody").classList.remove("hidden");
+}
+async function openBook(id){
+  const tok = ++libTok;
+  closeReader(); curBook = null;
+  $("bkBody").classList.add("hidden"); say($("bkMsg"), "", "ok");
+  const sk = $("bkSkel"); sk.classList.remove("hidden");
+  skPut(sk, `<div class="bkhead" aria-hidden="true"><div class="bkcover sk" style="border:0"></div><div class="bkinfo">${skL("18%", "s")}${skL("75%", "h")}${skL("35%")}<div style="display:flex;gap:12px;margin-top:22px">${skB("", "width:150px;height:44px")}${skB("", "width:150px;height:44px")}</div></div></div>`);
+  let b = libData.find(x => x.id === id);
+  if (!b) {
+    try { const s = await getDoc(doc(db, "references", id)); if (s.exists()) b = { id: s.id, ...s.data() }; }
+    catch (err) { console.error(err); if (tok === libTok) { sk.classList.add("hidden"); say($("bkMsg"), errText(err)); } return; }
+  }
+  if (tok !== libTok) return;
+  sk.classList.add("hidden");
+  if (!b) return say($("bkMsg"), "This book was not found. It may have been removed.");
+  showBook(b);
+}
+
+// Admin: add and delete reference books
+let rfCov = "";
+pickPhoto($("rfCovBtn"), $("rfCovFile"), $("rfCovPrev"), 640, 130000, d => rfCov = d, $("rfMsg"));
+subjectOpts($("rfSubject"));
+async function loadRefAdmin(){
+  skPut($("rfList"), skAnn(2));
+  try {
+    const s = await getDocs(query(collection(db, "references"), orderBy("createdAt", "desc"), limit(300)));
+    const box = $("rfList"); box.textContent = "";
+    if (!s.docs.length) return box.appendChild(el("p", "empty", "Nothing added yet."));
+    s.docs.forEach(x => {
+      const r = { id: x.id, ...x.data() }, d = el("div", "item"), t = el("b", null, r.title); t.dir = "auto";
+      d.append(t, el("div", "meta", (SUBJECTS[r.subject]?.name || r.subject) + " · " + (r.author || "") + " · " + fmt(r.createdAt)));
+      const row = el("div"); row.style.marginTop = "10px";
+      const del = el("button", "sm del", "Delete"); del.type = "button";
+      del.onclick = async () => {
+        if (!confirm(`Delete "${r.title}"?`)) return;
+        try { await deleteDoc(doc(db, "references", r.id)); loadRefAdmin(); } catch (err) { console.error(err); say($("rfMsg"), adminErr(err)); }
+      };
+      row.appendChild(del); d.appendChild(row); box.appendChild(d);
+    });
+  } catch (err) { console.error(err); $("rfList").textContent = ""; say($("rfMsg"), adminErr(err)); }
+}
+$("rfForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("rfMsg"), btn = $("rfSubmit"), subject = $("rfSubject").value, title = $("rfTitle").value.trim().replace(/\s+/g, " "), author = $("rfAuthor").value.trim().replace(/\s+/g, " "), link = $("rfLink").value.trim();
+  if (!SUBJECTS[subject]) return say(m, "Choose a subject.");
+  if (title.length < 3) return say(m, "Enter the book title (3+ characters).");
+  if (author.length < 2) return say(m, "Enter the author name.");
+  if (!isImg(rfCov)) return say(m, "Choose a cover image.");
+  if (!validLink(link) || !isDriveFile(link)) return say(m, "Paste a Google Drive file link, for example https://drive.google.com/file/d/.../view");
+  const fid = driveId(link);
+  btn.disabled = true; say(m, "Checking...", "ok");
+  try {
+    const old = await getDoc(doc(db, "references", fid));
+    if (old.exists()) { btn.disabled = false; return say(m, `This book was already added as "${old.data().title}".`); }
+    say(m, "Saving...", "ok");
+    // The Drive file ID is the document ID, so the same file can never be added twice
+    await setDoc(doc(db, "references", fid), { subject, title, author, cover: rfCov, link, createdAt: serverTimestamp() });
+    $("rfForm").reset(); rfCov = ""; $("rfCovPrev").classList.add("hidden");
+    say(m, "Reference added.", "ok"); loadRefAdmin();
+  } catch (err) { console.error(err); say(m, adminErr(err)); }
+  finally { btn.disabled = false; }
+});
+
 
 drawKCats(); drawKImgs(); drawKMode();
 
@@ -3945,7 +4215,7 @@ async function removePortfolio() {
 </script>
 <script>
 (()=>{const b=document.getElementById("tabMore"),p=document.getElementById("moreSheet");
-const set=o=>{p.hidden=!o;b.setAttribute("aria-expanded",o)};
+const set=o=>{p.hidden=!o;b.setAttribute("aria-expanded",o);if(o){const l=[...p.querySelectorAll("a:not(.hidden)")];l.forEach((a,i)=>a.style.setProperty("--i",l.length-1-i))}};
 b.addEventListener("click",()=>set(p.hidden));
 document.addEventListener("click",e=>{if(!b.contains(e.target))set(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
