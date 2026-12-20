@@ -340,6 +340,7 @@ dialog.lb img{display:block;max-width:92vw;max-height:86vh}
 .tabbar .sheet:not([hidden]){animation:sheetIn .16s ease-out}
 .tabbar .sheet:not([hidden]) a{animation:sheetItem .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
 @media(prefers-reduced-motion:reduce){.tabbar .sheet:not([hidden]),.tabbar .sheet:not([hidden]) a{animation:none}}
+.pgsent{margin-top:20px}.pgsent .qmore{display:block;margin:0 auto}
 /* Reference library */
 .shelf{margin-top:8px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 18px}
@@ -1620,7 +1621,7 @@ slider(document.querySelector(".subtabs"), q("[aria-selected=true]"));
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, deleteUser }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, deleteField, increment, collection, query, where, orderBy, limit, limitToLast, onSnapshot, writeBatch, serverTimestamp, Timestamp }
+import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, deleteField, increment, collection, query, where, orderBy, limit, limitToLast, startAfter, onSnapshot, writeBatch, serverTimestamp, Timestamp }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1837,7 +1838,7 @@ function render(){
   if (view === "vDash") { drawWeek(); drawAccount(); loadAnnouncements(); }
   if (view === "vQA") startQA();
   if (view === "vQuestion") startQuestion(decodeURIComponent(hid));
-  if (view === "vComps") loadComps();
+  if (view === "vComps") loadCompsPublic();
   if (view === "vStudents") loadDirectory();
   if (!currentUser) { invLoaded = false; invIn = []; invOut = []; } else if (profile && !invLoaded) { invLoaded = true; refreshInvites(); }
   if (view === "vProfile") openProfile(h0 === "student" ? decodeURIComponent(hid) : currentUser.uid);
@@ -1854,7 +1855,7 @@ function render(){
   if (view === "vComp") openComp(decodeURIComponent(hid));
   if (view === "vTeams") openTeams(decodeURIComponent(hid));
   if (view === "vTeam") openTeam(decodeURIComponent(hid), decodeURIComponent(h2));
-  if (view === "vAdmin") { loadUsers(); loadAnnouncements(); loadComps(); loadStudyAdmin(); }
+  if (view === "vAdmin") { loadUsers(); loadAnnouncements(); loadComps(); loadStudyAdmin(); if (window.adminTourMaybe) setTimeout(() => window.adminTourMaybe(currentUser.uid), 900); }
 }
 window.addEventListener("hashchange", render);
 
@@ -1951,6 +1952,7 @@ onAuthStateChanged(auth, async user => {
   profile = snap ? snap.data() : null;
   if (!currentUser || currentUser.uid !== user.uid) { stopQA(); stopQuestion(); }
   currentUser = user; render();
+  if (isAdmin && window.adminTourNeeded && window.adminTourNeeded(user.uid) && location.hash !== "#admin") location.hash = "#admin";
 });
 
 // Accounts created before names existed must add one (can be set once)
@@ -2184,6 +2186,7 @@ function qCard(q){
   a.append(meta, t, foot);
   return a;
 }
+new IntersectionObserver(es => { const b = $("qMore"); if (es[0].isIntersecting && !b.disabled && !b.classList.contains("hidden")) b.click(); }, { rootMargin: "300px" }).observe($("qMore"));
 $("qMore").addEventListener("click", () => { qaLimitN += QA_PAGE; $("qMore").disabled = true; $("qList").appendChild(skFrag(skQ(2))); subscribeQA(); });
 
 async function postQuestion({ text, link, image }, msg){
@@ -2488,18 +2491,36 @@ const fact = (ic, text, cls) => { const s = el("span", cls); s.insertAdjacentHTM
 const tagsOf = cats => { const d = el("div", "tags"); (cats || []).forEach(c => d.appendChild(el("span", "tag", c))); return d; };
 
 async function loadComps(){
-  compsLoading = true; $("pCount").textContent = ""; say($("pMsg"), "", "ok");
-  $("pList").innerHTML = skComp(3); skPut($("kList"), skAnn(3));
+  compsLoading = true; skPut($("kList"), skAnn(3));
   try {
     const s = await getDocs(query(collection(db, "competitions"), orderBy("createdAt", "desc"), limit(100)));
     comps = s.docs.map(d => ({ id: d.id, ...d.data() })); compsOk = true; say($("pMsg"), "", "ok");
   } catch (err) { console.error(err); say($("pMsg"), errText(err)); }
-  compsLoading = false; buildCatFilter(); drawComps(); drawCompAdmin();
+  compsLoading = false; drawCompAdmin();
+}
+let pubComps = [], pubOk = false, pubLoading = false, compPg = null;
+async function loadCompsPublic(){
+  if (compPg) compPg.destroy();
+  compPg = null; pubComps = []; pubOk = false; pubLoading = true;
+  $("pCount").textContent = ""; say($("pMsg"), "", "ok"); $("pList").innerHTML = skComp(3);
+  const t = todayCairo(), col = collection(db, "competitions");
+  // Upcoming first (soonest to latest), then ended ones (newest to oldest), read in batches
+  const pg = compPg = pager($("pList"), {
+    bases: [query(col, where("date", ">=", t), orderBy("date", "asc")), query(col, where("date", "<", t), orderBy("date", "desc"))],
+    size: 9, loader: `<div class="cps">${skComp(2)}</div>`,
+    onBatch: items => {
+      pubComps = items;
+      if (!items.length && !pg.done) return;
+      pubOk = true; pubLoading = false; buildCatFilter(); drawComps();
+    },
+    onError: err => { console.error(err); if (pubLoading) { pubLoading = false; $("pList").textContent = ""; say($("pMsg"), errText(err)); } }
+  });
+  await pg.load(true);
 }
 function buildCatFilter(){
-  const sel = $("pCat"), cur = sel.value, have = new Set(comps.flatMap(c => c.categories || []));
+  const sel = $("pCat"), cur = sel.value, have = new Set(pubComps.flatMap(c => c.categories || []));
   while (sel.options.length > 1) sel.remove(1);
-  [...COMP_CATS.filter(c => have.has(c)), ...[...have].filter(c => !COMP_CATS.includes(c))].forEach(c => opt(sel, c));
+  [...COMP_CATS, ...[...have].filter(c => !COMP_CATS.includes(c))].forEach(c => opt(sel, c));
   sel.value = [...sel.options].some(o => o.value === cur) ? cur : ""; sel._sync();
 }
 function compCard(c){
@@ -2517,17 +2538,22 @@ function compCard(c){
   a.append(th, bd); return a;
 }
 function drawComps(){
-  if (compsLoading) return;
+  if (pubLoading) return;
   const box = $("pList"); box.textContent = "";
   const q = $("pSearch").value.trim().toLowerCase(), cat = $("pCat").value, st = $("pStat").value, t = todayCairo();
-  const list = sortComps(comps).filter(c => (!cat || (c.categories || []).includes(cat)) && (!st || (st === "up") === (c.date >= t)) &&
+  const list = sortComps(pubComps).filter(c => (!cat || (c.categories || []).includes(cat)) && (!st || (st === "up") === (c.date >= t)) &&
     (!q || [c.title, c.description, c.location, ...(c.categories || [])].some(v => String(v || "").toLowerCase().includes(q))));
-  $("pCount").textContent = compsOk ? `${list.length} of ${comps.length} competitions` : "";
-  if (!list.length) { if (compsOk) box.appendChild(el("p", "empty", comps.length ? "No competitions match your search." : "No competitions have been posted yet.")); return; }
+  const more = compPg && !compPg.done;
+  $("pCount").textContent = pubOk ? `${list.length} of ${pubComps.length}${more ? "+" : ""} competitions` : "";
+  if (!list.length) { if (pubOk && !more) box.appendChild(el("p", "empty", pubComps.length ? "No competitions match your search." : "No competitions have been posted yet.")); return; }
   list.forEach(c => box.appendChild(compCard(c)));
 }
-$("pSearch").addEventListener("input", drawComps);
-$("pCat").addEventListener("change", drawComps);
+async function compFilter(){
+  drawComps();
+  if (($("pSearch").value.trim() || $("pCat").value || $("pStat").value) && compPg && !compPg.done) { await compPg.all(); drawComps(); }
+}
+$("pSearch").addEventListener("input", compFilter);
+$("pCat").addEventListener("change", compFilter);
 $("pStat").addEventListener("change", drawComps);
 
 async function openComp(id){
@@ -3531,6 +3557,41 @@ $("sdForm").addEventListener("submit", async e => {
   finally { btn.disabled = false; }
 });
 
+// ---------- Infinite scroll ----------
+// Loads one batch when the end of the list is reached, shows a loading row meanwhile, and stops when nothing is left.
+// bases: one or more queries read in order (the next one starts when the previous one runs out).
+function pager(host, { bases, size = 12, map = d => ({ id: d.id, ...d.data() }), loader = "", onBatch, onError }){
+  const items = [], sent = el("div", "pgsent"); host.after(sent);
+  let phase = 0, last = null, busy = null, done = !bases.length, dead = false, failed = false;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: "300px" });
+  const check = () => { if (!done && !dead && !failed) { io.unobserve(sent); io.observe(sent); } };
+  function load(silent){
+    if (busy) return busy;
+    if (done || dead) return null;
+    failed = false; sent.textContent = ""; if (!silent) sent.insertAdjacentHTML("beforeend", loader);
+    busy = (async () => {
+      try {
+        const s = await getDocs(query(bases[phase], ...(last ? [startAfter(last)] : []), limit(size)));
+        if (dead) return;
+        s.docs.forEach(d => items.push(map(d)));
+        last = s.docs[s.docs.length - 1] || last;
+        if (s.docs.length < size) { phase++; last = null; if (phase >= bases.length) done = true; }
+        sent.textContent = "";
+        if (onBatch) onBatch(items, s.docs.length);
+      } catch (err) {
+        if (dead) return;
+        failed = true; sent.textContent = "";
+        const b = el("button", "btn plain qmore", "Could not load more. Try again"); b.type = "button"; b.onclick = () => load(); sent.appendChild(b);
+        if (onError) onError(err);
+      } finally { busy = null; check(); }
+    })();
+    return busy;
+  }
+  // Loads everything that is left (used while a search or a filter is active)
+  async function all(){ while (!done && !dead && !failed) { const p = load(); if (!p) break; await p; } }
+  return { items, load, all, get done(){ return done; }, destroy(){ dead = true; io.disconnect(); sent.remove(); } };
+}
+
 // ---------- Reference library ----------
 Object.assign(ICON, {
   library: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
@@ -3555,7 +3616,7 @@ function coverInto(box, src, alt, iconSize){
   im.src = src; box.appendChild(im);
 }
 
-let libData = [], libTok = 0;
+let libData = [], libTok = 0, libPg = null;
 function bookCard(b){
   const a = el("a", "bk"); a.href = "#library/" + encodeURIComponent(b.id);
   const bc = el("div", "bc"); coverInto(bc, b.cover, "", 40);
@@ -3565,35 +3626,49 @@ function bookCard(b){
   a.append(bc, t, au); return a;
 }
 function fillLibSubjects(){
-  const sel = $("lbSubject"), have = new Set(libData.map(b => b.subject));
+  const sel = $("lbSubject");
   sel.textContent = ""; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "All subjects"; sel.appendChild(o0);
-  Object.entries(SUBJECTS).filter(([k]) => have.has(k)).forEach(([k, v]) => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name; sel.appendChild(o); });
+  Object.values(SUBJECTS).forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name; sel.appendChild(o); });
   sel.value = ""; sel._sync();
-  $("lbSubjWrap").classList.toggle("hidden", have.size < 2);
 }
 function drawShelves(){
-  const box = $("lbShelves"), q = normQ($("lbSearch").value), name = $("lbSubject").value;
+  const box = $("lbShelves"), q = normQ($("lbSearch").value), name = $("lbSubject").value, more = libPg && !libPg.done;
   const rows = libData.filter(b => (!name || SUBJECTS[b.subject]?.name === name) && (!q || normQ(b.title).includes(q) || normQ(b.author).includes(q)));
   box.textContent = "";
-  $("lbCount").textContent = (q || name) ? `${rows.length} of ${libData.length}` : `${libData.length} book${libData.length === 1 ? "" : "s"}`;
-  if (!rows.length) return box.appendChild(el("p", "empty", "Nothing matches your search."));
+  $("lbCount").textContent = (q || name) ? `${rows.length} of ${libData.length}${more ? "+" : ""}` : `${libData.length}${more ? "+" : ""} book${libData.length === 1 && !more ? "" : "s"}`;
+  if (!rows.length) return more ? null : box.appendChild(el("p", "empty", "Nothing matches your search."));
   const g = el("div", "bgrid"); rows.forEach(b => g.appendChild(bookCard(b))); box.appendChild(g);
 }
-$("lbSearch").addEventListener("input", drawShelves);
+// With a search or a filter active, the rest of the books is loaded so the result is complete
+async function libFilter(){
+  drawShelves();
+  if (($("lbSearch").value.trim() || $("lbSubject").value) && libPg && !libPg.done) { await libPg.all(); drawShelves(); }
+}
+$("lbSearch").addEventListener("input", libFilter);
 dropdown($("lbSubject"), { all: "All subjects", sp: "Search subjects", none: "No subject matches your search." });
-$("lbSubject").addEventListener("change", drawShelves);
+$("lbSubject").addEventListener("change", libFilter);
 async function drawLibrary(){
   const tok = ++libTok, box = $("lbShelves");
+  if (libPg) libPg.destroy();
+  libPg = null; libData = [];
   say($("lbMsg"), "", "ok"); $("lbTools").classList.add("hidden"); $("lbSearch").value = "";
-  box.textContent = ""; box.appendChild(skFrag(skShelf() + skShelf()));
-  try {
-    const s = await getDocs(query(collection(db, "references"), orderBy("createdAt", "desc"), limit(300)));
-    if (tok !== libTok) return;
-    libData = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    box.textContent = "";
-    if (!libData.length) return box.appendChild(el("p", "empty", "No reference books have been added yet."));
-    $("lbTools").classList.remove("hidden"); fillLibSubjects(); drawShelves();
-  } catch (err) { console.error(err); if (tok === libTok) { box.textContent = ""; say($("lbMsg"), errText(err)); } }
+  box.textContent = ""; box.appendChild(skFrag(skShelf()));
+  let first = true;
+  const pg = libPg = pager(box, {
+    bases: [query(collection(db, "references"), orderBy("createdAt", "desc"))], size: 12, loader: skShelf(),
+    onBatch: items => {
+      if (tok !== libTok) return;
+      libData = items;
+      if (first) {
+        first = false;
+        if (!items.length) { box.textContent = ""; return box.appendChild(el("p", "empty", "No reference books have been added yet.")); }
+        $("lbTools").classList.remove("hidden"); fillLibSubjects();
+      }
+      if (libData.length) libFilter();
+    },
+    onError: err => { console.error(err); if (tok === libTok && first) { first = false; box.textContent = ""; say($("lbMsg"), errText(err)); } }
+  });
+  await pg.load(true);
 }
 
 // Book page and embedded reader
@@ -3735,7 +3810,7 @@ const ms = t => (t && t.toMillis ? t.toMillis() : 0);
 const isJpeg = v => /^data:image\/jpeg;base64,/.test(v || "");
 
 let pfUid = null, pfData = null, pfItems = [], pfToken = 0, pfEditing = null, pfType = null, lsType = null;
-let dirAll = [], dirToken = 0;
+let dirAll = [], dirToken = 0, dirPg = null;
 
 // "Robotics, AI, Biology" -> ["Robotics","AI","Biology"] (trimmed, no repeats)
 function splitList(text, max, maxLen) {
@@ -3752,27 +3827,35 @@ function avatar(name, photo, cls) {
 // ---------- Students directory ----------
 SCHOOLS.forEach(s => opt($("stSchool"), s));
 dropdown($("stSchool"), { all: "All schools" });
-$("stSearch").addEventListener("input", drawDirectory);
-$("stSchool").addEventListener("change", drawDirectory);
+async function dirFilter(){
+  drawDirectory();
+  if (($("stSearch").value.trim() || $("stSchool").value) && dirPg && !dirPg.done) { await dirPg.all(); drawDirectory(); }
+}
+$("stSearch").addEventListener("input", dirFilter);
+$("stSchool").addEventListener("change", dirFilter);
 
 async function loadDirectory() {
   const tok = ++dirToken;
-  skPut($("stSkel"), skRepeat(() => `<div class="stcard" aria-hidden="true" style="pointer-events:none">${skL("55%")}${skL("40%", "s")}${skL("90%")}</div>`, 6));
+  if (dirPg) dirPg.destroy();
+  dirPg = null; dirAll = [];
+  const card = `<div class="stcard" aria-hidden="true" style="pointer-events:none">${skL("55%")}${skL("40%", "s")}${skL("90%")}</div>`;
+  skPut($("stSkel"), skRepeat(() => card, 6));
   skShow("stSkel", true); $("stList").textContent = ""; $("stEmpty").classList.add("hidden");
-  try {
-    const s = await getDocs(query(collection(db, "portfolios"), where("visible", "==", true), limit(300)));
-    if (tok !== dirToken) return;
-    dirAll = s.docs.map(d => ({ uid: d.id, ...d.data() })).sort((a, b) => ms(b.updatedAt) - ms(a.updatedAt));
-    say($("stMsg"), "", "ok");
-  } catch (err) { if (tok !== dirToken) return; console.error(err); say($("stMsg"), errText(err)); }
-  skShow("stSkel", false); drawDirectory();
+  let first = true;
+  const pg = dirPg = pager($("stList"), {
+    bases: [query(collection(db, "portfolios"), where("visible", "==", true), orderBy("__name__"))], size: 12,
+    map: d => ({ uid: d.id, ...d.data() }), loader: `<div class="stgrid">${skRepeat(() => card, 3)}</div>`,
+    onBatch: items => { if (tok !== dirToken) return; dirAll = items; if (first) { first = false; say($("stMsg"), "", "ok"); skShow("stSkel", false); } drawDirectory(); },
+    onError: err => { if (tok !== dirToken) return; console.error(err); if (first) { first = false; skShow("stSkel", false); say($("stMsg"), errText(err)); drawDirectory(); } }
+  });
+  await pg.load(true);
 }
 
 function drawDirectory() {
   const box = $("stList"), q = $("stSearch").value.trim().toLowerCase(), sc = $("stSchool").value;
   const list = dirAll.filter(p => (!q || (p.name || "").toLowerCase().includes(q) || (p.interests || []).some(x => x.toLowerCase().includes(q))) && (!sc || p.school === sc));
   box.textContent = "";
-  $("stCount").textContent = dirAll.length ? `${list.length} of ${dirAll.length} students` : "";
+  $("stCount").textContent = dirAll.length ? `${list.length} of ${dirAll.length}${dirPg && !dirPg.done ? "+" : ""} students` : "";
   const em = $("stEmpty");
   em.classList.toggle("hidden", list.length > 0);
   em.textContent = dirAll.length ? "No student matches your search." : "No portfolios are shared yet. Build yours and turn on sharing to be the first.";
@@ -4224,5 +4307,150 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
 addEventListener("hashchange",()=>set(false));
 })();
 </script>
+<!-- ===== Admin guided tour (first-time simulation) ===== -->
+<style>
+#tBlock{position:fixed;inset:0;z-index:9998;background:transparent;touch-action:none}
+#tHole{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:8px;box-shadow:0 0 0 100vmax rgba(15,27,92,.62),0 0 0 3px #fff inset;outline:3px solid #8f9bff;animation:tPulse 1.6s ease-in-out infinite}
+@keyframes tPulse{50%{outline-color:#fff}}
+#tCur{position:fixed;left:0;top:0;z-index:10001;pointer-events:none;width:26px;height:26px;transition:opacity .3s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+#tCur i{position:absolute;left:-8px;top:-8px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;opacity:0}
+#tCur.click i{animation:tRip .6s ease-out}
+@keyframes tRip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.2)}}
+#tCard{position:fixed;z-index:10000;width:min(400px,calc(100vw - 24px));background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:16px 18px 14px;font-size:.97rem;line-height:1.7}
+#tCard h3{font-size:1.15rem;margin:2px 0 6px}
+#tCard p{position:relative;color:#343a56}#tCard p .g{visibility:hidden}#tCard p .v{position:absolute;left:0;right:0;top:0}
+#tCard.pick>:not(#tPick){display:none}#tCard:not(.pick) #tPick{display:none}
+#tPick h3{text-align:center;line-height:1.6;margin:6px 0 14px}#tPick .pk{display:flex;gap:10px}#tPick .pk .btn{flex:1;padding:14px 10px;font-size:1.05rem}#tPick .sk{display:block;margin:12px auto 0;font:inherit;font-size:.85rem;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline}
+#tBar{height:4px;background:var(--tint);border-radius:2px;overflow:hidden;margin-bottom:10px}
+#tBar b{display:block;height:100%;width:0;background:var(--navy);transition:width .4s}
+#tN{direction:ltr}#tHole.n{outline:none;animation:none;box-shadow:0 0 0 100vmax rgba(15,27,92,.62)}
+#tTop{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--mute)}
+#tTop button{font:inherit;font-size:.8rem;background:none;border:1px solid var(--line);border-radius:3px;padding:1px 8px;cursor:pointer;color:var(--navy)}
+#tDemo{font-size:.78rem;color:var(--mute);margin-top:6px}
+#tBtns{display:flex;gap:8px;margin-top:10px;align-items:center}
+#tBtns .btn{padding:8px 16px;font-size:.92rem}
+#tBtns .sp{flex:1}
+#tBtns button.lnk{font:inherit;font-size:.88rem;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;padding:4px}
+@media(max-width:700px){#tCard{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:52vh;overflow-y:auto;padding:12px 14px 10px;font-size:.93rem;line-height:1.6}#tCard h3{font-size:1.05rem}#tBtns .btn{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){#tHole{animation:none}}
+</style>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY=u=>"adminTourDone:"+u;
+let lang=null;
+const UI={
+ ar:{next:"التالي",back:"السابق",skip:"تخطي",pause:"إيقاف",play:"تشغيل",done:"يلا نبدأ ✅",demo:"عرض تجريبي: مفيش حاجة بتتغير فعلاً",lang:"English"},
+ en:{next:"Next",back:"Back",skip:"Skip",pause:"Pause",play:"Play",done:"Start working ✅",demo:"Demo only: nothing is actually changed",lang:"عربي"}};
+const first=()=>{const c=$("#aBody td");const w=c&&(c.firstChild?c.firstChild.textContent:"").trim().split(" ")[0];return w&&w.length>1&&!/^\(/.test(w)?w:"Ahmed"};
+const tabEl=n=>$('.subtabs button[data-tab="'+n+'"]');
+const S=[
+ {ar:["أهلاً بيك في لوحة الأدمن 👋","من دلوقتي بقيت أدمن. هعدّي معاك على الصفحة كلها خطوة بخطوة، وكل اللي هتشوفه هنا مجرد عرض تجريبي."],
+  en:["Welcome to the Admin panel 👋","You are now an admin. Let's walk through the whole page step by step. Everything you see is just a demo."]},
+ {t:".subtabs",tab:"acc",ar:["أربع تابات رئيسية","الصفحة مقسومة: الحسابات، الإعلانات، المسابقات، والمذاكرة. هنزورهم واحدة واحدة."],en:["Four main tabs","Accounts, Announcements, Competitions and Study. We'll visit each one."]},
+ {t:"#aSearch",tab:"acc",ar:["البحث عن طالب","بتكتب الاسم أو الـ ID أو الموبايل أو المدرسة، والقايمة بتتصفّى وانت بتكتب."],en:["Find a student","Type a name, ID, phone or school and the list filters as you type."],
+  act:async id=>{await sleep(400);await type("#aSearch",first(),id);await sleep(900)}},
+ {t:"#aSchool",tab:"acc",ar:["فلتر المدرسة","عايز طلاب مدرسة معينة بس؟ اختارها من القايمة دي."],en:["School filter","Only want one school's students? Pick it here."]},
+ {t:".tools",tab:"acc",ar:["تحديث وعدّاد","زرار Refresh بيحدّث الحسابات، والعدّاد بيقولك معروض كام حساب من الإجمالي."],en:["Refresh and count","Refresh reloads the accounts, and the counter shows how many are displayed out of the total."]},
+ {t:".tbl",tab:"acc",ar:["جدول الحسابات","فيه الاسم والـ ID والمدرسة والموبايل وتاريخ التسجيل. الحسابات اللي ليها صلاحية أدمن عليها علامة Admin، وبتظهر لصاحب المنصة والسوبر أدمن بس."],en:["Accounts table","Name, ID, school, phone and registration date. Admin accounts carry an Admin tag, visible to the owner and super admins only."]},
+ {t:()=>$("#aBody tr:first-child td:last-child")||$(".tbl"),tab:"acc",ar:["تعديل ومسح حساب","Edit بتعدّل الاسم والموبايل والمدرسة (تغيير الـ ID للأونر بس). Delete بيمسح الحساب والطالب يقدر يسجّل من جديد، فخد بالك لأن المسح مفيهوش رجعة."],en:["Edit and delete","Edit changes name, phone and school (only the owner can change the ID). Delete removes the account and the student can register again. It can't be undone, so be careful."]},
+ {t:"#annForm",tab:"ann",ar:["تاب الإعلانات","من هنا بتبعت إعلان لكل الطلاب: عنوان ورسالة ولينك لو حابب. بيظهر في الصفحة الرئيسية بتاعتهم."],en:["Announcements tab","Send a message to every student: a title, a message and an optional link. It appears on their home page."],
+  act:async id=>{await sleep(300);await type("#nTitle",lang==="ar"?"تنبيه مهم":"Important notice",id);await type("#nBody",lang==="ar"?"التسجيل في المسابقة بيقفل يوم الخميس.":"Registration closes on Thursday.",id);await sleep(600)}},
+ {t:"#annForm .btn.full",tab:"ann",ar:["نشر الإعلان","بتدوس Post announcement وبيتنشر فوراً للكل. هنا مش هندوس، ده مجرد عرض."],en:["Publish it","Click Post announcement and it goes live instantly. We won't click it here."],act:async id=>{await sleep(500);ripple()}},
+ {t:()=>$("#nList")&&$("#nList").closest(".card"),tab:"ann",ar:["الإعلانات المنشورة","هنا كل اللي اتنشر قبل كده، وتقدر تمسح أي إعلان بزرار Delete."],en:["Posted announcements","Everything published so far. Delete any of them with the Delete button."]},
+ {t:"#kTitle",tab:"cmp",ar:["تاب المسابقات","بتضيف مسابقة جديدة: الاسم، التاريخ، المكان، اللينك، والتفاصيل."],en:["Competitions tab","Add a new competition: name, date, location, link and details."],
+  act:async id=>{await sleep(300);await type("#kTitle",lang==="ar"?"مسابقة الروبوتات":"Robotics Cup",id);await sleep(500)}},
+ {t:"#kMode",tab:"cmp",ar:["فردي ولا فريق؟","بتحدد المشاركة فردي أو مع فريق، ولو فريق بتحدد أقل وأكبر عدد أعضاء."],en:["Individual or team?","Choose individual or team participation. For teams, set the minimum and maximum size."],
+  act:async id=>{await sleep(500);const b=$('#kMode [data-m="team"]');if(b){ripple();b.click();undo.push(()=>{const i=$('#kMode [data-m="individual"]');i&&i.click()})}await sleep(900)}},
+ {t:"#kCats",tab:"cmp",ar:["التصنيفات","اختار لحد 8 تصنيفات تناسب المسابقة، والطلاب بيفلتروا بيها."],en:["Categories","Pick up to 8 categories. Students filter competitions by them."]},
+ {t:"#kAdd",tab:"cmp",ar:["الصور","ضيف صور المسابقة. أول صورة هي الغلاف."],en:["Photos","Add the competition's photos. The first one is the cover."]},
+ {t:()=>$("#kList")&&$("#kList").closest(".card"),tab:"cmp",ar:["النشر والتعديل","Publish بينشر المسابقة، وهنا تحت بتلاقي المنشور كله وتقدر تعدّل أو تمسح أي مسابقة."],en:["Publish and manage","Publish makes it live. Below you can edit or delete any published competition."]},
+ {t:"#scForm",tab:"std",ar:["تاب المذاكرة: قنوات يوتيوب","بتضيف قناة لكل مادة بالاسم واللينك وصورة البروفايل والغلاف."],en:["Study tab: YouTube channels","Add a channel per subject with its name, link, profile photo and cover."]},
+ {t:"#sdForm",tab:"std",ar:["ملفات المذاكرة","بتضيف ملف بلينك Google Drive. لازم تخلّي الملف Anyone with the link عشان الطلاب يحمّلوه."],en:["Study documents","Add a file with a Google Drive link. Set it to Anyone with the link so students can download it."]},
+ {t:"#rfForm",tab:"std",ar:["كتب المراجع","العنوان والمؤلف وصورة الغلاف ولينك درايف، وبتظهر للطلاب في المكتبة."],en:["Reference books","Title, author, cover image and Drive link. They show up in the students' library."]},
+ {ar:["خلصنا! 🎉","دي كانت الصفحة كلها. بالتوفيق في إدارة المنصة!"],en:["That's everything! 🎉","You've seen the whole page. Good luck managing the platform!"]}
+];
+let run=0,idx=0,playing=true,open=false,timer=0,tgt=null,uid="x",raf=0,els={};
+let cur={x:0,y:0,w:0,h:0},cur2={x:0,y:0},cd={x:0,y:0};
+const touched=[],undo=[];
+const vis=e=>{while(e&&!e.getBoundingClientRect().width)e=e.parentElement;return e};
+function ripple(){els.cur.classList.remove("click");void els.cur.offsetWidth;els.cur.classList.add("click")}
+async function type(sel,txt,id){const e=$(sel);if(!e)return;e.focus({preventScroll:true});touched.push(e);for(const c of txt){if(id!==run)return;e.value+=c;e.dispatchEvent(new Event("input",{bubbles:true}));await sleep(75)}}
+function cleanup(){touched.splice(0).forEach(e=>{e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));e.blur()});undo.splice(0).forEach(f=>{try{f()}catch(_){}})}
+function build(){
+ if(els.card)return;
+ const d=(h)=>{const t=document.createElement("div");t.innerHTML=h;return t.firstElementChild};
+ els.block=d('<div id="tBlock"></div>');els.hole=d('<div id="tHole"></div>');
+ els.cur=d('<div id="tCur"><i></i><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>');
+ els.card=d('<div id="tCard" role="dialog" aria-live="polite"><div id="tTop"><span id="tN"></span></div><div id="tBar"><b></b></div><h3 class="serif" id="tH"></h3><p id="tP"></p><div id="tDemo"></div><div id="tBtns"><button class="lnk" type="button" id="tSkip"></button><span class="sp"></span><button class="btn plain" type="button" id="tPlay"></button><button class="btn plain" type="button" id="tBack"></button><button class="btn" type="button" id="tNext"></button></div><div id="tPick"><h3 class="serif">اختار لغة الجولة<br>Choose the tour language</h3><div class="pk"><button class="btn" type="button" data-l="ar">العربية</button><button class="btn" type="button" data-l="en">English</button></div><button class="sk" type="button" id="tSk2">تخطي · Skip</button></div></div>');
+ document.body.append(els.block,els.hole,els.cur,els.card);
+ ["wheel","touchmove"].forEach(ev=>els.block.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+ $("#tNext").onclick=()=>go(idx+1,true);$("#tBack").onclick=()=>go(idx-1,true);
+ $("#tSkip").onclick=()=>finish();
+ $("#tPlay").onclick=()=>{playing=!playing;label();clearTimeout(timer);if(playing)timer=setTimeout(()=>go(idx+1),1200)};
+ els.card.querySelectorAll("#tPick [data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;els.card.classList.remove("pick");go(0)});
+ $("#tSk2").onclick=()=>finish();
+}
+function label(){const u=UI[lang],last=idx===S.length-1;
+ $("#tNext").textContent=last?u.done:u.next;$("#tBack").textContent=u.back;$("#tSkip").textContent=u.skip;
+ $("#tPlay").textContent=playing?u.pause:u.play;$("#tDemo").textContent=u.demo;
+ $("#tBack").style.visibility=idx?"visible":"hidden";$("#tPlay").style.display=last?"none":"";
+ els.card.dir=lang==="ar"?"rtl":"ltr"}
+function loop(){
+ if(!open)return;
+ const narrow=innerWidth<700;let g;
+ const e=tgt&&vis(tgt);const lim=narrow?Math.max(140,innerHeight-els.card.offsetHeight-16):innerHeight-8;
+ if(e){const r=e.getBoundingClientRect(),t=Math.max(8,r.top-8),b=Math.min(lim,r.bottom+8);
+  g={x:Math.max(4,r.left-8),y:t,w:Math.min(innerWidth-8,r.width+16),h:Math.max(30,b-t)};}
+ else g={x:innerWidth/2,y:innerHeight/2,w:0,h:0};
+ const k=.18;for(const p of["x","y","w","h"])cur[p]+=(g[p]-cur[p])*k;
+ const h=els.hole.style;h.transform=`translate(${cur.x}px,${cur.y}px)`;h.width=cur.w+"px";h.height=cur.h+"px";
+ const c={x:g.x+Math.min(g.w*.5,150),y:g.y+Math.min(g.h/2,34)};
+ cur2.x+=(c.x-cur2.x)*.12;cur2.y+=(c.y-cur2.y)*.12;
+ els.cur.style.transform=`translate(${cur2.x}px,${cur2.y}px)`;els.cur.style.opacity=e?1:0;els.hole.classList.toggle("n",!e);
+ if(!narrow){const cw=els.card.offsetWidth,ch=els.card.offsetHeight;let ty,tx;
+  if(!e){tx=(innerWidth-cw)/2;ty=(innerHeight-ch)/2}
+  else{tx=Math.min(Math.max(12,g.x),innerWidth-cw-12);
+   if(innerHeight-(g.y+g.h)>ch+24)ty=g.y+g.h+16;else if(g.y>ch+24)ty=g.y-ch-16;else{ty=innerHeight-ch-16;tx=innerWidth-cw-16}}
+  cd.x+=(tx-cd.x)*.2;cd.y+=(ty-cd.y)*.2;els.card.style.left=cd.x+"px";els.card.style.top=cd.y+"px"}
+ else{els.card.style.left="";els.card.style.top=""}
+ raf=requestAnimationFrame(loop)}
+async function go(i,manual){
+ if(i<0)return;if(i>=S.length)return finish();
+ const id=++run;idx=i;clearTimeout(timer);cleanup();
+ const st=S[i],u=UI[lang],[title,text]=st[lang];
+ if(manual&&!playing){}
+ label();$("#tBar b").style.width=((i+1)/S.length*100)+"%";$("#tN").textContent=(i+1)+" / "+S.length;
+ $("#tH").textContent=title;$("#tP").textContent="";
+ if(st.tab){const b=tabEl(st.tab);if(b&&b.getAttribute("aria-selected")!=="true")b.click()}
+ await sleep(60);if(id!==run)return;
+ const e=st.t?(typeof st.t==="function"?st.t():$(st.t)):null;tgt=e;
+ if(e){const r=vis(e).getBoundingClientRect();
+  window.scrollTo({top:Math.max(0,r.top+scrollY-(innerWidth<700?70:innerHeight*.26)),behavior:"smooth"});await sleep(650);if(id!==run)return}
+ else window.scrollTo({top:0,behavior:"smooth"});
+ const p=$("#tP");p.textContent="";const g=document.createElement("span"),v=document.createElement("span");g.className="g";v.className="v";g.textContent=text;p.append(g,v);
+ for(let k=0;k<=text.length;k+=2){if(id!==run)return;v.textContent=text.slice(0,k);await sleep(24)}
+ v.textContent=text;
+ if(st.act)await st.act(id);
+ if(id!==run)return;
+ if(playing&&i<S.length-1)timer=setTimeout(()=>go(i+1),2600);
+}
+function mark(){try{localStorage.setItem(KEY(uid),"1")}catch(_){}}
+function finish(){mark();close()}
+function close(){open=false;run++;clearTimeout(timer);cleanup();cancelAnimationFrame(raf);
+ ["block","hole","cur","card"].forEach(k=>{els[k]&&els[k].remove()});els={};
+ document.removeEventListener("keydown",keys);
+ const b=tabEl("acc");b&&b.click();window.scrollTo({top:0,behavior:"smooth"})}
+function keys(e){if(!open)return;if(e.key==="Escape")finish();else if(!lang)return;else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const fwd=(e.key==="ArrowRight")!==(lang==="ar");go(idx+(fwd?1:-1),true)}}
+function start(){
+ const v=$("#vAdmin");if(open||!v||v.classList.contains("hidden"))return;
+ build();open=true;playing=true;cur={x:innerWidth/2,y:innerHeight/2,w:0,h:0};cur2={x:innerWidth/2,y:innerHeight/2};cd={x:innerWidth/2-200,y:innerHeight/2-120};
+ document.addEventListener("keydown",keys);window.scrollTo(0,0);lang=null;els.card.classList.add("pick");loop();}
+window.adminTourNeeded=u=>{uid=u;try{return !localStorage.getItem(KEY(u))}catch(_){return false}};
+window.adminTourMaybe=u=>{if(window.adminTourNeeded(u))start()};
+addEventListener("hashchange",()=>{if(open&&location.hash!=="#admin")close()});
+})();
+</script>
+
 </body>
 </html>
