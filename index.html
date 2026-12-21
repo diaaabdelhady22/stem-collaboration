@@ -288,6 +288,52 @@ dialog.lb img{display:block;max-width:92vw;max-height:86vh}
 @media(max-width:860px){.cc.tm{grid-template-columns:1fr}.cc.tm .th{min-height:0;aspect-ratio:16/9}}
 
 /* Study */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.vcard{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--tint)}
+.vcard b{flex:1;padding:14px 16px 0;color:var(--navy);overflow-wrap:anywhere}
+.vcard .btn{margin:14px 16px 16px;justify-content:center}
+.vp{background:#000;color:#fff;max-width:960px;margin-top:18px;user-select:none;-webkit-user-select:none}
+.vp .scr{position:relative;aspect-ratio:16/9;overflow:hidden}
+.vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.vp .shield,.vp .cover{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.vp .cover{background:#000;z-index:2;border:0;padding:0;cursor:pointer;color:#fff}
+.vp .cover img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.vp .cover i{position:absolute;top:50%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.vp.busy .cover i{display:none}
+.vp .spin{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#fff;z-index:3;pointer-events:none;display:none;animation:vpSpin .8s linear infinite}
+.vp.busy .spin{display:block}
+@keyframes vpSpin{to{rotate:360deg}}
+.vp .vpbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:2px;padding:18px 6px 4px;background:linear-gradient(transparent,#000d);transition:opacity .2s}
+.vp.idle .vpbar{opacity:0;pointer-events:none}
+.vp.idle .shield{cursor:none}
+.vp .vpbar button{flex:none;width:36px;height:36px;padding:0;margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer;border-radius:50%}
+.vp .vpbar button:hover{background:#ffffff26}
+.vp button:focus-visible,.vp input:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.vp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vp .time{flex:none;font-size:.75rem;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
+.vp input[type=range]{-webkit-appearance:none;appearance:none;height:24px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;min-width:0}
+.vp input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff80 0 var(--b,0%),#ffffff40 0)}
+.vp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-4.5px;border-radius:50%;background:#fff}
+.vp input[type=range]::-moz-range-track{height:4px;background:#ffffff40}
+.vp input[type=range]::-moz-range-progress{height:4px;background:#fff}
+.vp input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;background:#fff}
+.vp #vpSeek{flex:1;width:auto}
+.vp #vpVol{flex:none;width:72px}
+.vp .menu{position:absolute;right:8px;bottom:52px;z-index:5;background:#111e;padding:8px 10px;border-radius:8px;font-size:.8rem;max-width:calc(100% - 16px)}
+.vp .menu div{display:flex;gap:4px;margin:4px 0 8px}
+.vp .menu div button{font:inherit;color:#fff;background:#ffffff1f;border:0;border-radius:4px;padding:6px 8px;cursor:pointer}
+.vp .menu div button[aria-pressed=true]{background:#fff;color:#000}
+.vp [hidden]{display:none!important}
+.vp:fullscreen,.vp.full{max-width:none;margin:0;display:flex}
+.vp.full{position:fixed;inset:0;z-index:1000}
+.vp input[type=range]{touch-action:none}
+@media(orientation:portrait) and (max-width:600px){
+  .vp:fullscreen .scr,.vp.full .scr{position:absolute;top:50%;left:50%;width:100vw;width:100dvh;height:100vh;height:100dvw;translate:-50% -50%;rotate:90deg}
+  .vp:fullscreen #vpDur,.vp.full #vpDur{display:inline}
+}
+.vp:fullscreen .scr,.vp.full .scr{aspect-ratio:auto;flex:1}
+@media(max-width:600px){.vp #vpVol,.vp #vpDur{display:none}.vp .vpbar{gap:0;padding-inline:2px}.vp .vpbar button{width:30px}.vp svg{width:20px;height:20px}}
 .subjects{display:flex;flex-direction:column;gap:14px;margin-top:28px}
 .sbtn{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);padding:22px 26px;color:var(--navy);text-decoration:none;min-height:96px}
 .sbtn:hover{border-color:var(--navy);background:#fcfcff}
@@ -1108,6 +1154,32 @@ dialog.wide{width:min(560px,94vw)}
   <div class="subjects" id="sbChoices"></div>
 </main>
 
+<main id="vVideo" class="in pg hidden">
+  <a class="back link" id="vpBack" href="#study">Back to videos</a>
+  <h1 class="serif" id="vpTitle" dir="auto"></h1>
+  <div class="msg-line" id="vpMsg" role="alert"></div>
+  <div class="vp hidden" id="vp" dir="ltr">
+    <div class="scr">
+      <div id="vpStage"></div>
+      <div class="shield" id="vpShield"></div>
+      <button type="button" class="cover" id="vpCover" aria-label="Play lesson"><img id="vpPoster" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i></button>
+      <div class="spin" role="status" aria-label="Loading"></div>
+      <div class="menu" id="vpMenu" hidden>
+        Speed
+        <div id="vpRates"><button type="button" data-r="0.75" aria-pressed="false">0.75x</button><button type="button" data-r="1" aria-pressed="true">1x</button><button type="button" data-r="1.25" aria-pressed="false">1.25x</button><button type="button" data-r="1.5" aria-pressed="false">1.5x</button><button type="button" data-r="2" aria-pressed="false">2x</button></div>
+        Quality: Auto (set by YouTube)
+      </div>
+      <div class="vpbar" id="vpBar">
+        <button type="button" id="vpPlay" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><button type="button" id="vpBk" aria-label="Back 10 seconds" title="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button type="button" id="vpFw" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+        <span class="time"><span id="vpTime">0:00</span><span id="vpDur"> / 0:00</span></span>
+        <input id="vpSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <button type="button" id="vpMute" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><input id="vpVol" type="range" min="0" max="100" value="100" aria-label="Volume">
+        <button type="button" id="vpGear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button><button type="button" id="vpFull" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+
 <main id="vStudyList" class="in pg hidden">
   <a class="back link" id="slBack" href="#study"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span id="slBackTxt"></span></a>
   <h1 class="serif" id="slTitle"></h1>
@@ -1287,6 +1359,7 @@ dialog.wide{width:min(560px,94vw)}
     <button role="tab" data-tab="ann" aria-selected="false">Announcements</button>
     <button role="tab" data-tab="cmp" aria-selected="false">Competitions</button>
     <button role="tab" data-tab="std" aria-selected="false">Study</button>
+    <button role="tab" data-tab="sta" aria-selected="false">Statistics</button>
   </div>
 
   <section id="tabAcc">
@@ -1344,6 +1417,31 @@ dialog.wide{width:min(560px,94vw)}
     </form>
     <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Published competitions</h2><div id="kList"></div></div>
   </section>
+  <section id="tabSta" class="hidden">
+    <div class="tools stbar0">
+      <button class="sm" id="sReload" type="button">Refresh</button>
+      <span class="count" id="sStamp">Loading...</span>
+    </div>
+    <div class="msg-line" id="sMsg" role="alert"></div>
+    <div id="sCards"></div>
+    <div class="card">
+      <h2 class="serif">New accounts</h2>
+      <div class="meta">Last 14 days</div>
+      <div class="stdays" id="sDays"></div>
+      <div class="meta stcap"><span>Day of the month</span><span id="sTotal"></span></div>
+    </div>
+    <div class="card">
+      <h2 class="serif">Students by school</h2>
+      <div class="meta">Top 8 schools</div>
+      <div id="sSchools"></div>
+    </div>
+    <div class="card">
+      <h2 class="serif">Team competitions</h2>
+      <div class="meta">Latest 8 team competitions</div>
+      <div id="sTeams"></div>
+    </div>
+  </section>
+
   <section id="tabStudy" class="hidden">
     <form class="box wide" id="scForm" novalidate>
       <h2 class="serif">Add a YouTube channel</h2>
@@ -1374,6 +1472,16 @@ dialog.wide{width:min(560px,94vw)}
       <div class="msg-line" id="sdMsg" role="alert"></div>
     </form>
     <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Documents</h2><div id="sdList"></div></div>
+
+    <form class="box wide" id="svForm" novalidate style="margin-top:40px">
+      <h2 class="serif">Add a lesson video</h2>
+      <label for="svSubject">Subject</label><select id="svSubject"></select>
+      <label for="svName">Lesson name</label><input id="svName" maxlength="100" dir="auto">
+      <label for="svLink">YouTube video link</label><input id="svLink" type="url" placeholder="https://youtu.be/..." maxlength="300">
+      <button class="btn full" type="submit" id="svSubmit">Add video</button>
+      <div class="msg-line" id="svMsg" role="alert"></div>
+    </form>
+    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Lesson videos</h2><div id="svList"></div></div>
 
     <form class="box wide" id="rfForm" novalidate style="margin-top:40px">
       <h2 class="serif">Add a reference book</h2>
@@ -1621,7 +1729,7 @@ slider(document.querySelector(".subtabs"), q("[aria-selected=true]"));
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, deleteUser }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, deleteField, increment, collection, query, where, orderBy, limit, limitToLast, startAfter, onSnapshot, writeBatch, serverTimestamp, Timestamp }
+import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, deleteField, increment, collection, query, where, orderBy, limit, limitToLast, startAfter, onSnapshot, writeBatch, serverTimestamp, Timestamp, getCountFromServer }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1807,12 +1915,12 @@ let rows = [], anns = [], usersLoading = false, compsLoading = false;
 
 function render(){
   if (!ready || busy) return;
-  const h = location.hash.replace("#", ""), [h0, hid, h2] = h.split("/");
+  const h = location.hash.replace("#", ""), [h0, hid, h2, h3] = h.split("/");
   let view;
   if (h === "terms") view = "vTerms";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
-  else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : h2 === "videos" ? (h3 ? "vVideo" : "vStudyList") : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
+  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
@@ -1823,7 +1931,7 @@ function render(){
   document.body.dataset.view = view;
   $("navAdmin").classList.toggle("hidden", !isAdmin);
   $("tabAdmin").classList.toggle("hidden", !isAdmin);
-  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vBook" ? "vLibrary" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view === "vProfile" ? ((h0 === "student" && hid && decodeURIComponent(hid) !== currentUser.uid) ? "vStudents" : "vProfile") : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#appnav a, #tabbar a").forEach(a => { if (a.dataset.v === (["vComp", "vTeams", "vTeam"].includes(view) ? "vComps" : ["vSubject", "vStudyList", "vVideo"].includes(view) ? "vStudy" : view === "vQuestion" ? "vQA" : view === "vBook" ? "vLibrary" : view === "vCalendar" ? "vCalendars" : view === "vRubric" ? "vRubrics" : view === "vProfile" ? ((h0 === "student" && hid && decodeURIComponent(hid) !== currentUser.uid) ? "vStudents" : "vProfile") : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("whoId").textContent = inn && profile ? (profile.fullName || profile.studentId) : "";
   $("navSignin").classList.toggle("hidden", inn || view === "vAuth");
   $("whoId").classList.toggle("hidden", !inn);
@@ -1845,6 +1953,8 @@ function render(){
   if (view === "vStudy") drawSubjects();
   if (view === "vSubject") drawSubject(hid);
   if (view === "vStudyList") openStudyList(hid, h2);
+  const vKey = view === "vVideo" ? currentUser.uid + "/" + h : "";
+  if (vKey !== vpKey) { stopVideo(); vpKey = vKey; if (vKey) openVideo(hid, decodeURIComponent(h3)); }
   if (view !== "vBook") closeReader();
   if (view === "vLibrary") drawLibrary();
   if (view === "vBook") openBook(decodeURIComponent(hid));
@@ -1855,7 +1965,7 @@ function render(){
   if (view === "vComp") openComp(decodeURIComponent(hid));
   if (view === "vTeams") openTeams(decodeURIComponent(hid));
   if (view === "vTeam") openTeam(decodeURIComponent(hid), decodeURIComponent(h2));
-  if (view === "vAdmin") { loadUsers(); loadAnnouncements(); loadComps(); loadStudyAdmin(); if (window.adminTourMaybe) setTimeout(() => window.adminTourMaybe(currentUser.uid), 900); }
+  if (view === "vAdmin") { loadUsers(); loadAnnouncements(); loadComps(); loadStudyAdmin(); loadStats(); if (window.adminTourMaybe) setTimeout(() => window.adminTourMaybe(currentUser.uid), 900); }
 }
 window.addEventListener("hashchange", render);
 
@@ -2330,6 +2440,7 @@ document.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("cl
   $("tabAnn").classList.toggle("hidden", b.dataset.tab !== "ann");
   $("tabCmp").classList.toggle("hidden", b.dataset.tab !== "cmp");
   $("tabStudy").classList.toggle("hidden", b.dataset.tab !== "std");
+  $("tabSta").classList.toggle("hidden", b.dataset.tab !== "sta");
 }));
 
 // Same uid as isOwner() in firestore.rules
@@ -2351,7 +2462,7 @@ async function loadUsers(){
     hiddenIds = new Set(hid ? hid.docs.map(d => d.id) : []);
     rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       .filter(r => owner || !hiddenIds.has(r.id) || (currentUser && r.id === currentUser.uid));
-    usersLoading = false; say($("aMsg"), "", "ok"); drawRows();
+    usersLoading = false; say($("aMsg"), "", "ok"); drawRows(); drawStats();
   } catch (err) { console.error(err); usersLoading = false; $("aBody").textContent = ""; say($("aMsg"), adminErr(err)); }
 }
 function drawRows(){
@@ -2379,6 +2490,66 @@ function drawRows(){
 $("aSearch").addEventListener("input", drawRows);
 $("aSchool").addEventListener("change", drawRows);
 $("aReload").addEventListener("click", loadUsers);
+// ---------- Statistics tab ----------
+let stC = null, stLoading = false;
+const stCount = async qy => (await getCountFromServer(qy)).data().count;
+async function loadStats(){
+  if (stLoading) return; stLoading = true; say($("sMsg"), "", "ok"); $("sStamp").textContent = "Updating...";
+  try {
+    const C = n => collection(db, n), wk = Timestamp.fromMillis(Date.now() - 7 * 864e5);
+    const [qs, qw, qu, an, cm, ch, dc, rf, comps] = await Promise.all([
+      stCount(C("questions")), stCount(query(C("questions"), where("createdAt", ">=", wk))), stCount(query(C("questions"), where("answerCount", "==", 0))),
+      stCount(C("announcements")), stCount(C("competitions")), stCount(C("studyChannels")), stCount(C("studyDocs")), stCount(C("references")),
+      getDocs(query(C("competitions"), orderBy("createdAt", "desc"), limit(40)))
+    ]);
+    const team = comps.docs.filter(d => d.data().mode === "team").slice(0, 8);
+    const tc = await Promise.all(team.map(async d => ({ title: d.data().title || "Untitled",
+      teams: await stCount(collection(db, "competitions", d.id, "teams")), students: await stCount(collection(db, "competitions", d.id, "members")) })));
+    stC = { qs, qw, qu, an, cm, ch, dc, rf, tc }; $("sStamp").textContent = "Updated " + fmtTime(new Date());
+  } catch (err) { console.error(err); $("sStamp").textContent = "Could not update"; say($("sMsg"), adminErr(err)); }
+  stLoading = false; drawStats();
+}
+/* STATS START */
+function drawStats(){
+  const box = $("sCards"); if (!box) return; box.textContent = "";
+  const now = Date.now(), D = 864e5, ms = r => r.createdAt && r.createdAt.toMillis ? r.createdAt.toMillis() : 0;
+  const c = stC, v = k => c ? c[k] : "…";
+  const schools = {}; rows.forEach(r => { if (r.school) schools[r.school] = (schools[r.school] || 0) + 1; });
+  const groups = [
+    ["People", [["st", "Students", rows.length], ["nw", "New this week", rows.filter(r => now - ms(r) < 7 * D).length],
+      ["nm", "New this month", rows.filter(r => now - ms(r) < 30 * D).length], ["sc", "Schools", Object.keys(schools).length]]],
+    ["Community", [["qs", "Questions", v("qs")], ["qw", "Questions this week", v("qw")], ["qu", "Unanswered questions", v("qu")]]],
+    ["Content", [["cm", "Competitions", v("cm")], ["an", "Announcements", v("an")], ["ch", "Study channels", v("ch")],
+      ["dc", "Study files", v("dc")], ["rf", "Reference books", v("rf")]]]
+  ];
+  groups.forEach(([g, items]) => {
+    box.appendChild(el("h3", "stgh", g)); const gr = el("div", "stgrid");
+    items.forEach(([k, l, n]) => { const wait = k === "qu" && n > 0, d = el("div", "stc" + (wait ? " warn" : "") + (n === "…" ? " ld" : "")); d.dataset.k = k;
+      d.append(el("b", null, String(n)), el("span", null, l)); if (wait) d.appendChild(el("small", null, "Students are waiting for an answer")); gr.appendChild(d); });
+    box.appendChild(gr);
+  });
+  const day = t => new Date(t).toLocaleDateString("en-CA", { timeZone: TZ });
+  const keys = []; for (let i = 13; i >= 0; i--) keys.push(day(now - i * D));
+  const per = {}; rows.forEach(r => { const t = ms(r); if (t) { const k = day(t); per[k] = (per[k] || 0) + 1; } });
+  const max = Math.max(1, ...keys.map(k => per[k] || 0)), dz = $("sDays"); dz.textContent = "";
+  $("sTotal").textContent = "Total " + keys.reduce((a, k) => a + (per[k] || 0), 0);
+  keys.forEach(k => { const n = per[k] || 0, d = el("div"); d.title = k + ": " + n; const b = el("i"); b.style.height = (n / max * 72) + "%";
+    d.append(el("span", null, n ? String(n) : ""), b); dz.appendChild(d); });
+  const lab = $("sDays"); lab.querySelectorAll("div").forEach((d, i) => { const t = el("span", null, keys[i].slice(8)); t.style.marginTop = "4px"; d.appendChild(t); });
+  const sc = $("sSchools"); sc.textContent = "";
+  const top = Object.entries(schools).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if (!top.length) sc.appendChild(el("div", "meta", "No data yet."));
+  top.forEach(([s, n]) => { const r = el("div", "stbar"), u = el("u"), i = el("i"); i.style.width = (n / top[0][1] * 100) + "%"; u.appendChild(i);
+    const nm = el("span", null, s); nm.dir = "auto"; r.append(nm, u, el("em", null, String(n))); sc.appendChild(r); });
+  const tm = $("sTeams"); tm.textContent = "";
+  if (!c) tm.appendChild(el("div", "meta", "Loading..."));
+  else if (!c.tc.length) tm.appendChild(el("div", "meta", "No team competitions yet."));
+  else c.tc.forEach(x => { const d = el("div", "item"); const b = el("b", null, x.title); b.dir = "auto";
+    d.append(b, el("div", "meta", `${x.teams} team${x.teams === 1 ? "" : "s"} · ${x.students} student${x.students === 1 ? "" : "s"}`)); tm.appendChild(d); });
+}
+/* STATS END */
+$("sReload").addEventListener("click", () => { loadUsers(); loadStats(); });
+
 
 let editing = null;
 function openEdit(r){
@@ -3367,6 +3538,7 @@ Object.assign(ICON, {
   school: '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 10h.01"/>',
   file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  playc: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
   external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
 });
 const SUBJECTS = {
@@ -3391,21 +3563,21 @@ const driveId = u => {
 };
 const driveDl = id => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
 const subjectOpts = sel => Object.entries(SUBJECTS).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = v.name; sel.appendChild(o); });
-subjectOpts($("scSubject")); subjectOpts($("sdSubject"));
+subjectOpts($("scSubject")); subjectOpts($("sdSubject")); subjectOpts($("svSubject"));
 
 function drawSubjects(){
   const box = $("stSubjects"); box.textContent = "";
   Object.entries(SUBJECTS).forEach(([k, v]) => {
     const a = el("a", "sbtn"); a.href = "#study/" + k;
     const si = el("div", "si"); si.innerHTML = icon(v.ic, 28);
-    const t = el("div", "st2"); t.append(el("b", null, v.name), el("span", "d", "Channels and documents"));
+    const t = el("div", "st2"); t.append(el("b", null, v.name), el("span", "d", "Channels, documents and videos"));
     a.append(si, t); a.insertAdjacentHTML("beforeend", icon("right", 22)); box.appendChild(a);
   });
 }
 function drawSubject(k){
   const v = SUBJECTS[k]; $("sbTitle").textContent = v.name;
   const box = $("sbChoices"); box.textContent = "";
-  [["channels", "Channels", "Top YouTube channels for " + v.name, "video"], ["documents", "Documents", "Files you can download", "file"]].forEach(([p, name, d, ic]) => {
+  [["channels", "Channels", "Top YouTube channels for " + v.name, "video"], ["documents", "Documents", "Files you can download", "file"], ["videos", "Videos", "Recorded lessons to watch here", "playc"]].forEach(([p, name, d, ic]) => {
     const a = el("a", "sbtn"); a.href = `#study/${k}/${p}`;
     const si = el("div", "si"); si.innerHTML = icon(ic, 28);
     const t = el("div", "st2"); t.append(el("b", null, name), el("span", "d", d));
@@ -3449,30 +3621,198 @@ let slData = [], slKind = "documents";
 function drawSl(){
   const box = $("slList"), q = normQ($("slSearch").value), sc = slKind === "documents" ? $("slSchool").value : "";
   const rows = slData.filter(x => (!sc || x.school === sc) && (!q || normQ(x.name).includes(q) || normQ(x.school).includes(q)));
-  box.textContent = "";
-  $("slCount").textContent = (q || sc) ? `${rows.length} of ${slData.length}` : `${slData.length} ${slKind === "documents" ? "file" : "channel"}${slData.length === 1 ? "" : "s"}`;
+  box.textContent = ""; box.className = slKind === "videos" ? "vgrid" : "";
+  $("slCount").textContent = (q || sc) ? `${rows.length} of ${slData.length}` : `${slData.length} ${slKind === "documents" ? "file" : slKind === "videos" ? "video" : "channel"}${slData.length === 1 ? "" : "s"}`;
   if (!rows.length) return box.appendChild(el("p", "empty", "Nothing matches your search."));
-  rows.forEach(x => box.appendChild(slKind === "channels" ? channelCard(x) : docRow(x)));
+  rows.forEach(x => box.appendChild(slKind === "channels" ? channelCard(x) : slKind === "videos" ? videoCard(x) : docRow(x)));
 }
 $("slSearch").addEventListener("input", drawSl);
 $("slSchool").addEventListener("change", drawSl);
 let slTok = 0;
 async function openStudyList(k, kind){
-  const tok = ++slTok, v = SUBJECTS[k], isCh = kind === "channels";
+  const tok = ++slTok, v = SUBJECTS[k], isCh = kind === "channels", isVid = kind === "videos";
   $("slBack").href = "#study/" + k; $("slBackTxt").textContent = v.name;
-  $("slTitle").textContent = `${v.name}: ${isCh ? "Channels" : "Documents"}`;
-  $("slSub").textContent = isCh ? "Open a channel on YouTube with the View button." : "Press Download to save the file to your device.";
-  const box = $("slList"); slKind = kind; slData = []; $("slTools").classList.add("hidden"); $("slSearch").value = ""; $("slSchool").value = ""; $("slSchool")._sync(); $("slSchoolWrap").classList.toggle("hidden", isCh); $("slSearch").placeholder = isCh ? "Search channels" : "Search by file name or school";
-  box.textContent = ""; say($("slMsg"), "", "ok"); box.appendChild(skFrag(isCh ? skChannel(2) : skDoc(4)));
+  $("slTitle").textContent = `${v.name}: ${isVid ? "Videos" : isCh ? "Channels" : "Documents"}`;
+  $("slSub").textContent = isVid ? "Press Watch to open a lesson." : isCh ? "Open a channel on YouTube with the View button." : "Press Download to save the file to your device.";
+  const box = $("slList"); slKind = kind; slData = []; $("slTools").classList.add("hidden"); $("slSearch").value = ""; $("slSchool").value = ""; $("slSchool")._sync(); $("slSchoolWrap").classList.toggle("hidden", isCh || isVid); $("slSearch").placeholder = isVid ? "Search lessons" : isCh ? "Search channels" : "Search by file name or school";
+  box.textContent = ""; box.className = ""; say($("slMsg"), "", "ok"); box.appendChild(skFrag(isCh ? skChannel(2) : skDoc(4)));
   try {
-    const s = await getDocs(query(collection(db, isCh ? "studyChannels" : "studyDocs"), where("subject", "==", k)));
+    const s = await getDocs(query(collection(db, isVid ? "studyVideos" : isCh ? "studyChannels" : "studyDocs"), where("subject", "==", k)));
     if (tok !== slTok) return;
     const list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
     say($("slMsg"), "", "ok"); box.textContent = "";
-    if (!list.length) return box.appendChild(el("p", "empty", isCh ? "No channels have been added for this subject yet." : "No documents have been added for this subject yet."));
+    if (!list.length) return box.appendChild(el("p", "empty", isVid ? "No videos have been added for this subject yet." : isCh ? "No channels have been added for this subject yet." : "No documents have been added for this subject yet."));
     slData = list; $("slTools").classList.remove("hidden"); drawSl();
   } catch (err) { console.error(err); if (tok === slTok) { box.textContent = ""; say($("slMsg"), errText(err)); } }
 }
+
+// ---------- Lesson videos ----------
+const ytId = u => {
+  try {
+    const x = new URL(u), h = x.hostname.replace(/^(www|m)\./, "");
+    const id = h === "youtu.be" ? x.pathname.slice(1) : h === "youtube.com" ? (x.searchParams.get("v") || (x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/) || [])[1]) : "";
+    return /^[\w-]{11}$/.test(id || "") ? id : "";
+  } catch (_) { return ""; }
+};
+const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+function videoCard(v){
+  const d = el("article", "vcard"), im = el("img"), n = el("b", null, v.name), a = el("a", "btn", "Watch");
+  im.src = ytThumb(ytId(v.link)); im.alt = ""; im.loading = "lazy"; n.dir = "auto";
+  a.href = `#study/${v.subject}/videos/${v.id}`;
+  d.append(im, n, a); return d;
+}
+
+var vpKey = "";
+let ytApi = null, yt = null, ytTimer = 0, vpTok = 0, vpHide = 0, vpTap = 0, vpTapT = 0, vpWait = 0, vpPlayer = null;
+const loadYT = () => ytApi || (ytApi = new Promise((res, rej) => {
+  window.onYouTubeIframeAPIReady = res;
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = () => { ytApi = null; s.remove(); rej(new Error("YouTube blocked")); };
+  document.head.appendChild(s);
+}));
+const VP_IC = {"play": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 4l13 8-13 8z\" fill=\"currentColor\"/></svg>", "pause": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\" stroke-width=\"4\"/></svg>", "vol": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 5 6 9H2v6h4l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14\"/></svg>", "mute": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 5 6 9H2v6h4l5 4z\"/><path d=\"m22 9-6 6M16 9l6 6\"/></svg>"};
+const clock = t => { t = Math.floor(t || 0); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(t % 60).padStart(2, "0"); };
+const vpBusy = on => $("vp").classList.toggle("busy", on);
+const vpFill = (i, pct) => i.style.setProperty("--p", pct + "%");
+function vpIcon(id, name, label){ const b = $(id); b.innerHTML = VP_IC[name]; b.title = label; b.setAttribute("aria-label", label); }
+function vpShow(){
+  clearTimeout(vpHide); $("vp").classList.remove("idle");
+  vpHide = setTimeout(() => { if ($("vpMenu").hidden) $("vp").classList.add("idle"); }, 5000);
+}
+const vpMuteIcon = m => vpIcon("vpMute", m ? "mute" : "vol", m ? "Unmute" : "Mute");
+function stopVideo(){
+  vpTok++; clearInterval(ytTimer); clearTimeout(vpHide); clearTimeout(vpWait);
+  yt = null;
+  if (vpPlayer) { try { vpPlayer.destroy(); } catch (_) {} vpPlayer = null; }
+  $("vpStage").textContent = ""; $("vpMenu").hidden = true; $("vp").classList.remove("full", "idle", "busy"); vpFsIcon(); $("vp").classList.add("hidden");
+  if (document.fullscreenElement === $("vp")) document.exitFullscreen();
+}
+async function openVideo(k, id){
+  const tok = vpTok;
+  $("vpBack").href = `#study/${k}/videos`; $("vpTitle").textContent = ""; say($("vpMsg"), "", "ok");
+  $("vp").classList.remove("hidden"); $("vpCover").hidden = false; $("vpPoster").removeAttribute("src"); vpBusy(true);
+  $("vpSeek").value = 0; vpFill($("vpSeek"), 0); $("vpSeek").style.setProperty("--b", "0%"); vpFill($("vpVol"), $("vpVol").value);
+  $("vpTime").textContent = "0:00"; $("vpDur").textContent = " / 0:00"; vpIcon("vpPlay", "play", "Play");
+  $("vpRates").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.r === "1"));
+  const fail = text => { if (tok !== vpTok) return; clearTimeout(vpWait); vpBusy(false); $("vp").classList.add("hidden"); say($("vpMsg"), text); };
+  if (location.protocol === "file:") return fail("YouTube videos do not play when the page is opened as a file. Open the site from its web address or a local server.");
+  vpWait = setTimeout(() => fail("The video did not load. Check your connection or ad blocker, then refresh."), 15000);
+  try {
+    const s = await getDoc(doc(db, "studyVideos", id));
+    if (tok !== vpTok) return;
+    const vid = s.exists() ? ytId(s.data().link) : "";
+    if (!vid) return fail("This video is no longer available.");
+    $("vpTitle").textContent = s.data().name; $("vpPoster").src = ytThumb(vid);
+    await loadYT(); if (tok !== vpTok) return;
+    const host = el("div"); $("vpStage").appendChild(host);
+    const player = vpPlayer = new YT.Player(host, {
+      videoId: vid, host: "https://www.youtube-nocookie.com",
+      playerVars: { controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, origin: location.origin },
+      events: {
+        onReady: () => {
+          if (tok !== vpTok) return;
+          clearTimeout(vpWait); say($("vpMsg"), "", "ok"); yt = player; vpBusy(false); vpShow(); yt.setVolume(+$("vpVol").value); vpMuteIcon(yt.isMuted());
+          ytTimer = setInterval(() => {
+            const t = yt.getCurrentTime() || 0, all = yt.getDuration() || 0;
+            if (all && !$("vpSeek").matches(":active")) { $("vpSeek").value = t / all * 1000; vpFill($("vpSeek"), t / all * 100); }
+            $("vpSeek").style.setProperty("--b", (yt.getVideoLoadedFraction() || 0) * 100 + "%");
+            $("vpTime").textContent = clock(t); $("vpDur").textContent = " / " + clock(all);
+          }, 300);
+        },
+        onStateChange: e => {
+          if (tok !== vpTok) return;
+          vpBusy(e.data === 3);
+          vpIcon("vpPlay", e.data === 1 ? "pause" : "play", e.data === 1 ? "Pause" : "Play");
+          if (e.data === 1) $("vpCover").hidden = true;
+          if (e.data === 0) $("vpCover").hidden = false;
+          vpShow();
+        },
+        onAutoplayBlocked: () => { vpBusy(false); },
+        onError: () => fail("This video cannot be played here. Ask an admin to check the link and that embedding is allowed.")
+      }
+    });
+  } catch (err) { console.error(err); fail(errText(err)); }
+}
+const vpToggle = () => {
+  if (!yt) return;
+  if (yt.getPlayerState() === 1) return yt.pauseVideo();
+  if (!$("vpCover").hidden) vpBusy(true);
+  yt.playVideo();
+};
+const vpJump = s => { if (yt) { yt.seekTo(Math.max(0, yt.getCurrentTime() + s), true); vpShow(); } };
+const vpMute = () => { if (!yt) return; const m = yt.isMuted(); m ? yt.unMute() : yt.mute(); vpMuteIcon(!m); };
+function vpFsIcon(){
+  const on = document.fullscreenElement === $("vp") || $("vp").classList.contains("full");
+  $("vpFull").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (on ? "M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5" : "M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5") + '"/></svg>';
+  $("vpFull").title = on ? "Exit fullscreen" : "Fullscreen"; $("vpFull").setAttribute("aria-label", $("vpFull").title);
+}
+document.addEventListener("fullscreenchange", () => { vpFsIcon(); vpShow(); if (!document.fullscreenElement) try { screen.orientation.unlock(); } catch (_) {} });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("vp").classList.contains("full")) vpFull(); });
+const vpFull = () => {
+  const b = $("vp");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (b.classList.contains("full")) { b.classList.remove("full"); vpFsIcon(); }
+  else if (b.requestFullscreen) b.requestFullscreen().then(() => screen.orientation?.lock?.("landscape").catch(() => {})).catch(() => { b.classList.add("full"); vpFsIcon(); });
+  else { b.classList.add("full"); vpFsIcon(); } // iPhone Safari
+};
+$("vpPlay").onclick = $("vpCover").onclick = vpToggle;
+$("vpBk").onclick = () => vpJump(-10); $("vpFw").onclick = () => vpJump(10);
+$("vpMute").onclick = vpMute; $("vpFull").onclick = vpFull;
+$("vpGear").onclick = () => { $("vpMenu").hidden = !$("vpMenu").hidden; vpShow(); };
+$("vpRates").onclick = e => {
+  const b = e.target.closest("button"); if (!b || !yt) return;
+  yt.setPlaybackRate(+b.dataset.r); $("vpRates").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("vpMenu").hidden = true; vpShow();
+};
+// Mouse: click plays/pauses, double click is fullscreen. Touch: tap shows/hides the bar, double tap on a side skips 10s.
+$("vpShield").onpointerup = e => {
+  if (!$("vpMenu").hidden) { $("vpMenu").hidden = true; return; }
+  const dbl = e.timeStamp - vpTap < 300; vpTap = dbl ? 0 : e.timeStamp; clearTimeout(vpTapT);
+  if (e.pointerType === "mouse") { if (dbl) { vpToggle(); vpFull(); } else { vpToggle(); vpShow(); } return; }
+  const x = e.offsetX / e.currentTarget.offsetWidth; // local coordinates, correct when rotated
+  if (dbl) vpJump(x < .5 ? -10 : 10);
+  else vpTapT = setTimeout(() => { if ($("vp").classList.contains("idle")) vpShow(); else $("vp").classList.add("idle"); }, 300);
+};
+$("vp").onpointermove = e => { if (e.pointerType === "mouse") vpShow(); };
+$("vpBar").onpointerdown = vpShow;
+$("vpSeek").oninput = e => { vpShow(); vpFill(e.target, e.target.value / 10); if (yt) yt.seekTo(e.target.value / 1000 * yt.getDuration(), true); };
+$("vpVol").oninput = e => { vpShow(); vpFill(e.target, e.target.value); if (yt) { yt.unMute(); yt.setVolume(+e.target.value); vpMuteIcon(false); } };
+$("vp").oncontextmenu = e => e.preventDefault();
+document.addEventListener("keydown", e => {
+  if (!yt || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,select,button,textarea")) return;
+  const act = { " ": vpToggle, k: vpToggle, ArrowLeft: () => vpJump(-10), ArrowRight: () => vpJump(10), f: vpFull, m: vpMute }[e.key];
+  if (act) { e.preventDefault(); act(); vpShow(); }
+});
+
+async function loadVideoAdmin(){
+  const box = $("svList"); skPut(box, skAnn(2));
+  try {
+    const s = await getDocs(query(collection(db, "studyVideos"), orderBy("createdAt", "desc"), limit(300)));
+    box.textContent = "";
+    if (s.empty) return box.appendChild(el("p", "empty", "Nothing added yet."));
+    s.docs.forEach(r => {
+      const v = r.data(), d = el("div", "item"), t = el("b", null, v.name), x = el("button", "sm del", "Delete"); t.dir = "auto"; x.type = "button";
+      x.onclick = async () => {
+        if (!confirm(`Delete "${v.name}"?`)) return;
+        try { await deleteDoc(r.ref); loadVideoAdmin(); } catch (err) { console.error(err); say($("svMsg"), adminErr(err)); }
+      };
+      const row = el("div"); row.style.marginTop = "10px"; row.appendChild(x);
+      d.append(t, el("div", "meta", (SUBJECTS[v.subject]?.name || v.subject) + " · " + fmt(v.createdAt)), row); box.appendChild(d);
+    });
+  } catch (err) { console.error(err); box.textContent = ""; say($("svMsg"), adminErr(err)); }
+}
+$("svForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("svMsg"), btn = $("svSubmit"), subject = $("svSubject").value, name = $("svName").value.trim().replace(/\s+/g, " "), vid = ytId($("svLink").value.trim());
+  if (!SUBJECTS[subject]) return say(m, "Choose a subject.");
+  if (name.length < 3) return say(m, "Enter the lesson name (3+ characters).");
+  if (!vid) return say(m, "Paste a YouTube video link, for example https://youtu.be/...");
+  btn.disabled = true; say(m, "Saving...", "ok");
+  try {
+    await addDoc(collection(db, "studyVideos"), { subject, name, link: "https://youtu.be/" + vid, createdAt: serverTimestamp() });
+    $("svName").value = $("svLink").value = ""; say(m, "Video added.", "ok"); loadVideoAdmin();
+  } catch (err) { console.error(err); say(m, adminErr(err)); }
+  finally { btn.disabled = false; }
+});
 
 // Admin: add and delete channels and documents
 let scProf = "", scCov = "", scRows = [], sdRows = [];
@@ -3490,7 +3830,7 @@ pickPhoto($("scProfBtn"), $("scProfFile"), $("scProfPrev"), 240, 50000, d => scP
 pickPhoto($("scCovBtn"), $("scCovFile"), $("scCovPrev"), 1000, 130000, d => scCov = d, $("scMsg"));
 
 async function loadStudyAdmin(){
-  loadRefAdmin();
+  loadRefAdmin(); loadVideoAdmin();
   skPut($("scList"), skAnn(2)); skPut($("sdList"), skAnn(2));
   try {
     const [a, b] = await Promise.all([getDocs(query(collection(db, "studyChannels"), orderBy("createdAt", "desc"), limit(200))), getDocs(query(collection(db, "studyDocs"), orderBy("createdAt", "desc"), limit(300)))]);
@@ -4307,6 +4647,40 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
 addEventListener("hashchange",()=>set(false));
 })();
 </script>
+<style>
+.stgh{font-size:.76rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.stc{background:#fff;border:1px solid var(--line);padding:14px 16px;min-width:0}
+.stc b{display:block;font-size:1.75rem;line-height:1.15;color:var(--navy);font-variant-numeric:tabular-nums}
+.stc span{display:block;font-size:.86rem;color:var(--mute);margin-top:2px}
+.stc small{display:block;font-size:.78rem;color:var(--err);margin-top:6px}
+.stc.warn{border-left:4px solid var(--err)}
+.stc.ld b{color:#b9bed0}
+#tabSta .card h2{margin:0 0 2px}
+#tabSta .card{margin-top:20px}
+.stdays{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:16px;border-bottom:1px solid var(--line)}
+.stdays div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.7rem;color:var(--mute);text-align:center}
+.stdays i{display:block;width:100%;background:var(--navy);min-height:2px;margin:2px 0 0;border-radius:2px 2px 0 0}
+.stdays div:last-child i{background:#4a5bd1}
+.stcap{display:flex;justify-content:space-between;margin-top:6px;font-size:.78rem}
+.stbar{display:grid;grid-template-columns:minmax(90px,36%) 1fr 34px;gap:10px;align-items:center;margin-top:12px;font-size:.92rem}
+.stbar span{overflow-wrap:anywhere;line-height:1.3}
+.stbar u{display:block;height:10px;background:var(--tint);text-decoration:none;border-radius:2px;overflow:hidden}
+.stbar u i{display:block;height:100%;background:var(--navy)}
+.stbar em{font-style:normal;text-align:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#sTeams .item:first-child{padding-top:6px}#sTeams .item:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:700px){
+  .subtabs button[data-tab="sta"]{grid-column:1/-1}
+  .stgh{margin:22px 2px 8px}
+  .stgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .stgrid .stc:last-child:nth-child(odd){grid-column:1/-1}
+  .stc{padding:12px 14px}.stc b{font-size:1.5rem}.stc span{font-size:.82rem}
+  #vAdmin #sReload{margin:0;min-height:40px;padding:0 18px}
+  #tabSta .card h2{font-size:1.15rem}
+  .stdays{height:130px;gap:3px}
+  .stbar{grid-template-columns:minmax(80px,38%) 1fr 28px;gap:8px}
+}
+</style>
 <!-- ===== Admin guided tour (first-time simulation) ===== -->
 <style>
 #tBlock{position:fixed;inset:0;z-index:9998;background:transparent;touch-action:none}
@@ -4347,7 +4721,7 @@ const tabEl=n=>$('.subtabs button[data-tab="'+n+'"]');
 const S=[
  {ar:["أهلاً بيك في لوحة الأدمن 👋","من دلوقتي بقيت أدمن. هعدّي معاك على الصفحة كلها خطوة بخطوة، وكل اللي هتشوفه هنا مجرد عرض تجريبي."],
   en:["Welcome to the Admin panel 👋","You are now an admin. Let's walk through the whole page step by step. Everything you see is just a demo."]},
- {t:".subtabs",tab:"acc",ar:["أربع تابات رئيسية","الصفحة مقسومة: الحسابات، الإعلانات، المسابقات، والمذاكرة. هنزورهم واحدة واحدة."],en:["Four main tabs","Accounts, Announcements, Competitions and Study. We'll visit each one."]},
+ {t:".subtabs",tab:"acc",ar:["خمس تابات رئيسية","الصفحة مقسومة: الحسابات، الإعلانات، المسابقات، المذاكرة، والإحصائيات. هنزورهم واحدة واحدة."],en:["Five main tabs","Accounts, Announcements, Competitions, Study and Statistics. We'll visit each one."]},
  {t:"#aSearch",tab:"acc",ar:["البحث عن طالب","بتكتب الاسم أو الـ ID أو الموبايل أو المدرسة، والقايمة بتتصفّى وانت بتكتب."],en:["Find a student","Type a name, ID, phone or school and the list filters as you type."],
   act:async id=>{await sleep(400);await type("#aSearch",first(),id);await sleep(900)}},
  {t:"#aSchool",tab:"acc",ar:["فلتر المدرسة","عايز طلاب مدرسة معينة بس؟ اختارها من القايمة دي."],en:["School filter","Only want one school's students? Pick it here."]},
@@ -4368,6 +4742,12 @@ const S=[
  {t:"#scForm",tab:"std",ar:["تاب المذاكرة: قنوات يوتيوب","بتضيف قناة لكل مادة بالاسم واللينك وصورة البروفايل والغلاف."],en:["Study tab: YouTube channels","Add a channel per subject with its name, link, profile photo and cover."]},
  {t:"#sdForm",tab:"std",ar:["ملفات المذاكرة","بتضيف ملف بلينك Google Drive. لازم تخلّي الملف Anyone with the link عشان الطلاب يحمّلوه."],en:["Study documents","Add a file with a Google Drive link. Set it to Anyone with the link so students can download it."]},
  {t:"#rfForm",tab:"std",ar:["كتب المراجع","العنوان والمؤلف وصورة الغلاف ولينك درايف، وبتظهر للطلاب في المكتبة."],en:["Reference books","Title, author, cover image and Drive link. They show up in the students' library."]},
+ {t:"#sCards",tab:"sta",ar:["تاب الإحصائيات","أرقام المنصة كلها في مكان واحد: عدد الطلاب، الجداد الأسبوع والشهر، المدارس، الأسئلة، المسابقات، وملفات المذاكرة."],en:["Statistics tab","The platform's numbers in one place: students, new accounts this week and month, schools, questions, competitions and study files."]},
+ {t:'#sCards [data-k="qu"]',tab:"sta",ar:["أسئلة من غير إجابة","عدد الأسئلة اللي لسه ماحدش جاوب عليها. لو الرقم كبير، نبّه الطلاب يساعدوا بعض أو جاوب بنفسك."],en:["Unanswered questions","How many questions still have no answer. If it's high, nudge students to help each other."]},
+ {t:()=>$("#sDays").closest(".card"),tab:"sta",ar:["التسجيلات الجديدة","رسم بياني بعدد الحسابات الجديدة في آخر 14 يوم، تعرف منه الناس بتسجّل إمتى."],en:["New sign-ups","A chart of new accounts over the last 14 days, so you can see when people join."]},
+ {t:()=>$("#sSchools").closest(".card"),tab:"sta",ar:["الطلاب حسب المدرسة","ترتيب أكتر المدارس تسجيلاً، عشان تعرف المنصة منتشرة فين ومحتاجة تعريف فين."],en:["Students by school","Top schools by number of students, to see where the platform is strong and where it needs promotion."]},
+ {t:()=>$("#sTeams").closest(".card"),tab:"sta",ar:["المسابقات الجماعية","عدد الفرق وعدد الطلاب المشتركين في كل مسابقة جماعية."],en:["Team competitions","The number of teams and students taking part in each team competition."]},
+ {t:"#sReload",tab:"sta",ar:["تحديث الأرقام","Refresh بيجيب أحدث الأرقام. الأرقام بتتحسب وقت ما تفتح التاب، مش لحظة بلحظة."],en:["Refresh the numbers","Refresh pulls the latest numbers. They're calculated when you open the tab, not live."]},
  {ar:["خلصنا! 🎉","دي كانت الصفحة كلها. بالتوفيق في إدارة المنصة!"],en:["That's everything! 🎉","You've seen the whole page. Good luck managing the platform!"]}
 ];
 let run=0,idx=0,playing=true,open=false,timer=0,tgt=null,uid="x",raf=0,els={};

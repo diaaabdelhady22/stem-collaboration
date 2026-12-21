@@ -530,6 +530,23 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Lesson videos: the app stores every link as https://youtu.be/<11-char id>
+    match /studyVideos/{id} {
+      allow read: if request.auth != null;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['subject', 'name', 'link', 'createdAt'])
+        && request.resource.data.keys().hasAll(['subject', 'name', 'link', 'createdAt'])
+        && validSubject(request.resource.data.subject)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 3
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.link is string
+        && request.resource.data.link.matches('https://youtu[.]be/[A-Za-z0-9_-]{11}')
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
     match /studyDocs/{id} {
       allow read: if request.auth != null;
       allow create: if isAdmin()
