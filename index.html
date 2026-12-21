@@ -466,6 +466,29 @@ footer :focus-visible{outline-color:#fff}
 .f-terms{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border:1px solid rgba(255,255,255,.55);border-radius:3px;color:#fff!important;font-weight:600;text-decoration:none}
 .f-terms:hover{background:rgba(255,255,255,.12)}
 
+/* Founders */
+.founders{max-width:800px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:14px 16px}
+.founders .ftitle{grid-column:1/-1;font-size:1.8rem;margin-bottom:10px}
+.founders img{display:block;object-fit:cover;background:var(--tint)}
+.lead-founder,.orgs li{background:#fff;border:1px solid var(--line);border-radius:20px}
+.lead-founder{grid-column:1;grid-row:2/span 3;padding:12px}
+.lead-founder img{width:100%;height:auto;aspect-ratio:1;border-radius:12px}
+.lead-founder b{display:block;margin:14px 6px 0;font:600 1.5rem/1.3 'Source Serif 4',Georgia,serif;color:var(--navy)}
+.lead-founder p{color:var(--mute);margin:4px 6px 6px}
+.orgs{display:contents;list-style:none;padding:0}
+.orgs li{grid-column:2;display:flex;align-items:center;gap:18px;padding:10px}
+.orgs img{flex:none;width:112px;height:112px;border-radius:12px}
+.orgs b{display:block;color:var(--navy);font-size:1.1rem;line-height:1.35}
+.orgs span{display:block;color:var(--mute);font-size:.9rem}
+@media(max-width:700px){
+  .founders{grid-template-columns:1fr;gap:10px}
+  .founders .ftitle{font-size:1.5rem}
+  .lead-founder{grid-row:auto}
+  .orgs li{grid-column:1;gap:14px;padding:10px;border-radius:16px}
+  .orgs img{width:72px;height:72px}
+  .orgs b{font-size:1rem}
+}
+
 /* Terms */
 .terms{max-width:820px;margin:0 auto;counter-reset:t}
 .terms h1{font-size:2.1rem}
@@ -921,6 +944,23 @@ dialog.wide{width:min(560px,94vw)}
     <h2 class="serif h2s">Open to every STEM school</h2>
     <ul class="schools" id="schoolList"></ul>
   </div></section>
+  <section class="band white"><div class="in">
+  <div class="founders">
+    <h2 class="ftitle">The people behind it</h2>
+    <div class="lead-founder">
+      <img src="1.png" alt="Diaa Abdelhady Abdelzien" width="184" height="184" loading="lazy">
+      <div>
+        <b>Diaa Abdelhady Abdelzien</b>
+      <p>Founder and owner. He built everything on the platform.</p>
+      </div>
+    </div>
+    <ul class="orgs">
+      <li><img src="2.png" alt="Mohamed Ali Elfeel" width="104" height="104" loading="lazy"><div><b>Mohamed Ali Elfeel</b><span>Organizer</span></div></li>
+      <li><img src="3.png" alt="Abdelrahman Waleed" width="104" height="104" loading="lazy"><div><b>Abdelrahman Waleed</b><span>Organizer</span></div></li>
+      <li><img src="4.png" alt="Mahmoud Mostafa Elfeky" width="104" height="104" loading="lazy"><div><b>Mahmoud Mostafa Elfeky</b><span>Organizer</span></div></li>
+    </ul>
+  </div>
+  </div></section>
   <section class="closing"><div class="in">
     <h2>Ready to join STEM Collaboration?</h2>
     <a class="btn" href="#signin">Sign in</a>
@@ -1262,6 +1302,24 @@ dialog.wide{width:min(560px,94vw)}
 </main>
 
 <!-- Terms -->
+<main id="vFounders" class="in pg hidden">
+  <div class="founders">
+    <h1 class="ftitle">The people behind it</h1>
+    <div class="lead-founder">
+      <img src="1.png" alt="Diaa Abdelhady Abdelzien" width="184" height="184" loading="lazy">
+      <div>
+        <b>Diaa Abdelhady Abdelzien</b>
+      <p>Founder and owner. He built everything on the platform.</p>
+      </div>
+    </div>
+    <ul class="orgs">
+      <li><img src="2.png" alt="Mohamed Ali Elfeel" width="104" height="104" loading="lazy"><div><b>Mohamed Ali Elfeel</b><span>Organizer</span></div></li>
+      <li><img src="3.png" alt="Abdelrahman Waleed" width="104" height="104" loading="lazy"><div><b>Abdelrahman Waleed</b><span>Organizer</span></div></li>
+      <li><img src="4.png" alt="Mahmoud Mostafa Elfeky" width="104" height="104" loading="lazy"><div><b>Mahmoud Mostafa Elfeky</b><span>Organizer</span></div></li>
+    </ul>
+  </div>
+</main>
+
 <main id="vTerms" class="in pg hidden">
   <div class="terms">
     <a class="back link" href="#"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Back</a>
@@ -1669,6 +1727,7 @@ dialog.wide{width:min(560px,94vw)}
         <li class="f-in hidden"><a href="#qa">Q&amp;A</a></li>
         <li class="f-in hidden"><a href="#students">Students</a></li>
         <li class="f-in hidden"><a href="#profile">My profile</a></li>
+        <li><a href="#founders">Founders</a></li>
         <li><a href="#terms">Terms &amp; copyright</a></li>
       </ul>
     </nav>
@@ -1918,9 +1977,10 @@ function render(){
   const h = location.hash.replace("#", ""), [h0, hid, h2, h3] = h.split("/");
   let view;
   if (h === "terms") view = "vTerms";
+  else if (h === "founders") view = "vFounders";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
   else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : h2 === "videos" ? (h3 ? "vVideo" : "vStudyList") : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vHome", "vAuth", "vTerms", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  ["vBoot", "vHome", "vAuth", "vTerms", "vFounders", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
