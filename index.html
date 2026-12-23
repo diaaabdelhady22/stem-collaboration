@@ -354,7 +354,23 @@ dialog.lb img{display:block;max-width:92vw;max-height:86vh}
 .docrow .fi{flex:none;width:44px;height:44px;background:var(--tint);color:var(--navy);display:flex;align-items:center;justify-content:center;border-radius:4px}
 .docrow .dn{flex:1;min-width:0;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
 .docrow .btn{padding:9px 20px;display:inline-flex;align-items:center;gap:8px;flex:none}
+.stdhead{max-width:720px;margin:56px 0 20px;padding-bottom:10px;border-bottom:2px solid var(--navy);color:var(--navy);font-size:1.7rem}
+.stdhead:first-child{margin-top:0}
+#sdForm{margin-top:28px}
+.folderlink{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);padding:18px 20px;margin-bottom:12px;color:var(--navy);text-decoration:none;font-weight:600}
+.folderlink:hover{background:var(--tint)}
+.folderlink span{flex:1;min-width:0;overflow-wrap:anywhere}
+.folderlink small{font-weight:400;color:var(--mute)}
 .docrow{position:relative}
+.folder{margin-bottom:12px}
+.folder>summary{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:600;color:var(--navy);list-style:none}
+.folder>summary::-webkit-details-marker{display:none}
+.folder>summary>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.folder>summary small{font-weight:400;color:var(--mute)}
+.folder>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px}
+.folder[open]>summary::after{transform:rotate(45deg)}
+.folder .in{padding:12px 0 4px}
+.folder .acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .docrow.hasinfo{padding-right:56px}
 .docrow .dinfo{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .docrow .dinfo:hover,.docrow .dinfo[aria-expanded=true]{background:var(--tint);color:var(--navy)}
@@ -1558,6 +1574,7 @@ footer h3{line-height:50px;margin-bottom:8px}
   </section>
 
   <section id="tabStudy" class="hidden">
+    <h2 class="serif stdhead">Channels</h2>
     <form class="box wide" id="scForm" novalidate>
       <h2 class="serif">Add a YouTube channel</h2>
       <label for="scSubject">Subject</label><select id="scSubject"></select>
@@ -1575,20 +1592,31 @@ footer h3{line-height:50px;margin-bottom:8px}
       <button class="btn full" type="submit" id="scSubmit">Add channel</button>
       <div class="msg-line" id="scMsg" role="alert"></div>
     </form>
-    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Channels</h2><div id="scList"></div></div>
+    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Added channels</h2><div id="scList"></div></div>
+
+    <h2 class="serif stdhead">Documents</h2>
+    <form class="box wide" id="sfForm" novalidate>
+      <h2 class="serif">New folder</h2>
+      <label for="sfSubject">Subject</label><select id="sfSubject"></select>
+      <label for="sfName">Folder name</label><input id="sfName" maxlength="60" dir="auto">
+      <button class="btn full" type="submit">Create folder</button>
+      <div class="msg-line" id="sfMsg" role="alert"></div>
+    </form>
 
     <form class="box wide" id="sdForm" novalidate style="margin-top:40px">
       <h2 class="serif">Add a document</h2>
       <label for="sdSubject">Subject</label><select id="sdSubject"></select>
+      <label for="sdFolder">Folder</label><select id="sdFolder"></select>
       <label for="sdName">File name</label><input id="sdName" maxlength="100" dir="auto">
       <label for="sdLink">Google Drive link</label><input id="sdLink" type="url" placeholder="https://drive.google.com/file/d/.../view" maxlength="300">
       <div class="hint">In Google Drive, set the file to "Anyone with the link" so students can download it. The file will show the school of your own account.</div>
       <button class="btn full" type="submit">Add document</button>
       <div class="msg-line" id="sdMsg" role="alert"></div>
     </form>
-    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Documents</h2><div id="sdList"></div></div>
+    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Folders and files</h2><div id="sdList"></div></div>
 
-    <form class="box wide" id="svForm" novalidate style="margin-top:40px">
+    <h2 class="serif stdhead">Videos</h2>
+    <form class="box wide" id="svForm" novalidate>
       <h2 class="serif">Add a lesson video</h2>
       <label for="svSubject">Subject</label><select id="svSubject"></select>
       <label for="svName">Lesson name</label><input id="svName" maxlength="100" dir="auto">
@@ -1596,9 +1624,10 @@ footer h3{line-height:50px;margin-bottom:8px}
       <button class="btn full" type="submit" id="svSubmit">Add video</button>
       <div class="msg-line" id="svMsg" role="alert"></div>
     </form>
-    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Lesson videos</h2><div id="svList"></div></div>
+    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Added videos</h2><div id="svList"></div></div>
 
-    <form class="box wide" id="rfForm" novalidate style="margin-top:40px">
+    <h2 class="serif stdhead">References</h2>
+    <form class="box wide" id="rfForm" novalidate>
       <h2 class="serif">Add a reference book</h2>
       <label for="rfSubject">Subject</label><select id="rfSubject"></select>
       <label for="rfTitle">Book title</label><input id="rfTitle" maxlength="150" dir="auto">
@@ -1613,7 +1642,7 @@ footer h3{line-height:50px;margin-bottom:8px}
       <button class="btn full" type="submit" id="rfSubmit">Add reference</button>
       <div class="msg-line" id="rfMsg" role="alert"></div>
     </form>
-    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Reference books</h2><div id="rfList"></div></div>
+    <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Added books</h2><div id="rfList"></div></div>
   </section>
 </main>
 
@@ -2116,7 +2145,7 @@ function render(){
   if (view === "vProfile") openProfile(h0 === "student" ? decodeURIComponent(hid) : currentUser.uid);
   if (view === "vStudy") drawSubjects();
   if (view === "vSubject") drawSubject(hid);
-  if (view === "vStudyList") openStudyList(hid, h2);
+  if (view === "vStudyList") openStudyList(hid, h2, h3);
   const vKey = view === "vVideo" ? currentUser.uid + "/" + h : "";
   if (vKey !== vpKey) { stopVideo(); vpKey = vKey; if (vKey) openVideo(hid, decodeURIComponent(h3)); }
   if (view !== "vBook") closeReader();
@@ -3735,7 +3764,7 @@ const driveId = u => {
 };
 const driveDl = id => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
 const subjectOpts = sel => Object.entries(SUBJECTS).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = v.name; sel.appendChild(o); });
-subjectOpts($("scSubject")); subjectOpts($("sdSubject")); subjectOpts($("svSubject"));
+subjectOpts($("scSubject")); subjectOpts($("sdSubject")); subjectOpts($("sfSubject")); subjectOpts($("svSubject"));
 
 function drawSubjects(){
   const box = $("stSubjects"); box.textContent = "";
@@ -3770,6 +3799,25 @@ function channelCard(c){
 function closeInfoPops(){ document.querySelectorAll(".dpop:not(.hidden)").forEach(p => { p.classList.add("hidden"); p.parentElement.querySelector(".dinfo")?.setAttribute("aria-expanded", "false"); }); }
 document.addEventListener("click", e => { if (!e.target.closest(".dpop")) closeInfoPops(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeInfoPops(); });
+ICON.folder = '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
+let slFolders = [];
+function folderEl(name, count, open){
+  const d = el("details", "folder"), s = el("summary"), n = el("span", null, name), box = el("div", "in");
+  n.dir = "auto"; s.insertAdjacentHTML("beforeend", icon("folder", 22));
+  s.append(n, el("small", null, `${count} file${count === 1 ? "" : "s"}`)); d.append(s, box); d.open = !!open;
+  return { d, box };
+}
+const byName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
+// Students see the folders first; each folder is its own page (#study/<subject>/documents/<folder>).
+// Older files with no folder are in "Other files".
+let slFolder = "";
+const folderIdOf = x => slFolders.some(f => f.id === x.folder) ? x.folder : "other";
+function folderLink(k, f, count){
+  const a = el("a", "folderlink"), n = el("span", null, f.name); n.dir = "auto";
+  a.href = `#study/${k}/documents/${encodeURIComponent(f.id)}`;
+  a.insertAdjacentHTML("beforeend", icon("folder", 22));
+  a.append(n, el("small", null, `${count} file${count === 1 ? "" : "s"}`)); return a;
+}
 function docRow(x){
   const d = el("div", "docrow"), fi = el("div", "fi"); fi.innerHTML = icon("file", 22);
   const dn = el("div", "dn"), n = el("div", null, x.name); n.dir = "auto"; dn.appendChild(n);
@@ -3792,16 +3840,26 @@ const normQ = t => (t || "").toString().toLowerCase().normalize("NFKD")
 let slData = [], slKind = "documents";
 function drawSl(){
   const box = $("slList"), q = normQ($("slSearch").value), sc = slKind === "documents" ? $("slSchool").value : "";
-  const rows = slData.filter(x => (!sc || x.school === sc) && (!q || normQ(x.name).includes(q) || normQ(x.school).includes(q)));
+  const rows = slData.filter(x => (!sc || x.school === sc) && (!q || normQ(x.name).includes(q) || normQ(x.school).includes(q) || normQ(slFolders.find(f => f.id === x.folder)?.name).includes(q)));
   box.textContent = ""; box.className = slKind === "videos" ? "vgrid" : "";
   $("slCount").textContent = (q || sc) ? `${rows.length} of ${slData.length}` : `${slData.length} ${slKind === "documents" ? "file" : slKind === "videos" ? "video" : "channel"}${slData.length === 1 ? "" : "s"}`;
   if (!rows.length) return box.appendChild(el("p", "empty", "Nothing matches your search."));
+  if (slKind === "documents" && !slFolder) {
+    $("slCount").textContent = "";
+    if (q || sc) return rows.forEach(x => box.appendChild(docRow(x)));
+    [...slFolders, { id: "other", name: "Other files" }].forEach(f => {
+      const n = slData.filter(x => folderIdOf(x) === f.id).length;
+      if (n) box.appendChild(folderLink(slSubject, f, n));
+    });
+    return;
+  }
   rows.forEach(x => box.appendChild(slKind === "channels" ? channelCard(x) : slKind === "videos" ? videoCard(x) : docRow(x)));
 }
 $("slSearch").addEventListener("input", drawSl);
 $("slSchool").addEventListener("change", drawSl);
-let slTok = 0;
-async function openStudyList(k, kind){
+let slTok = 0, slSubject = "";
+async function openStudyList(k, kind, folder){
+  slSubject = k; slFolder = kind === "documents" && folder ? decodeURIComponent(folder) : "";
   const tok = ++slTok, v = SUBJECTS[k], isCh = kind === "channels", isVid = kind === "videos";
   $("slBack").href = "#study/" + k; $("slBackTxt").textContent = v.name;
   $("slTitle").textContent = `${v.name}: ${isVid ? "Videos" : isCh ? "Channels" : "Documents"}`;
@@ -3811,11 +3869,21 @@ async function openStudyList(k, kind){
   box.appendChild(skFrag(isCh ? skChannel(2) : isVid ? skRepeat(() => `<div class="vcard" aria-hidden="true">${skB("", "aspect-ratio:16/9;border-radius:0")}<div style="padding:8px 16px 16px">${skL("75%", "t")}${skB("", "height:50px;margin-top:14px")}</div></div>`, 4) : skDoc(4)));
   try {
     const s = await getDocs(query(collection(db, isVid ? "studyVideos" : isCh ? "studyChannels" : "studyDocs"), where("subject", "==", k)));
+    const fs = kind === "documents" ? await getDocs(query(collection(db, "studyFolders"), where("subject", "==", k))) : null;
     if (tok !== slTok) return;
+    slFolders = fs ? fs.docs.map(d => ({ id: d.id, ...d.data() })).sort(byName) : [];
     const list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
     say($("slMsg"), "", "ok"); box.textContent = "";
     if (!list.length) return box.appendChild(el("p", "empty", isVid ? "No videos have been added for this subject yet." : isCh ? "No channels have been added for this subject yet." : "No documents have been added for this subject yet."));
-    slData = list; $("slTools").classList.remove("hidden"); drawSl();
+    if (slFolder) {
+      const name = slFolder === "other" ? "Other files" : slFolders.find(f => f.id === slFolder)?.name;
+      $("slBack").href = `#study/${k}/documents`; $("slBackTxt").textContent = `${v.name} documents`;
+      $("slTitle").textContent = name || "Folder not found";
+      const inside = list.filter(x => folderIdOf(x) === slFolder);
+      if (!inside.length) return box.appendChild(el("p", "empty", "There are no files in this folder."));
+      slData = inside;
+    } else slData = list;
+    $("slTools").classList.remove("hidden"); drawSl();
   } catch (err) { console.error(err); if (tok === slTok) { box.textContent = ""; say($("slMsg"), errText(err)); } }
 }
 
@@ -3988,7 +4056,7 @@ $("svForm").addEventListener("submit", async e => {
 });
 
 // Admin: add and delete channels and documents
-let scProf = "", scCov = "", scRows = [], sdRows = [];
+let scProf = "", scCov = "", scRows = [], sdRows = [], sfRows = [];
 const pickPhoto = (btn, file, prev, maxDim, maxChars, setter, msg) => {
   btn.addEventListener("click", () => file.click());
   file.addEventListener("change", async e => {
@@ -4006,7 +4074,8 @@ async function loadStudyAdmin(){
   loadRefAdmin(); loadVideoAdmin();
   skPut($("scList"), skAnn(2)); skPut($("sdList"), skAnn(2));
   try {
-    const [a, b] = await Promise.all([getDocs(query(collection(db, "studyChannels"), orderBy("createdAt", "desc"), limit(200))), getDocs(query(collection(db, "studyDocs"), orderBy("createdAt", "desc"), limit(300)))]);
+    const [a, b] = await Promise.all([getDocs(query(collection(db, "studyChannels"), orderBy("createdAt", "desc"), limit(200))), getDocs(query(collection(db, "studyDocs"), orderBy("createdAt", "desc")))]);
+    sfRows = (await getDocs(collection(db, "studyFolders"))).docs.map(d => ({ id: d.id, ...d.data() })).sort(byName);
     scRows = a.docs.map(d => ({ id: d.id, ...d.data() })); sdRows = b.docs.map(d => ({ id: d.id, ...d.data() }));
     drawStudyAdmin();
   } catch (err) { console.error(err); $("scList").textContent = ""; $("sdList").textContent = ""; say($("scMsg"), adminErr(err)); }
@@ -4027,8 +4096,87 @@ function drawStudyAdmin(){
       row.appendChild(x); d.appendChild(row); box.appendChild(d);
     });
   };
-  fill($("scList"), scRows, "studyChannels", "scMsg"); fill($("sdList"), sdRows, "studyDocs", "sdMsg");
+  fill($("scList"), scRows, "studyChannels", "scMsg");
+  drawFolderAdmin(); fillFolderSelect();
 }
+function fillFolderSelect(){
+  const sel = $("sdFolder"), keep = sel.value;
+  sel.textContent = "";
+  const list = sfRows.filter(f => f.subject === $("sdSubject").value);
+  const first = el("option", null, list.length ? "Choose a folder" : "Create a folder for this subject first"); first.value = ""; sel.appendChild(first);
+  list.forEach(f => { const o = el("option", null, f.name); o.value = f.id; sel.appendChild(o); });
+  if (list.some(f => f.id === keep)) sel.value = keep;
+}
+$("sdSubject").addEventListener("change", fillFolderSelect);
+function adminBtn(text, cls, fn){
+  const b = el("button", cls, text); b.type = "button";
+  b.onclick = async () => { try { await fn(); } catch (err) { console.error(err); say($("sdMsg"), adminErr(err)); alert(adminErr(err)); } };
+  return b;
+}
+function adminFileRow(r){
+  const d = el("div", "item"), t = el("b", null, r.name); t.dir = "auto";
+  d.append(t, el("div", "meta", (r.school ? r.school + " · " : "") + fmt(r.createdAt)));
+  const row = el("div", "acts"); row.style.marginTop = "10px";
+  const mv = el("select"); mv.setAttribute("aria-label", "Move to folder"); mv.style.cssText = "width:auto;max-width:100%;margin:0";
+  const o0 = el("option", null, "Move to..."); o0.value = ""; mv.appendChild(o0);
+  sfRows.filter(f => f.subject === r.subject && f.id !== r.folder).forEach(f => { const o = el("option", null, f.name); o.value = f.id; mv.appendChild(o); });
+  mv.onchange = async () => {
+    try { await updateDoc(doc(db, "studyDocs", r.id), { folder: mv.value }); loadStudyAdmin(); }
+    catch (err) { console.error(err); alert(adminErr(err)); mv.value = ""; }
+  };
+  row.append(mv, adminBtn("Delete", "sm del", async () => {
+    if (!confirm(`Delete "${r.name}"?`)) return;
+    await deleteDoc(doc(db, "studyDocs", r.id)); loadStudyAdmin();
+  }));
+  d.appendChild(row); return d;
+}
+function drawFolderAdmin(){
+  const box = $("sdList"), opened = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.id));
+  box.textContent = "";
+  const loose = sdRows.filter(r => !sfRows.some(f => f.id === r.folder));
+  if (!sfRows.length && !loose.length) return box.appendChild(el("p", "empty", "No folders yet. Create one above."));
+  Object.entries(SUBJECTS).forEach(([k, v]) => {
+    const folders = sfRows.filter(f => f.subject === k), rest = loose.filter(r => r.subject === k);
+    if (!folders.length && !rest.length) return;
+    box.appendChild(el("h3", null, v.name));
+    folders.forEach(f => {
+      const inside = sdRows.filter(r => r.folder === f.id), { d, box: b } = folderEl(f.name, inside.length, opened.has(f.id));
+      d.dataset.id = f.id;
+      const acts = el("div", "acts");
+      acts.append(adminBtn("Add file here", "sm", () => {
+        $("sdSubject").value = k; fillFolderSelect(); $("sdFolder").value = f.id;
+        $("sdForm").scrollIntoView({ behavior: "smooth" }); $("sdName").focus({ preventScroll: true });
+      }), adminBtn("Rename", "sm", async () => {
+        const name = (prompt("Folder name", f.name) || "").trim().replace(/\s+/g, " ");
+        if (!name || name === f.name) return;
+        await updateDoc(doc(db, "studyFolders", f.id), { name }); loadStudyAdmin();
+      }), adminBtn("Delete folder", "sm del", async () => {
+        const used = await getDocs(query(collection(db, "studyDocs"), where("folder", "==", f.id), limit(1)));
+        if (!used.empty) return alert("Move or delete the files in this folder first.");
+        if (!confirm(`Delete the folder "${f.name}"?`)) return;
+        await deleteDoc(doc(db, "studyFolders", f.id)); loadStudyAdmin();
+      }));
+      b.appendChild(acts); inside.forEach(r => b.appendChild(adminFileRow(r))); box.appendChild(d);
+    });
+    if (rest.length) {
+      const { d, box: b } = folderEl("Not in a folder yet", rest.length, true);
+      rest.forEach(r => b.appendChild(adminFileRow(r))); box.appendChild(d);
+    }
+  });
+}
+$("sfForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("sfMsg"), btn = e.submitter, subject = $("sfSubject").value, name = $("sfName").value.trim().replace(/\s+/g, " ");
+  if (!SUBJECTS[subject]) return say(m, "Choose a subject.");
+  if (!name) return say(m, "Enter a folder name.");
+  if (sfRows.some(f => f.subject === subject && normQ(f.name) === normQ(name))) return say(m, "This subject already has a folder with that name.");
+  btn.disabled = true;
+  try {
+    await addDoc(collection(db, "studyFolders"), { subject, name, createdAt: serverTimestamp() });
+    $("sfName").value = ""; say(m, "Folder created.", "ok"); $("sdSubject").value = subject; loadStudyAdmin();
+  } catch (err) { console.error(err); say(m, adminErr(err)); }
+  finally { btn.disabled = false; }
+});
 $("scForm").addEventListener("submit", async e => {
   e.preventDefault();
   const m = $("scMsg"), btn = $("scSubmit"), subject = $("scSubject").value, name = $("scName").value.trim().replace(/\s+/g, " "), link = $("scLink").value.trim();
@@ -4045,8 +4193,9 @@ $("scForm").addEventListener("submit", async e => {
 });
 $("sdForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const m = $("sdMsg"), btn = e.submitter, subject = $("sdSubject").value, name = $("sdName").value.trim().replace(/\s+/g, " "), school = (profile && profile.school) || "", link = $("sdLink").value.trim();
+  const m = $("sdMsg"), btn = e.submitter, subject = $("sdSubject").value, name = $("sdName").value.trim().replace(/\s+/g, " "), school = (profile && profile.school) || "", link = $("sdLink").value.trim(), folder = $("sdFolder").value;
   if (!SUBJECTS[subject]) return say(m, "Choose a subject.");
+  if (!folder) return say(m, "Choose a folder. Files cannot be added outside a folder.");
   if (name.length < 3) return say(m, "Enter the file name (3+ characters).");
   if (!SCHOOLS.includes(school)) return say(m, "Your account has no school set. Edit your account first.");
   if (!validLink(link) || !driveId(link)) return say(m, "Paste a Google Drive file link, for example https://drive.google.com/file/d/.../view");
@@ -4064,8 +4213,8 @@ $("sdForm").addEventListener("submit", async e => {
     }
     say(m, "Saving...", "ok");
     // The Drive file ID is the document ID, so Firestore itself refuses a second upload of the same file
-    await setDoc(doc(db, "studyDocs", fid), { subject, name, school, link, createdAt: serverTimestamp() });
-    $("sdForm").reset(); say(m, "Document added.", "ok"); loadStudyAdmin();
+    await setDoc(doc(db, "studyDocs", fid), { subject, folder, name, school, link, createdAt: serverTimestamp() });
+    $("sdName").value = $("sdLink").value = ""; say(m, "Document added.", "ok"); loadStudyAdmin();
   } catch (err) { console.error(err); say(m, adminErr(err)); }
   finally { btn.disabled = false; }
 });

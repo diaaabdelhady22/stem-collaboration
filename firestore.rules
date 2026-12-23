@@ -547,12 +547,36 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Folders that hold the documents. The app only deletes a folder once it is empty.
+    function folderOf(d) {
+      return d.folder is string
+        && get(/databases/$(database)/documents/studyFolders/$(d.folder)).data.subject == d.subject;
+    }
+    function validFolderName(n) {
+      return n is string && n.size() >= 1 && n.size() <= 60;
+    }
+
+    match /studyFolders/{id} {
+      allow read: if request.auth != null;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['subject', 'name', 'createdAt'])
+        && request.resource.data.keys().hasAll(['subject', 'name', 'createdAt'])
+        && validSubject(request.resource.data.subject)
+        && validFolderName(request.resource.data.name)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && validFolderName(request.resource.data.name);
+      allow delete: if isAdmin();
+    }
+
     match /studyDocs/{id} {
       allow read: if request.auth != null;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['subject', 'name', 'school', 'link', 'createdAt'])
-        && request.resource.data.keys().hasAll(['subject', 'name', 'school', 'link', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['subject', 'folder', 'name', 'school', 'link', 'createdAt'])
+        && request.resource.data.keys().hasAll(['subject', 'folder', 'name', 'school', 'link', 'createdAt'])
         && validSubject(request.resource.data.subject)
+        && folderOf(request.resource.data)
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 3
         && request.resource.data.name.size() <= 100
@@ -566,7 +590,10 @@ service cloud.firestore {
         && id.matches('^[A-Za-z0-9_-]{10,}$')
         && request.resource.data.link.matches('.*(/d/|[?&]id=)' + id + '([^A-Za-z0-9_-].*)?')
         && request.resource.data.createdAt == request.time;
-      allow update: if false;
+      // The only edit: moving a file to a folder of the same subject
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['folder'])
+        && folderOf(request.resource.data);
       allow delete: if isAdmin();
     }
 
