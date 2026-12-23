@@ -5177,7 +5177,11 @@ addEventListener("hashchange",()=>{if(open&&location.hash!=="#admin")close()});
 <script>
 (() => {
   const now = new Date(), m = now.getMonth();
-  if (m === 11 || m === 0 || (m === 1 && now.getDate() < 5)) document.documentElement.classList.add("winter");
+  if (m === 11 || m === 0 || (m === 1 && now.getDate() < 5)) {
+    document.documentElement.classList.add("winter");
+    // the phone app's top bar takes the same colour as the top of the winter header
+    document.querySelector('meta[name="theme-color"]').content = "#e4effb";
+  }
 })();
 </script>
 </body>
