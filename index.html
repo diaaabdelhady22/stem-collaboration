@@ -2041,6 +2041,7 @@ $("vBoot").innerHTML = (() => {
   const r = location.hash.slice(1).split("/")[0];
   let signedIn = false; try { signedIn = !!localStorage.getItem("signedIn"); } catch (_) {}
   const head = skL("30%", "h") + skL("55%"), many = (html, n) => skRepeat(() => html, n);
+  if (r === "quizzes") return head + `<div class="qz-list">${skComp(3, "qz-c")}</div>`;
   if (r === "signin" || r === "register") return `<div style="max-width:400px;margin:auto">${skL("45%", "h")}${many(skL("30%", "s") + skB("", "height:48px"), 2)}${skB("", "height:50px;margin-top:24px")}</div>`;
   if (!signedIn) return `${skL("80%", "h")}${skL("50%", "h")}${skL("70%")}${skL("60%")}${skB("", "width:180px;height:50px;margin-top:32px")}`;
   if (r === "competitions") return `${head}<div class="cps" style="margin-top:24px">${skComp(3)}</div>`;
@@ -4345,6 +4346,7 @@ const driveView = id => `https://drive.google.com/file/d/${encodeURIComponent(id
 const drivePreview = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
 const isDriveFile = u => { try { return new URL(u).hostname === "drive.google.com" && !!driveId(u); } catch (_) { return false; } };
 const skBook = n => skRepeat(() => `<div class="bk" aria-hidden="true" style="pointer-events:none"><div class="bc sk" style="border:0;box-shadow:none"></div>${skL("85%")}${skL("55%", "s")}</div>`, n);
+const skQuizRows = n => skRepeat(() => `<div class="qz-slot qz-row" aria-hidden="true"><div style="flex:1">${skL("55%")}${skL("30%", "s")}</div>${skB("", "width:60px;height:40px")}${skB("", "width:70px;height:40px")}</div>`, n);
 const skShelf = () => `<div class="bgrid" aria-hidden="true">${skBook(8)}</div>`;
 
 // Cover image with a shimmer until it has loaded
@@ -5046,14 +5048,14 @@ const qzText = qs => qs.map(x => `Q: ${x.q}${x.img ? "\nIMAGE: yes" : ""}\n${x.o
 
 async function qzLoad(box, force){
   if (!qzList || force) {
-    box.textContent = "Loading quizzes...";
+    skPut(box, box.id === "qzList" ? skComp(3, "qz-c") : skQuizRows(3));
     try { qzList = (await getDocs(query(collection(db, "quizzes"), orderBy("createdAt", "desc")))).docs.map(d => ({ id: d.id, ...d.data() })); }
     catch (err) { console.error(err); box.textContent = errText(err); return false; }
   }
   return true;
 }
 async function openQuizzes(){
-  if (qzResume()) return;
+  qzResume();
   const box = $("qzList");
   if (!await qzLoad(box)) return;
   box.innerHTML = qzList.length ? qzList.map(z => `<article class="cc qz-c"><div class="th"><b>${z.questions.length}</b><span>questions</span></div>
@@ -5104,8 +5106,10 @@ async function qzShrink(file){
 }
 async function qzSetImg(i, file){
   const key = qzKeys(qzParse($("qzText").value).out)[i];
+  const slot = $("qzImgs").querySelector(`.qz-slot[data-i="${i}"]`);
+  if (slot) slot.insertAdjacentHTML("beforeend", skB("", "height:110px;margin-top:12px"));
   try { qzImgs[key] = await qzShrink(file); say($("qzMsg"), `Image added to question ${i + 1}.`, "ok"); qzSlots(); }
-  catch (err) { console.error(err); say($("qzMsg"), "This image could not be read. Try a PNG or JPG."); }
+  catch (err) { console.error(err); qzSlots(); say($("qzMsg"), "This image could not be read. Try a PNG or JPG."); }
 }
 $("qzText").addEventListener("input", qzSlots);
 $("qzImgs").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; if (f) qzSetImg(+e.target.closest(".qz-slot").dataset.i, f); });
