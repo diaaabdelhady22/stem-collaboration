@@ -929,6 +929,59 @@ footer h3{line-height:50px;margin-bottom:8px}
   .stcard .st-school{color:#46506f}
   .stcard .st-int{border-top:1px solid var(--line);padding-top:10px}
 }
+
+.qz-list{display:grid;gap:16px;margin-top:24px}
+.qz-list .th{flex-direction:column;color:var(--navy);min-height:130px;line-height:1.2}.qz-list .th b{font:600 2.6rem 'Source Serif 4',Georgia,serif}
+.qz-list .bd .btn{margin-top:16px}.cc.qz-c:hover{border-color:var(--navy)}
+#tabQz .card{margin-top:20px}#tabQz textarea{resize:vertical;min-height:220px}
+.qz-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qz-slot{border:1px solid var(--line);background:var(--paper);padding:14px;margin-top:10px}.qz-slot p{margin:0 0 8px;font-weight:600;color:var(--ink)}.qz-slot label{margin:0;cursor:pointer}
+.qz-img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:0 auto 18px;cursor:zoom-in}.qz-slot .qz-img{width:auto;max-width:100%;max-height:160px;margin:12px 0 0;cursor:default}
+.qz-zoom{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;background:#fff}
+.qz-tools{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.qz-tools button{min-width:44px;height:40px;padding:0 12px;font:inherit;font-weight:600;border:1px solid #b9bed0;border-radius:3px;background:#fff;color:var(--navy);cursor:pointer}
+.qz-tools output{min-width:4em;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}.qz-tools [data-z=close]{margin-inline-start:auto;background:var(--navy);border-color:var(--navy);color:#fff}
+.qz-stage{flex:1;min-height:0;overflow:hidden;position:relative;background:var(--paper);touch-action:none;cursor:grab;user-select:none}
+.qz-stage img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;pointer-events:none}
+#qzDlg{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--paper);color:var(--ink)}
+.qz-bar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.qz-bar>div{max-width:1040px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.qz-bar h2{flex:1;min-width:0;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qz-clock{font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy)}.qz-clock.late{color:var(--err)}
+.qz-prog{display:block!important;height:3px;padding:0!important;background:var(--tint)}.qz-prog i{display:block;height:100%;background:var(--navy)}
+.qz-in{max-width:760px;margin:auto;padding:24px 18px 48px}.qz-in.two{max-width:1040px}
+.qz-note{color:var(--err);margin-bottom:10px}.qz-note:empty{display:none}
+.qz-box{background:#fff;border:1px solid var(--line);padding:24px;margin-bottom:16px}
+.qz-n{color:var(--mute);font-size:.9rem}.qz-q{font-size:1.2rem;font-weight:600;margin:4px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.qz-opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:start;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin-top:10px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;height:28px;border:1px solid #b9bed0;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+.qz-opt[aria-pressed=true]{border-color:var(--navy);background:var(--tint)}.qz-opt[aria-pressed=true]>b{background:var(--navy);border-color:var(--navy);color:#fff}
+.qz-opt.ok{border-color:var(--ok);background:#eef7f1}.qz-opt.ok>b{background:var(--ok);border-color:var(--ok);color:#fff}
+.qz-opt.no{border-color:var(--err);background:#fbeeec}.qz-opt.no>b{background:var(--err);border-color:var(--err);color:#fff}div.qz-opt{cursor:default}
+.qz-foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.qz-toggle{display:none}.qz-navh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.qz-navh p{margin:0}@media(min-width:900px){.qz-navh button{display:none}}.qz-nav{background:#fff;border:1px solid var(--line);padding:18px}.qz-nav p{color:var(--mute);font-size:.9rem;margin-bottom:12px}
+.qz-map{position:relative;display:flex;flex-direction:column;gap:6px;max-height:min(60vh,520px);overflow-y:auto;padding:3px}
+.qz-map button{flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;font:inherit;font-size:.9rem;text-align:start;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);cursor:pointer}
+.qz-map b{flex:none;min-width:1.8em;color:var(--navy)}.qz-map span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.qz-map i{flex:none;width:22px;height:22px;border:1px solid #b9bed0;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700}
+.qz-map .done i{background:var(--navy);border-color:var(--navy);color:#fff}
+.qz-map button[aria-current]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.qz-why{margin-top:16px;border-inline-start:3px solid var(--navy);background:var(--paper);padding:10px 14px;white-space:pre-wrap}
+.qz-sum{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);padding:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.qz-sum h1{font-size:1.6rem}.qz-sum p{color:var(--mute)}
+.qz-ring{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--navy) calc(var(--p)*1%),var(--tint) 0);display:grid;place-items:center}
+.qz-ring>div{width:108px;height:108px;border-radius:50%;background:#fff;display:grid;place-items:center}.qz-ring b{font:600 1.9rem 'Source Serif 4',Georgia,serif;color:var(--navy)}
+.qz-sum dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:16px;text-align:center}
+.qz-sum dl>div+div{border-inline-start:1px solid var(--line)}.qz-sum dt{color:var(--mute);font-size:.85rem}.qz-sum dd{margin:0;font-size:1.5rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.qz-sum dl .ok dd{color:var(--ok)}.qz-sum dl .no dd{color:var(--err)}
+.qz-filter{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px}.qz-filter button{font:inherit;font-size:.9rem;min-height:40px;padding:6px 16px;border:1px solid #b9bed0;border-radius:20px;background:#fff;color:var(--navy);cursor:pointer}
+.qz-filter button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qz-filter button:disabled{opacity:.45;cursor:default}
+.qz-rev{border-inline-start:4px solid #b9bed0}.qz-rev.ok{border-inline-start-color:var(--ok)}.qz-rev.no{border-inline-start-color:var(--err)}
+.qz-head{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin-bottom:8px}.qz-head em{font-style:normal;font-weight:600}.qz-rev.ok .qz-head em{color:var(--ok)}.qz-rev.no .qz-head em{color:var(--err)}
+.qz-opt>span{flex:1;min-width:0}.qz-opt small{flex:none;font-weight:600;font-size:.8rem;color:var(--mute);white-space:nowrap}
+@media(max-width:560px){.qz-sum{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 14px}.qz-sum dl{width:100%;grid-template-columns:1fr 1fr;gap:12px 0}.qz-sum dl>div+div{border:0}.qz-opt small{white-space:normal;max-width:5.5em}}
+@media(min-width:900px){.qz-in.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.two .qz-nav{position:sticky;top:90px}}
+@media(max-width:899px){.qz-toggle{display:block;width:100%}.qz-nav{display:none}.qz-nav.open{display:block;position:fixed;left:0;right:0;bottom:0;z-index:4;border-radius:12px 12px 0 0;box-shadow:0 0 0 100vmax rgba(15,27,92,.45);padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}.qz-nav.open .qz-map{max-height:60vh;max-height:60dvh}.qz-box{padding:18px}}
 </style>
 </head>
 <body>
@@ -951,6 +1004,7 @@ footer h3{line-height:50px;margin-bottom:8px}
   <a href="#library" data-v="vLibrary">Library</a>
   <a href="#calendars" data-v="vCalendars">Calendars</a>
   <a href="#rubrics" data-v="vRubrics">Rubrics</a>
+  <a href="#quizzes" data-v="vQuizzes">Quizzes</a>
   <a href="#qa" data-v="vQA">Q&amp;A</a>
   <a href="#students" data-v="vStudents">Students</a>
   <a href="#profile" data-v="vProfile">My profile</a>
@@ -965,6 +1019,7 @@ footer h3{line-height:50px;margin-bottom:8px}
   <a href="#qa" data-v="vQA"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Q&amp;A</span></a>
   <button type="button" id="tabMore" aria-expanded="false" aria-controls="moreSheet"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
   <div class="sheet" id="moreSheet" hidden>
+    <a href="#quizzes" data-v="vQuizzes"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Quizzes</a>
     <a href="#students" data-v="vStudents"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Students</span></a>
     <a href="#profile" data-v="vProfile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My profile</span></a>
     <a href="#library" data-v="vLibrary"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Library</span></a>
@@ -1154,6 +1209,12 @@ footer h3{line-height:50px;margin-bottom:8px}
 </main>
 
 <!-- Students directory -->
+<main id="vQuizzes" class="in pg hidden">
+  <h1 class="serif">Quizzes</h1>
+  <div class="qz-list" id="qzList"></div>
+</main>
+<dialog id="qzDlg" aria-label="Quiz"><div id="qzBody"></div></dialog>
+
 <main id="vStudents" class="in pg hidden">
   <h1 class="serif">Students</h1>
   <p class="sub">Portfolios of STEM students from every school. Open one to see their projects, competitions and skills.</p>
@@ -1490,6 +1551,7 @@ footer h3{line-height:50px;margin-bottom:8px}
     <button role="tab" data-tab="ann" aria-selected="false">Announcements</button>
     <button role="tab" data-tab="cmp" aria-selected="false">Competitions</button>
     <button role="tab" data-tab="std" aria-selected="false">Study</button>
+    <button role="tab" data-tab="qz" aria-selected="false">Quizzes</button>
     <button role="tab" data-tab="sta" aria-selected="false">Statistics</button>
   </div>
 
@@ -1548,6 +1610,21 @@ footer h3{line-height:50px;margin-bottom:8px}
     </form>
     <div class="card" style="margin-top:28px;max-width:720px"><h2 class="serif">Published competitions</h2><div id="kList"></div></div>
   </section>
+  <section id="tabQz" class="hidden">
+    <div class="card"><h2 class="serif" id="qzHead">New quiz</h2>
+    <p class="hint">1. Copy the instructions and use them with the exam file. 2. Paste the result below.</p>
+    <button type="button" class="btn plain" id="qzCopy">Copy instructions</button>
+    <label for="qzTitle">Title</label><input id="qzTitle" maxlength="120" dir="auto">
+    <label for="qzMin">Time in minutes</label><input id="qzMin" type="number" min="1" max="600" value="30">
+    <label for="qzText">Questions</label><textarea id="qzText" dir="auto"></textarea>
+    <div id="qzImgs"></div>
+    <p class="hint" id="qzSize"></p>
+    <div class="qz-row" style="margin-top:12px"><button type="button" class="btn" id="qzSave">Save quiz</button><button type="button" class="btn plain" id="qzNew">Clear</button></div>
+    <div class="msg-line" id="qzMsg" role="alert" style="white-space:pre-line"></div>
+  </div>
+    <div class="card"><h2 class="serif">Saved quizzes</h2><div id="qzAList"></div></div>
+  </section>
+
   <section id="tabSta" class="hidden">
     <div class="tools stbar0">
       <button class="sm" id="sReload" type="button">Refresh</button>
@@ -2089,7 +2166,7 @@ let rows = [], anns = [], usersLoading = false, compsLoading = false;
 
 // A signed-out visitor who opens a members-only link signs in first, then lands on that link
 const RETURN_KEY = "returnTo";
-const PRIVATE_ROUTE = /^(students|profile|student|qa|community|question|study|library|calendars|rubrics|competitions|competition|team|admin)(\/|$)/;
+const PRIVATE_ROUTE = /^(quizzes|students|profile|student|qa|community|question|study|library|calendars|rubrics|competitions|competition|team|admin)(\/|$)/;
 let returnTo = "";
 try { returnTo = sessionStorage.getItem(RETURN_KEY) || ""; } catch (_) {}
 function setReturn(h){
@@ -2114,8 +2191,8 @@ function render(){
   if (h === "terms") view = "vTerms";
   else if (h === "founders") view = "vFounders";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
-  else view = h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : h2 === "videos" ? (h3 ? "vVideo" : "vStudyList") : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vHome", "vAuth", "vTerms", "vFounders", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  else view = h === "quizzes" ? "vQuizzes" : h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : h2 === "videos" ? (h3 ? "vVideo" : "vStudyList") : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
+  ["vBoot", "vQuizzes", "vHome", "vAuth", "vTerms", "vFounders", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
@@ -2143,6 +2220,7 @@ function render(){
   if (view === "vQuestion") startQuestion(decodeURIComponent(hid));
   if (view === "vComps") loadCompsPublic();
   if (view === "vStudents") loadDirectory();
+  if (view === "vQuizzes") openQuizzes(); else qzLeave();
   if (!currentUser) { invLoaded = false; invIn = []; invOut = []; } else if (profile && !invLoaded) { invLoaded = true; refreshInvites(); }
   if (view === "vProfile") openProfile(h0 === "student" ? decodeURIComponent(hid) : currentUser.uid);
   if (view === "vStudy") drawSubjects();
@@ -4916,6 +4994,296 @@ async function removePortfolio() {
   try { await purgePortfolio(pfUid); location.hash = "#students"; }
   catch (err) { console.error(err); say($("pfMsg"), adminErr(err)); }
 }
+
+// ---------- Quizzes (one document per quiz) ----------
+const QZ_PROMPT = `Extract every multiple-choice question from the attached exam and solve it.
+Output plain text only, inside one code block, with no introduction, using exactly this format for each question:
+
+Q: question text
+A) first choice
+B) second choice
+C) third choice
+D) fourth choice
+ANSWER: B
+WHY: short explanation of why this answer is correct and why the others are not
+===
+
+Rules:
+- Keep the question and choices exactly as written, in the original language. Write WHY in that language too.
+- Keep the tags Q:, ANSWER:, WHY: and the choice letters A-H in English. Use as many choices as the question has.
+- Exactly one letter after ANSWER. Solve carefully and double-check each answer.
+- No Markdown. Write equations as plain text.
+- If a question depends on a picture, diagram, graph or figure, keep it and add the line IMAGE: yes right under its Q: line. Do not try to reproduce or encode the image.`;
+let qzList = null, qzEdit = "", qzRun = null, qzTick = 0;
+const qzEsc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const QZ_L = "ABCDEFGH";
+const qzKey = () => "quiz:" + currentUser.uid;
+const qzStore = () => { try { localStorage.setItem(qzKey(), JSON.stringify(qzRun)); } catch (_) {} };
+
+function qzParse(text){
+  const out = [], bad = []; let q = null, f = "", skipped = "";
+  const push = () => { if (q) out.push(q); q = null; };
+  const lines = text.replace(/\r/g, "").split("\n");
+  for (let n = 0; n < lines.length; n++) {
+    const line = lines[n].replace(/^\s*\*\*(.*?)\*\*/, "$1").trim();
+    let m;
+    if (/^```/.test(line)) continue;
+    if ((m = line.match(/^SKIPPED\s*:(.*)/i))) { skipped = [m[1], ...lines.slice(n + 1)].join(" ").replace(/```/g, "").trim(); break; }
+    if (/^={3,}$/.test(line)) push();
+    else if ((m = line.match(/^Q\s*\d*\s*[:.]\s*(.*)/i))) { push(); q = { q: m[1], o: [], a: -1, e: "" }; f = "q"; }
+    else if (!q) continue;
+    else if (/^IMAGE\s*:\s*yes/i.test(line)) q.pic = true;
+    else if ((m = line.match(/^ANSWER\s*:\s*\(?([A-H])\b/i))) { q.a = QZ_L.indexOf(m[1].toUpperCase()); f = ""; }
+    else if ((m = line.match(/^WHY\s*:\s*(.*)/i))) { q.e = m[1]; f = "e"; }
+    else if (f !== "e" && (m = line.match(/^([A-H])[).]\s*(.*)/)) && QZ_L.indexOf(m[1]) === q.o.length) { q.o.push(m[2]); f = "o"; }
+    else if (line && f) { if (f === "o") q.o[q.o.length - 1] += "\n" + line; else q[f] += (q[f] ? "\n" : "") + line; }
+  }
+  push();
+  out.forEach((x, i) => { if (!x.q || x.o.length < 2 || x.a < 0 || x.a >= x.o.length || !x.e) bad.push(i + 1); });
+  return { out, bad, skipped };
+}
+const qzText = qs => qs.map(x => `Q: ${x.q}${x.img ? "\nIMAGE: yes" : ""}\n${x.o.map((o, i) => QZ_L[i] + ") " + o).join("\n")}\nANSWER: ${QZ_L[x.a]}\nWHY: ${x.e}\n===`).join("\n\n");
+
+async function qzLoad(box, force){
+  if (!qzList || force) {
+    box.textContent = "Loading quizzes...";
+    try { qzList = (await getDocs(query(collection(db, "quizzes"), orderBy("createdAt", "desc")))).docs.map(d => ({ id: d.id, ...d.data() })); }
+    catch (err) { console.error(err); box.textContent = errText(err); return false; }
+  }
+  return true;
+}
+async function openQuizzes(){
+  if (qzResume()) return;
+  const box = $("qzList");
+  if (!await qzLoad(box)) return;
+  box.innerHTML = qzList.length ? qzList.map(z => `<article class="cc qz-c"><div class="th"><b>${z.questions.length}</b><span>questions</span></div>
+    <div class="bd"><h2 class="serif" dir="auto">${qzEsc(z.title)}</h2><p class="ex">${z.minutes} minutes. Choose real exam or practice when you start.</p>
+    <button class="btn" data-qz="start" data-id="${z.id}">Start quiz</button></div></article>`).join("") : '<div class="card"><p>No quizzes yet.</p></div>';
+}
+async function qzAdminList(force){
+  const box = $("qzAList");
+  if (!await qzLoad(box, force)) return;
+  box.innerHTML = qzList.length ? `<div class="tblwrap">${qzList.map(z => `<div class="qz-slot qz-row"><p dir="auto" style="flex:1;margin:0">${qzEsc(z.title)}<br><span class="qz-n">${z.questions.length} questions, ${z.minutes} minutes</span></p><button type="button" class="sm" data-qz="edit" data-id="${z.id}">Edit</button><button type="button" class="sm del" data-qz="del" data-id="${z.id}">Delete</button></div>`).join("")}</div>` : "<p>No quizzes yet.</p>";
+}
+document.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => {
+  const on = b.dataset.tab === "qz"; $("tabQz").classList.toggle("hidden", !on); if (on) qzAdminList();
+}));
+let qzImgs = {};
+const qzPic = x => x.img ? `<img class="qz-img" src="${qzEsc(x.img)}" alt="Question figure">` : "";
+// images are matched to questions by their text, so editing other questions never moves them
+function qzKeys(qs){ const seen = {}; return qs.map(x => { const k = x.q + "|" + x.o.join("|"); seen[k] = (seen[k] || 0) + 1; return k + "#" + seen[k]; }); }
+function qzBuild(){
+  const r = qzParse($("qzText").value), keys = qzKeys(r.out);
+  r.missing = [];
+  r.out = r.out.map(({ pic, ...x }, i) => { if (pic) { if (qzImgs[keys[i]]) x.img = qzImgs[keys[i]]; else r.missing.push(i + 1); } return x; });
+  return r;
+}
+function qzSlots(){
+  const qs = qzParse($("qzText").value).out, keys = qzKeys(qs);
+  $("qzImgs").innerHTML = qs.map((x, i) => !x.pic ? "" : `<div class="qz-slot" tabindex="0" data-i="${i}"><p dir="auto">${i + 1}. ${qzEsc(x.q)}</p>
+    <div class="qz-row"><label class="btn plain">Upload image<input type="file" accept="image/*" hidden></label><button type="button" class="btn plain" data-img="paste">Paste image</button>${qzImgs[keys[i]] ? '<button type="button" class="btn plain" data-img="remove">Remove</button>' : ""}</div>
+    ${qzPic({ img: qzImgs[keys[i]] })}</div>`).join("");
+  const kb = Math.ceil(new Blob([JSON.stringify(qzBuild().out)]).size / 1024);
+  $("qzSize").textContent = qs.length ? `${qs.length} questions, ${kb} KB of 870 KB used.` : "";
+}
+async function qzShrink(file){
+  const url = URL.createObjectURL(file), im = new Image();
+  try {
+    im.src = url; await im.decode();
+    let w = Math.min(im.naturalWidth, 1100), q = .8, out = "";
+    for (let t = 0; t < 8; t++) {
+      const c = document.createElement("canvas"); c.width = w; c.height = Math.max(1, Math.round(im.naturalHeight * w / im.naturalWidth));
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      out = c.toDataURL("image/webp", q);
+      if (!out.startsWith("data:image/webp")) out = c.toDataURL("image/jpeg", q);
+      if (out.length <= 60000) break;
+      q = Math.max(.5, q - .1); w = Math.round(w * .85);
+    }
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function qzSetImg(i, file){
+  const key = qzKeys(qzParse($("qzText").value).out)[i];
+  try { qzImgs[key] = await qzShrink(file); say($("qzMsg"), `Image added to question ${i + 1}.`, "ok"); qzSlots(); }
+  catch (err) { console.error(err); say($("qzMsg"), "This image could not be read. Try a PNG or JPG."); }
+}
+$("qzText").addEventListener("input", qzSlots);
+$("qzImgs").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; if (f) qzSetImg(+e.target.closest(".qz-slot").dataset.i, f); });
+$("qzImgs").addEventListener("paste", e => {
+  const slot = e.target.closest(".qz-slot"), f = [...e.clipboardData.files].find(x => x.type.startsWith("image/"));
+  if (slot && f) { e.preventDefault(); qzSetImg(+slot.dataset.i, f); }
+});
+$("qzImgs").addEventListener("click", async e => {
+  const b = e.target.closest("[data-img]"); if (!b) return;
+  const slot = b.closest(".qz-slot"), i = +slot.dataset.i;
+  if (b.dataset.img === "remove") { delete qzImgs[qzKeys(qzParse($("qzText").value).out)[i]]; return qzSlots(); }
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find(t => t.startsWith("image/"));
+      if (type) return await qzSetImg(i, await item.getType(type));
+    }
+    say($("qzMsg"), "No image in the clipboard. Copy a screenshot first.");
+  } catch (_) { slot.focus(); say($("qzMsg"), "The browser blocked pasting. Press Ctrl+V now, or use Upload image."); }
+});
+
+const qzClear = () => { $("qzHead").textContent = "New quiz"; qzEdit = ""; $("qzTitle").value = ""; $("qzText").value = ""; $("qzMin").value = 30; qzImgs = {}; qzSlots(); say($("qzMsg"), ""); };
+$("qzNew").addEventListener("click", qzClear);
+$("qzCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(QZ_PROMPT); say($("qzMsg"), "Instructions copied.", "ok"); }
+  catch (_) { $("qzText").value = QZ_PROMPT; say($("qzMsg"), "Copy the text from the Questions box."); }
+});
+$("qzSave").addEventListener("click", async () => {
+  const m = $("qzMsg"), title = $("qzTitle").value.trim(), minutes = Math.floor(+$("qzMin").value);
+  const { out, bad, missing } = qzBuild();
+  if (!title || !(minutes >= 1 && minutes <= 600)) return say(m, "Enter a title and a time from 1 to 600 minutes.");
+  if (!out.length) return say(m, "No questions found. Each question must start with Q:");
+  if (bad.length) return say(m, "Check question number " + bad.join(", ") + ": each needs 2+ choices, ANSWER and WHY.");
+  if (missing.length) return say(m, "Add an image to question number " + missing.join(", ") + ".");
+  if (new Blob([JSON.stringify(out)]).size > 890000) return say(m, "This quiz is too large. Split it into two quizzes.");
+  $("qzSave").disabled = true;
+  try {
+    const data = { title, minutes, questions: out };
+    if (qzEdit) await updateDoc(doc(db, "quizzes", qzEdit), data);
+    else await addDoc(collection(db, "quizzes"), { ...data, createdAt: serverTimestamp() });
+    qzClear(); say(m, `Saved ${out.length} questions.`, "ok");
+    qzAdminList(true);
+  } catch (err) { console.error(err); say(m, adminErr(err)); }
+  finally { $("qzSave").disabled = false; }
+});
+
+[$("qzList"), $("qzAList")].forEach(el => el.addEventListener("click", async e => {
+  const b = e.target.closest("[data-qz]"); if (!b) return;
+  const z = qzList.find(x => x.id === b.dataset.id), act = b.dataset.qz;
+  if (act === "edit") { qzEdit = z.id; $("qzTitle").value = z.title; $("qzMin").value = z.minutes; $("qzText").value = qzText(z.questions);
+    const keys = qzKeys(z.questions); qzImgs = {}; z.questions.forEach((x, i) => { if (x.img) qzImgs[keys[i]] = x.img; }); qzSlots(); $("qzHead").textContent = "Edit quiz"; $("qzHead").scrollIntoView(); }
+  if (act === "del") {
+    if (b.textContent !== "Confirm delete") return void (b.textContent = "Confirm delete");
+    try { await deleteDoc(doc(db, "quizzes", z.id)); if (qzEdit === z.id) qzClear(); qzAdminList(true); } catch (err) { console.error(err); say($("qzMsg"), adminErr(err)); }
+  }
+  if (act === "start") {
+    $("qzBody").innerHTML = `<div class="qz-in"><div class="qz-box"><h1 class="serif" dir="auto">${qzEsc(z.title)}</h1><p class="qz-n">${z.questions.length} questions. How do you want to take it?</p>
+      <button class="qz-opt" data-mode="exam"><span><strong>Real exam</strong><br>${z.minutes}-minute countdown. Submitted automatically when time ends.</span></button>
+      <button class="qz-opt" data-mode="train"><span><strong>Practice</strong><br>A stopwatch counts up. You are told when ${z.minutes} minutes pass and can keep going.</span></button>
+      <div class="qz-foot"><button class="btn plain" data-act="close">Cancel</button></div></div></div>`;
+    $("qzBody").dataset.id = z.id; $("qzDlg").showModal();
+  }
+}));
+
+function qzResume(){
+  if ($("qzDlg").open) return true;
+  try { qzRun = JSON.parse(localStorage.getItem(qzKey())) || qzRun; } catch (_) {}
+  if (!qzRun || qzRun.uid !== currentUser.uid) return false;
+  $("qzDlg").showModal(); qzStart(); return true;
+}
+function qzStart(){ clearInterval(qzTick); qzDraw(); qzTick = setInterval(qzClock, 500); qzClock(); }
+function qzLeave(){ clearInterval(qzTick); if ($("qzDlg").open) $("qzDlg").close(); }
+function qzClock(){
+  const r = qzRun; if (!r) return;
+  const passed = Math.floor((Date.now() - r.start) / 1000), total = r.minutes * 60;
+  if (r.mode === "exam" && passed >= total) return qzFinish();
+  const t = r.mode === "exam" ? total - passed : passed, el = $("qzClock");
+  el.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  el.classList.toggle("late", r.mode === "exam" ? t <= 60 : passed >= total);
+  $("qzNote").textContent = r.mode === "train" && passed >= total ? "The exam time has passed. You can keep practising." : r.mode === "exam" && t <= 60 ? "Less than one minute left." : "";
+}
+// full screen figure viewer: drag to move, pinch / wheel / double tap to zoom
+function qzViewer(src){
+  const v = document.createElement("div"); v.className = "qz-zoom";
+  v.innerHTML = '<div class="qz-tools"><button type="button" data-z="out" aria-label="Zoom out">−</button><output>100%</output><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="fit">Reset</button><button type="button" data-z="close">Close</button></div><div class="qz-stage"><img alt="Question figure"></div>';
+  const stage = v.querySelector(".qz-stage"), im = v.querySelector("img"), pts = new Map();
+  let k = 1, x = 0, y = 0, lastTap = 0, moved = 0;
+  im.src = src;
+  const draw = () => {
+    const mx = stage.clientWidth * (k - 1) / 2, my = stage.clientHeight * (k - 1) / 2;
+    x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    im.style.transform = `translate(${x}px,${y}px) scale(${k})`; v.querySelector("output").textContent = Math.round(k * 100) + "%";
+  };
+  // zoom around the point under the finger or cursor
+  const zoom = (next, cx, cy) => {
+    const r = stage.getBoundingClientRect(), px = cx == null ? 0 : cx - r.left - r.width / 2, py = cy == null ? 0 : cy - r.top - r.height / 2;
+    next = Math.max(1, Math.min(6, next)); x = px - (px - x) * next / k; y = py - (py - y) * next / k; k = next; draw();
+  };
+  v.addEventListener("click", e => {
+    e.stopPropagation();
+    const a = e.target.dataset.z;
+    if (a === "close") v.remove(); else if (a === "in") zoom(k * 1.4); else if (a === "out") zoom(k / 1.4); else if (a === "fit") zoom(1);
+  });
+  stage.addEventListener("wheel", e => { e.preventDefault(); zoom(k * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
+  stage.addEventListener("pointerdown", e => { stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); moved = 0; });
+  stage.addEventListener("pointermove", e => {
+    const old = pts.get(e.pointerId); if (!old) return;
+    const other = [...pts.values()].find(p => p.pointerId !== e.pointerId);
+    moved += Math.abs(e.clientX - old.clientX) + Math.abs(e.clientY - old.clientY);
+    if (other) {
+      const before = Math.hypot(old.clientX - other.clientX, old.clientY - other.clientY), now = Math.hypot(e.clientX - other.clientX, e.clientY - other.clientY);
+      if (before) zoom(k * now / before, (e.clientX + other.clientX) / 2, (e.clientY + other.clientY) / 2);
+    } else { x += e.clientX - old.clientX; y += e.clientY - old.clientY; draw(); }
+    pts.set(e.pointerId, e);
+  });
+  const up = e => {
+    pts.delete(e.pointerId);
+    if (e.type !== "pointerup" || moved > 8 || pts.size) return;
+    if (Date.now() - lastTap < 300) { zoom(k > 1 ? 1 : 2.5, e.clientX, e.clientY); lastTap = 0; } else lastTap = Date.now();
+  };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  $("qzBody").append(v);
+}
+function qzDraw(){
+  const top = $("qzBody").querySelector(".qz-map")?.scrollTop || 0, page = $("qzDlg").scrollTop;
+  const r = qzRun, x = r.questions[r.i], n = r.questions.length, done = r.questions.filter((_, i) => r.ans[i] != null).length;
+  $("qzBody").innerHTML = `<div class="qz-bar"><div><h2 class="serif" dir="auto">${qzEsc(r.title)}</h2><span class="qz-clock" id="qzClock" role="timer"></span><button class="btn" data-act="finish">Finish</button></div><div class="qz-prog"><i style="width:${done / n * 100}%"></i></div></div>
+    <div class="qz-in two"><div><div class="qz-note" id="qzNote" aria-live="polite"></div>
+      <section class="qz-box"><div class="qz-n">Question ${r.i + 1} of ${n}</div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}
+        ${x.o.map((o, i) => `<button class="qz-opt" dir="auto" data-o="${i}" aria-pressed="${r.ans[r.i] === i}"><b>${QZ_L[i]}</b><span>${qzEsc(o)}</span></button>`).join("")}
+        <div class="qz-foot"><button class="btn plain" data-go="${r.i - 1}" ${r.i ? "" : "disabled"}>Previous</button><button class="btn" data-go="${r.i + 1}" ${r.i < n - 1 ? "" : "disabled"}>Next</button></div></section></div>
+      <aside><button class="btn plain qz-toggle" data-act="map">All questions (${done}/${n} answered)</button>
+        <div class="qz-nav ${r.map ? "open" : ""}"><div class="qz-navh"><p>${done} of ${n} answered</p><button type="button" class="sm" data-act="map">Close</button></div><div class="qz-map">${r.questions.map((q, i) => `<button data-go="${i}" class="${r.ans[i] == null ? "" : "done"}" ${i === r.i ? 'aria-current="true"' : ""} aria-label="Question ${i + 1}, ${r.ans[i] == null ? "not answered" : "answered"}"><b>${i + 1}</b><span dir="auto">${qzEsc(q.q)}</span><i aria-hidden="true">${r.ans[i] == null ? "" : "✓"}</i></button>`).join("")}</div></div></aside></div>`;
+  // keep the list where it was, with the current question in view
+  const list = $("qzBody").querySelector(".qz-map"), cur = list.querySelector("[aria-current]");
+  list.scrollTop = top; $("qzDlg").scrollTop = page;
+  if (cur.offsetTop < list.scrollTop || cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = cur.offsetTop - list.clientHeight / 2;
+}
+function qzFinish(){
+  const r = qzRun; clearInterval(qzTick); qzRun = null;
+  try { localStorage.removeItem(qzKey()); } catch (_) {}
+  const n = r.questions.length, right = r.questions.filter((x, i) => r.ans[i] === x.a).length, blank = r.questions.filter((_, i) => r.ans[i] == null).length;
+  let secs = Math.floor((Date.now() - r.start) / 1000); if (r.mode === "exam") secs = Math.min(secs, r.minutes * 60);
+  const pct = Math.round(right / n * 100), wrong = n - right - blank;
+  const state = (x, i) => r.ans[i] == null ? "blank" : r.ans[i] === x.a ? "ok" : "no", label = { ok: "Correct", no: "Wrong", blank: "Not answered" };
+  $("qzBody").innerHTML = `<div class="qz-bar"><div><h2 class="serif" dir="auto">${qzEsc(r.title)}</h2><button class="btn" data-act="close">Back to quizzes</button></div></div>
+  <div class="qz-in">
+    <section class="qz-sum">
+      <div class="qz-ring" style="--p:${pct}"><div><b>${pct}%</b></div></div>
+      <div><h1 class="serif">${pct >= 85 ? "Excellent work" : pct >= 65 ? "Good work" : pct >= 50 ? "You passed half" : "Keep practising"}</h1><p>You answered ${right} of ${n} questions correctly.</p></div>
+      <dl><div class="ok"><dt>Correct</dt><dd>${right}</dd></div><div class="no"><dt>Wrong</dt><dd>${wrong}</dd></div><div><dt>Not answered</dt><dd>${blank}</dd></div><div><dt>Time</dt><dd>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</dd></div></dl>
+    </section>
+    <div class="qz-filter" role="group" aria-label="Show questions">${[["all", "All", n], ["no", "Wrong", wrong], ["blank", "Not answered", blank], ["ok", "Correct", right]].map(([k, t, c]) => `<button data-f="${k}" aria-pressed="${k === "all"}" ${c ? "" : "disabled"}>${t} (${c})</button>`).join("")}</div>
+    ${r.questions.map((x, i) => `<section class="qz-box qz-rev ${state(x, i)}" data-s="${state(x, i)}"><div class="qz-head"><span>Question ${i + 1}</span><em>${label[state(x, i)]}</em></div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}${x.o.map((o, k) => `<div class="qz-opt ${k === x.a ? "ok" : k === r.ans[i] ? "no" : ""}" dir="auto"><b>${QZ_L[k]}</b><span>${qzEsc(o)}</span>${k === r.ans[i] ? "<small>Your answer</small>" : k === x.a ? "<small>Correct answer</small>" : ""}</div>`).join("")}<div class="qz-why" dir="auto"><strong>Explanation</strong>\n${qzEsc(x.e)}</div></section>`).join("")}</div>`;
+  $("qzDlg").scrollTop = 0;
+}
+$("qzBody").addEventListener("click", e => {
+  if (e.target.matches(".qz-img")) return qzViewer(e.target.src);
+  if (qzRun && qzRun.map && !e.target.closest(".qz-nav, .qz-toggle")) { qzRun.map = false; qzDraw(); qzClock(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.mode) {
+    const z = qzList.find(x => x.id === $("qzBody").dataset.id);
+    qzRun = { uid: currentUser.uid, title: z.title, minutes: z.minutes, questions: z.questions, mode: d.mode, start: Date.now(), ans: [], i: 0 };
+    qzStore(); qzStart();
+  } else if (d.o !== undefined) { qzRun.ans[qzRun.i] = +d.o; qzStore(); qzDraw(); qzClock(); }
+  else if (d.go !== undefined) { qzRun.i = +d.go; qzRun.map = false; qzStore(); qzDraw(); qzClock(); }
+  else if (d.f) {
+    $("qzBody").querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("qzBody").querySelectorAll(".qz-rev").forEach(x => x.classList.toggle("hidden", d.f !== "all" && x.dataset.s !== d.f));
+  }
+  else if (d.act === "map") { qzRun.map = !qzRun.map; qzDraw(); qzClock(); }
+  else if (d.act === "finish") {
+    if (b.textContent !== "Confirm finish") return void (b.textContent = "Confirm finish");
+    qzFinish();
+  } else if (d.act === "close") $("qzDlg").close();
+});
+$("qzDlg").addEventListener("cancel", e => { e.preventDefault(); const z = $("qzBody").querySelector(".qz-zoom"); if (z) return z.remove(); if (!qzRun) $("qzDlg").close(); });
+addEventListener("beforeunload", e => { if (qzRun && qzRun.mode === "exam") e.preventDefault(); });
 </script>
 <script>
 (() => {
@@ -4999,7 +5367,6 @@ addEventListener("hashchange",()=>set(false));
 .stbar em{font-style:normal;text-align:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 #sTeams .item:first-child{padding-top:6px}#sTeams .item:last-child{border-bottom:0;padding-bottom:0}
 @media(max-width:700px){
-  .subtabs button[data-tab="sta"]{grid-column:1/-1}
   .stgh{margin:22px 2px 8px}
   .stgrid{grid-template-columns:1fr 1fr;gap:10px}
   .stgrid .stc:last-child:nth-child(odd){grid-column:1/-1}
@@ -5050,7 +5417,7 @@ const tabEl=n=>$('.subtabs button[data-tab="'+n+'"]');
 const S=[
  {ar:["أهلاً بيك في لوحة الأدمن 👋","من دلوقتي بقيت أدمن. هعدّي معاك على الصفحة كلها خطوة بخطوة، وكل اللي هتشوفه هنا مجرد عرض تجريبي."],
   en:["Welcome to the Admin panel 👋","You are now an admin. Let's walk through the whole page step by step. Everything you see is just a demo."]},
- {t:".subtabs",tab:"acc",ar:["خمس تابات رئيسية","الصفحة مقسومة: الحسابات، الإعلانات، المسابقات، المذاكرة، والإحصائيات. هنزورهم واحدة واحدة."],en:["Five main tabs","Accounts, Announcements, Competitions, Study and Statistics. We'll visit each one."]},
+ {t:".subtabs",tab:"acc",ar:["ست تابات رئيسية","الصفحة مقسومة: الحسابات، الإعلانات، المسابقات، المذاكرة، الكويزات، والإحصائيات. هنزورهم واحدة واحدة."],en:["Six main tabs","Accounts, Announcements, Competitions, Study, Quizzes and Statistics. We'll visit each one."]},
  {t:"#aSearch",tab:"acc",ar:["البحث عن طالب","بتكتب الاسم أو الـ ID أو الموبايل أو المدرسة، والقايمة بتتصفّى وانت بتكتب."],en:["Find a student","Type a name, ID, phone or school and the list filters as you type."],
   act:async id=>{await sleep(400);await type("#aSearch",first(),id);await sleep(900)}},
  {t:"#aSchool",tab:"acc",ar:["فلتر المدرسة","عايز طلاب مدرسة معينة بس؟ اختارها من القايمة دي."],en:["School filter","Only want one school's students? Pick it here."]},
@@ -5071,6 +5438,11 @@ const S=[
  {t:"#scForm",tab:"std",ar:["تاب المذاكرة: قنوات يوتيوب","بتضيف قناة لكل مادة بالاسم واللينك وصورة البروفايل والغلاف."],en:["Study tab: YouTube channels","Add a channel per subject with its name, link, profile photo and cover."]},
  {t:"#sdForm",tab:"std",ar:["ملفات المذاكرة","بتضيف ملف بلينك Google Drive. لازم تخلّي الملف Anyone with the link عشان الطلاب يحمّلوه."],en:["Study documents","Add a file with a Google Drive link. Set it to Anyone with the link so students can download it."]},
  {t:"#rfForm",tab:"std",ar:["كتب المراجع","العنوان والمؤلف وصورة الغلاف ولينك درايف، وبتظهر للطلاب في المكتبة."],en:["Reference books","Title, author, cover image and Drive link. They show up in the students' library."]},
+ {t:"#qzCopy",tab:"qz",ar:["تاب الكويزات: ابدأ من هنا","دوس Copy instructions وابعت النص مع ملف الامتحان للأداة اللي بتستخدمها، وهترجعلك الأسئلة بالإجابات وأسبابها بالتنسيق المطلوب. راجعها قبل الحفظ."],en:["Quizzes tab: start here","Press Copy instructions and send that text with the exam file to your tool. It returns the questions, answers and explanations in the right format. Check them before saving."]},
+ {t:"#qzTitle",tab:"qz",ar:["اسم الامتحان ووقته","اكتب العنوان، وتحته مدة الامتحان بالدقايق."],en:["Title and time","Enter the quiz title, then its time in minutes below."]},
+ {t:"#qzText",tab:"qz",ar:["الصق الأسئلة","الصق الرد هنا والمنصة هتفصله سؤال سؤال. السؤال اللي فيه IMAGE: yes هتظهرله خانة تحت ترفع فيها الصورة أو تعمل Paste image."],en:["Paste the questions","Paste the result here and the site splits it into questions. A question marked IMAGE: yes gets a box below to upload or paste its image."]},
+ {t:"#qzSave",tab:"qz",ar:["احفظ الكويز","دوس Save quiz. لو في سؤال ناقص حاجة هيقولك رقمه."],en:["Save the quiz","Press Save quiz. If a question is missing something, you are told its number."]},
+ {t:"#qzAList",tab:"qz",ar:["الامتحانات المحفوظة","من هنا تقدر تعدّل أي امتحان أو تمسحه."],en:["Saved quizzes","Edit or delete any quiz from here."]},
  {t:"#sCards",tab:"sta",ar:["تاب الإحصائيات","أرقام المنصة كلها في مكان واحد: عدد الطلاب، الجداد الأسبوع والشهر، المدارس، الأسئلة، المسابقات، وملفات المذاكرة."],en:["Statistics tab","The platform's numbers in one place: students, new accounts this week and month, schools, questions, competitions and study files."]},
  {t:'#sCards [data-k="qu"]',tab:"sta",ar:["أسئلة من غير إجابة","عدد الأسئلة اللي لسه ماحدش جاوب عليها. لو الرقم كبير، نبّه الطلاب يساعدوا بعض أو جاوب بنفسك."],en:["Unanswered questions","How many questions still have no answer. If it's high, nudge students to help each other."]},
  {t:()=>$("#sDays").closest(".card"),tab:"sta",ar:["التسجيلات الجديدة","رسم بياني بعدد الحسابات الجديدة في آخر 14 يوم، تعرف منه الناس بتسجّل إمتى."],en:["New sign-ups","A chart of new accounts over the last 14 days, so you can see when people join."]},
