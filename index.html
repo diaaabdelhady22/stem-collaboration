@@ -942,9 +942,9 @@ footer h3{line-height:50px;margin-bottom:8px}
 .qz-los{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 22px}
 .qz-los button{font:inherit;text-align:start;padding:16px 18px;background:#fff;border:1px solid var(--line);color:var(--navy);cursor:pointer}
 .qz-los b{display:block;font:600 1.5rem 'Source Serif 4',Georgia,serif}.qz-los span{font-size:.9rem;color:var(--mute)}
-.qz-los button:hover{border-color:var(--navy)}.qz-los button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qz-los button[aria-pressed=true] span{color:#fff}
+.qz-los button:hover{border-color:var(--navy)}.qz-los button:disabled{opacity:.5;cursor:default;border-color:var(--line)}.qz-los button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qz-los button[aria-pressed=true] span{color:#fff}
 @media(max-width:600px){.sbtn.qz-sub{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:16px}.qz-sub .si{width:48px;height:48px}
-.qz-acts{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.qz-acts .btn{width:100%;min-height:46px;padding:10px 8px;font-size:.95rem}}
+.qz-acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.qz-acts .btn:first-child:nth-last-child(odd){grid-column:1/-1}.qz-acts .btn{width:100%;min-height:46px;padding:10px 8px;font-size:.95rem}}
 .qz-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .qz-slot{border:1px solid var(--line);background:var(--paper);padding:14px;margin-top:10px}.qz-slot p{margin:0 0 8px;font-weight:600;color:var(--ink)}.qz-slot label{margin:0;cursor:pointer}
 .qz-img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:0 auto 18px;cursor:zoom-in}.qz-slot .qz-img{width:auto;max-width:100%;max-height:160px;margin:12px 0 0;cursor:default}
@@ -5032,6 +5032,7 @@ Output plain text only, inside one code block, with no introduction, using exact
 
 Q: question text
 LO: 1
+LEVEL: Easy
 A) first choice
 B) second choice
 C) third choice
@@ -5042,9 +5043,16 @@ WHY: short explanation of why this answer is correct and why the others are not
 
 Rules:
 - Keep the question and choices exactly as written, in the original language. Write WHY in that language too.
-- Keep the tags Q:, LO:, ANSWER:, WHY: and the choice letters A-H in English. Use as many choices as the question has.
+- Keep the tags Q:, LO:, LEVEL:, ANSWER:, WHY: and the choice letters A-H in English. Use as many choices as the question has.
 - The LO line goes right under the Q: line, one line for every question, written as LO: then one whole number, for example LO: 1 or LO: 2. Never write sub-numbers or subject letters: 1.01, 1.02 and BI.1.03 are all LO: 1, and 2.04 is LO: 2.
 - The exam file states which LO it covers. If it has several LO sections, use the one each question is under. If the file does not say, leave the LO line out and do not guess.
+- Every question must also have a LEVEL line under its LO line (or under Q: if there is no LO line), written exactly as LEVEL: Easy, LEVEL: Medium or LEVEL: Hard.
+- Before writing anything, read and solve the whole exam. Then rate each question compared with the other questions and the overall standard of this exam:
+  Easy: direct recall of a fact, definition or law, or a single obvious step.
+  Medium: needs real thinking: understanding, applying an idea to a new case, linking two ideas, or a calculation with several steps.
+  Hard: a tricky question: a hidden trap, very close choices, an exception to the usual rule, or several ideas combined, where a well prepared student can easily go wrong.
+- Judge the thinking the question needs, not its length or its position in the exam. Do not force equal numbers in each level.
+- If the attached text is already in this format, keep every existing line unchanged and only add the LEVEL lines.
 - Do not copy the exam's own numbering in front of a question or a choice (such as "5-" or "b.").
 - Exactly one letter after ANSWER. Solve carefully and double-check each answer.
 - No Markdown. Write equations as plain text.
@@ -5061,6 +5069,7 @@ function qzCode(v){
   const m = String(v).trim().match(/^(?:[A-Za-z]+[\s.:_-]*)*(\d{1,2})(?:\.(\d{1,2}))?\.?$/);
   return m && +m[1] ? String(+m[1]) : "";
 }
+const QZ_LV = { easy: "Easy", medium: "Medium", hard: "Hard" };
 function qzParse(text){
   const out = [], bad = []; let q = null, f = "", skipped = "";
   const push = () => { if (q) out.push(q); q = null; };
@@ -5074,6 +5083,7 @@ function qzParse(text){
     else if ((m = line.match(/^Q\s*\d*\s*[:.]\s*(.*)/i))) { push(); q = { q: m[1], o: [], a: -1, e: "" }; f = "q"; }
     else if (!q) continue;
     else if (/^IMAGE\s*:\s*yes/i.test(line)) q.pic = true;
+    else if (f !== "e" && (m = line.match(/^LEVEL\s*:\s*(easy|medium|hard)\b/i))) q.lv = m[1].toLowerCase();
     else if (f !== "e" && (m = line.match(/^LO\s*:(.*)/i))) { const c = qzCode(m[1]); if (c) q.lo = c; }
     else if ((m = line.match(/^ANSWER\s*:\s*\(?([A-H])\b/i))) { q.a = QZ_L.indexOf(m[1].toUpperCase()); f = ""; }
     else if ((m = line.match(/^WHY\s*:\s*(.*)/i))) { q.e = m[1]; f = "e"; }
@@ -5084,7 +5094,7 @@ function qzParse(text){
   out.forEach((x, i) => { if (!x.q || x.o.length < 2 || x.a < 0 || x.a >= x.o.length || !x.e) bad.push(i + 1); });
   return { out, bad, skipped };
 }
-const qzText = qs => qs.map(x => `Q: ${x.q}${x.lo ? "\nLO: " + qzMain(x.lo) : ""}${x.img ? "\nIMAGE: yes" : ""}\n${x.o.map((o, i) => QZ_L[i] + ") " + o).join("\n")}\nANSWER: ${QZ_L[x.a]}\nWHY: ${x.e}\n===`).join("\n\n");
+const qzText = qs => qs.map(x => `Q: ${x.q}${x.lo ? "\nLO: " + qzMain(x.lo) : ""}${QZ_LV[x.lv] ? "\nLEVEL: " + QZ_LV[x.lv] : ""}${x.img ? "\nIMAGE: yes" : ""}\n${x.o.map((o, i) => QZ_L[i] + ") " + o).join("\n")}\nANSWER: ${QZ_L[x.a]}\nWHY: ${x.e}\n===`).join("\n\n");
 
 async function qzLoad(box, force){
   if (!qzList || force) {
@@ -5221,7 +5231,8 @@ function qzAsk(z){
 
 // ---------- practice by LO: every question of the chosen subject and LOs, from all quizzes ----------
 let qzSub = "", qzMode = "", qzPick = null;
-const qzLos = new Set();
+const qzLos = new Set(), qzLvs = new Set();
+const qzLvPool = () => { const seen = new Set(); return qzOf(qzSub).flatMap(z => z.questions.map(x => ({ x, min: z.minutes / z.questions.length }))).filter(({ x }) => { const k = x.q + "|" + x.o.join("|"); if (!QZ_LV[x.lv] || seen.has(k)) return false; seen.add(k); return true; }); };
 const qzOrder = (a, b) => a.localeCompare(b, "en", { numeric: true });
 function qzPool(){
   const by = new Map(), seen = new Set();
@@ -5253,11 +5264,15 @@ function qzShow(){
       const lo = qzOf(k).some(z => z.questions.some(x => x.lo)) && k !== "other";
       return `<section class="sbtn qz-sub"><div class="si">${icon(SUBJECTS[k]?.ic || "file", 28)}</div>
         <div class="st2"><b>${qzEsc(SUBJECTS[k]?.name || "Other quizzes")}</b><span class="d">${qzCount(qzOf(k).length, "quiz")}</span></div>
-        <div class="qz-acts"><button type="button" class="btn plain" data-v="all" data-k="${k}">See all quizzes</button>${lo ? `<button type="button" class="btn" data-v="lo" data-k="${k}">Select LO</button>` : ""}</div></section>`;
+        <div class="qz-acts"><button type="button" class="btn plain" data-v="all" data-k="${k}">See all quizzes</button>${lo ? `<button type="button" class="btn" data-v="lo" data-k="${k}">Select LO</button>` : ""}${k !== "other" && qzOf(k).some(z => z.questions.some(x => QZ_LV[x.lv])) ? `<button type="button" class="btn" data-v="lv" data-k="${k}">Select level</button>` : ""}</div></section>`;
     }).join("")}</div>` : '<div class="card"><p>No quizzes yet.</p></div>';
   } else if (qzMode === "all") {
     top.innerHTML = head(qzCount(qzOf(qzSub).length, "quiz"));
     list.innerHTML = qzOf(qzSub).map(qzCard).join("");
+  } else if (qzMode === "lv") {
+    const all = qzLvPool(), count = all.filter(i => qzLvs.has(i.x.lv)).length;
+    top.innerHTML = head("Select one level or more. Questions come from all quizzes of this subject.") + `<div class="qz-los">${Object.entries(QZ_LV).map(([n, t]) => { const c = all.filter(i => i.x.lv === n).length; return `<button type="button" data-lv="${n}" aria-pressed="${qzLvs.has(n)}" ${c ? "" : "disabled"}><b>${t}</b><span>${qzCount(c, "question")}</span></button>`; }).join("")}</div>
+      <button type="button" class="btn" data-go-lv ${count ? "" : "disabled"}>${count ? `Start ${qzCount(count, "question")}` : "Select a level to start"}</button>`;
   } else {
     const by = qzPool(), los = [...by.keys()].sort(qzOrder);
     qzLos.forEach(n => { if (!by.has(n)) qzLos.delete(n); });
@@ -5269,8 +5284,10 @@ function qzShow(){
 $("qzByLo").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.v) { qzMode = d.v; qzSub = d.v === "home" ? "" : d.k; qzLos.clear(); return qzShow(); }
+  if (d.v) { qzMode = d.v; qzSub = d.v === "home" ? "" : d.k; qzLos.clear(); qzLvs.clear(); return qzShow(); }
   if (d.lo) { if (!qzLos.delete(d.lo)) qzLos.add(d.lo); qzShow(); return $("qzByLo").querySelector(`[data-lo="${d.lo}"]`).focus(); }
+  if (d.lv) { if (!qzLvs.delete(d.lv)) qzLvs.add(d.lv); qzShow(); return $("qzByLo").querySelector(`[data-lv="${d.lv}"]`).focus(); }
+  if ("goLv" in d) { const items = qzLvPool().filter(i => qzLvs.has(i.x.lv)); if (items.length) qzAsk({ title: `${SUBJECTS[qzSub].name}: ${Object.keys(QZ_LV).filter(n => qzLvs.has(n)).map(n => QZ_LV[n]).join(", ")}`, minutes: Math.max(1, Math.round(items.reduce((t, i) => t + i.min, 0))), questions: items.map(i => i.x) }); return; }
   const by = qzPool(), los = [...qzLos].sort(qzOrder), items = los.flatMap(n => by.get(n) || []);
   if (items.length) qzAsk({ title: `${SUBJECTS[qzSub].name}: LO ${los.join(", ")}`, minutes: Math.max(1, Math.round(items.reduce((t, i) => t + i.min, 0))), questions: items.map(i => i.x) });
 });
@@ -5339,7 +5356,7 @@ function qzDraw(){
   const r = qzRun, x = r.questions[r.i], n = r.questions.length, done = r.questions.filter((_, i) => r.ans[i] != null).length;
   $("qzBody").innerHTML = `<div class="qz-bar"><div><h2 class="serif" dir="auto">${qzEsc(r.title)}</h2><span class="qz-clock" id="qzClock" role="timer"></span><button class="btn" data-act="finish">Finish</button></div><div class="qz-prog"><i style="width:${done / n * 100}%"></i></div></div>
     <div class="qz-in two"><div><div class="qz-note" id="qzNote" aria-live="polite"></div>
-      <section class="qz-box"><div class="qz-n">Question ${r.i + 1} of ${n}${x.lo ? `, LO ${qzMain(x.lo)}` : ""}</div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}
+      <section class="qz-box"><div class="qz-n">Question ${r.i + 1} of ${n}${x.lo ? `, LO ${qzMain(x.lo)}` : ""}${QZ_LV[x.lv] ? `, ${QZ_LV[x.lv]}` : ""}</div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}
         ${x.o.map((o, i) => `<button class="qz-opt" dir="auto" data-o="${i}" aria-pressed="${r.ans[r.i] === i}"><b>${QZ_L[i]}</b><span>${qzEsc(o)}</span></button>`).join("")}
         <div class="qz-foot"><button class="btn plain" data-go="${r.i - 1}" ${r.i ? "" : "disabled"}>Previous</button><button class="btn" data-go="${r.i + 1}" ${r.i < n - 1 ? "" : "disabled"}>Next</button></div></section></div>
       <aside><button class="btn plain qz-toggle" data-act="map">All questions (${done}/${n} answered)</button>
@@ -5364,7 +5381,7 @@ function qzFinish(){
       <dl><div class="ok"><dt>Correct</dt><dd>${right}</dd></div><div class="no"><dt>Wrong</dt><dd>${wrong}</dd></div><div><dt>Not answered</dt><dd>${blank}</dd></div><div><dt>Time</dt><dd>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</dd></div></dl>
     </section>
     <div class="qz-filter" role="group" aria-label="Show questions">${[["all", "All", n], ["no", "Wrong", wrong], ["blank", "Not answered", blank], ["ok", "Correct", right]].map(([k, t, c]) => `<button data-f="${k}" aria-pressed="${k === "all"}" ${c ? "" : "disabled"}>${t} (${c})</button>`).join("")}</div>
-    ${r.questions.map((x, i) => `<section class="qz-box qz-rev ${state(x, i)}" data-s="${state(x, i)}"><div class="qz-head"><span>Question ${i + 1}${x.lo ? `, LO ${qzMain(x.lo)}` : ""}</span><em>${label[state(x, i)]}</em></div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}${x.o.map((o, k) => `<div class="qz-opt ${k === x.a ? "ok" : k === r.ans[i] ? "no" : ""}" dir="auto"><b>${QZ_L[k]}</b><span>${qzEsc(o)}</span>${k === r.ans[i] ? "<small>Your answer</small>" : k === x.a ? "<small>Correct answer</small>" : ""}</div>`).join("")}<div class="qz-why" dir="auto"><strong>Explanation</strong>\n${qzEsc(x.e)}</div></section>`).join("")}</div>`;
+    ${r.questions.map((x, i) => `<section class="qz-box qz-rev ${state(x, i)}" data-s="${state(x, i)}"><div class="qz-head"><span>Question ${i + 1}${x.lo ? `, LO ${qzMain(x.lo)}` : ""}${QZ_LV[x.lv] ? `, ${QZ_LV[x.lv]}` : ""}</span><em>${label[state(x, i)]}</em></div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}${x.o.map((o, k) => `<div class="qz-opt ${k === x.a ? "ok" : k === r.ans[i] ? "no" : ""}" dir="auto"><b>${QZ_L[k]}</b><span>${qzEsc(o)}</span>${k === r.ans[i] ? "<small>Your answer</small>" : k === x.a ? "<small>Correct answer</small>" : ""}</div>`).join("")}<div class="qz-why" dir="auto"><strong>Explanation</strong>\n${qzEsc(x.e)}</div></section>`).join("")}</div>`;
   $("qzDlg").scrollTop = 0;
 }
 $("qzBody").addEventListener("click", e => {
