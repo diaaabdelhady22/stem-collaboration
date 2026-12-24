@@ -196,7 +196,7 @@ service cloud.firestore {
 
     // ---------- competitions (posted by admins, read by everyone signed in) ----------
     function validComp(d) {
-      return d.keys().hasOnly(['title', 'description', 'categories', 'date', 'time', 'location', 'link', 'cover', 'imageCount', 'mode', 'minTeam', 'maxTeam', 'createdAt'])
+      return d.keys().hasOnly(['title', 'description', 'categories', 'date', 'time', 'location', 'link', 'cover', 'imageCount', 'mode', 'minTeam', 'maxTeam', 'requirements', 'minAge', 'maxAge', 'createdAt'])
         && d.keys().hasAll(['title', 'description', 'categories', 'date', 'time', 'location', 'link', 'cover', 'imageCount'])
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 120
         && d.description is string && d.description.size() <= 5000
@@ -207,6 +207,11 @@ service cloud.firestore {
         && validLink(d.link)
         && d.cover is string && d.cover.size() <= 150000
         && d.imageCount is int && d.imageCount >= 0 && d.imageCount <= 12
+        // optional: older competitions don't have these. Age 0 means no limit on that side.
+        && d.get('requirements', '') is string && d.get('requirements', '').size() <= 3000
+        && d.get('minAge', 0) is int && d.get('minAge', 0) >= 0 && d.get('minAge', 0) <= 99
+        && d.get('maxAge', 0) is int && d.get('maxAge', 0) >= 0 && d.get('maxAge', 0) <= 99
+        && (d.get('maxAge', 0) == 0 || d.get('maxAge', 0) >= d.get('minAge', 0))
         // participation: older competitions have no 'mode' and count as individual
         && (!('mode' in d)
             || (d.mode == 'individual')
@@ -746,6 +751,16 @@ service cloud.firestore {
 
         allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
       }
+    }
+
+    // ---------- quizzes: one document holds the whole quiz ----------
+    match /quizzes/{id} {
+      allow read: if request.auth != null;
+      allow create, update: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.minutes is int
+        && request.resource.data.questions is list;
+      allow delete: if isAdmin();
     }
 
     // Everything else stays closed

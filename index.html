@@ -260,6 +260,9 @@ dialog.lb img{display:block;max-width:92vw;max-height:86vh}
 .thumbs button[aria-current=true]{border-color:var(--navy)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .desc{margin-top:26px;white-space:pre-wrap;overflow-wrap:anywhere;color:#343a56}
+.reqs{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.reqs h2{font-size:1.35rem}
+.reqs .desc{margin-top:10px}
 .desc:empty{display:none}
 .box.wide{max-width:720px}
 .two-in{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -934,6 +937,14 @@ footer h3{line-height:50px;margin-bottom:8px}
 .qz-list .th{flex-direction:column;color:var(--navy);min-height:130px;line-height:1.2}.qz-list .th b{font:600 2.6rem 'Source Serif 4',Georgia,serif}
 .qz-list .bd .btn{margin-top:16px}.cc.qz-c:hover{border-color:var(--navy)}
 #tabQz .card{margin-top:20px}#tabQz textarea{resize:vertical;min-height:220px}
+.sbtn.qz-sub{display:grid;grid-template-columns:56px minmax(0,1fr) auto}.qz-acts{display:flex;gap:10px}.qz-acts .btn{padding:11px 20px;line-height:1.3}
+.qz-back{font:inherit;margin:14px 0 0;padding:8px 0;border:0;background:none;cursor:pointer}.qz-title{font-size:1.7rem;margin-top:6px}
+.qz-los{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 22px}
+.qz-los button{font:inherit;text-align:start;padding:16px 18px;background:#fff;border:1px solid var(--line);color:var(--navy);cursor:pointer}
+.qz-los b{display:block;font:600 1.5rem 'Source Serif 4',Georgia,serif}.qz-los span{font-size:.9rem;color:var(--mute)}
+.qz-los button:hover{border-color:var(--navy)}.qz-los button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qz-los button[aria-pressed=true] span{color:#fff}
+@media(max-width:600px){.sbtn.qz-sub{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:16px}.qz-sub .si{width:48px;height:48px}
+.qz-acts{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.qz-acts .btn{width:100%;min-height:46px;padding:10px 8px;font-size:.95rem}}
 .qz-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .qz-slot{border:1px solid var(--line);background:var(--paper);padding:14px;margin-top:10px}.qz-slot p{margin:0 0 8px;font-weight:600;color:var(--ink)}.qz-slot label{margin:0;cursor:pointer}
 .qz-img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:0 auto 18px;cursor:zoom-in}.qz-slot .qz-img{width:auto;max-width:100%;max-height:160px;margin:12px 0 0;cursor:default}
@@ -1211,6 +1222,7 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
 <!-- Students directory -->
 <main id="vQuizzes" class="in pg hidden">
   <h1 class="serif">Quizzes</h1>
+  <div id="qzByLo"></div>
   <div class="qz-list" id="qzList"></div>
 </main>
 <dialog id="qzDlg" aria-label="Quiz"><div id="qzBody"></div></dialog>
@@ -1259,7 +1271,7 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
     <h1 class="serif" id="dtTitle" dir="auto"></h1>
     <div class="tags" id="dtTags"></div>
     <div class="grid2">
-      <div><div class="gal" id="gal"></div><div class="desc" id="dtDesc" dir="auto"></div></div>
+      <div><div class="gal" id="gal"></div><div class="desc" id="dtDesc" dir="auto"></div><section class="reqs hidden" id="dtReqBox"><h2 class="serif">Registration requirements</h2><div class="desc" id="dtReq" dir="auto"></div></section></div>
       <aside><div class="card"><h2 class="serif">Details</h2><dl class="dl" id="dtDl"></dl><div id="dtLink"></div><div id="dtTeams"></div></div></aside>
     </div>
   </div>
@@ -1599,6 +1611,12 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
       <label for="kLink">Link (optional)</label><input id="kLink" type="url" placeholder="https://" maxlength="300">
       <div class="hint">Registration or official page.</div>
       <label for="kDesc">Details</label><textarea id="kDesc" rows="8" maxlength="5000" dir="auto" style="resize:vertical"></textarea>
+      <label for="kReq">Registration requirements (optional)</label><textarea id="kReq" rows="6" maxlength="3000" dir="auto" style="resize:vertical"></textarea>
+      <div class="hint">What students need in order to apply, and the conditions. One per line.</div>
+      <div class="two-in">
+        <div><label for="kAgeMin">Minimum age (optional)</label><input id="kAgeMin" type="number" min="1" max="99" inputmode="numeric"></div>
+        <div><label for="kAgeMax">Maximum age (optional)</label><input id="kAgeMax" type="number" min="1" max="99" inputmode="numeric"></div>
+      </div>
       <label>Photos</label>
       <div class="hint" style="margin:0 0 8px">The first photo is the cover. <span id="kCount"></span></div>
       <button class="btn plain" type="button" id="kAdd">Add photos</button>
@@ -1615,6 +1633,8 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
     <p class="hint">1. Copy the instructions and use them with the exam file. 2. Paste the result below.</p>
     <button type="button" class="btn plain" id="qzCopy">Copy instructions</button>
     <label for="qzTitle">Title</label><input id="qzTitle" maxlength="120" dir="auto">
+    <label for="qzSubject">Subject</label><select id="qzSubject"><option value="">Choose a subject</option></select>
+    <label for="qzLo">LO number for questions without one (optional)</label><input id="qzLo" maxlength="10" inputmode="decimal" placeholder="1">
     <label for="qzMin">Time in minutes</label><input id="qzMin" type="number" min="1" max="600" value="30">
     <label for="qzText">Questions</label><textarea id="qzText" dir="auto"></textarea>
     <div id="qzImgs"></div>
@@ -2941,6 +2961,7 @@ function sortComps(list){
   return [...list.filter(c => c.date >= t).sort((a, b) => a.date.localeCompare(b.date)), ...list.filter(c => c.date < t).sort((a, b) => b.date.localeCompare(a.date))];
 }
 const fact = (ic, text, cls) => { const s = el("span", cls); s.insertAdjacentHTML("beforeend", icon(ic, 16)); s.append(document.createTextNode(text)); return s; };
+const ageText = (a, b) => a && b ? (a === b ? `${a} years` : `${a} to ${b} years`) : a ? `${a} years and older` : b ? `Up to ${b} years` : "";
 const tagsOf = cats => { const d = el("div", "tags"); (cats || []).forEach(c => d.appendChild(el("span", "tag", c))); return d; };
 
 async function loadComps(){
@@ -3036,11 +3057,13 @@ function drawDetail(c){
   $("dtTitle").textContent = c.title;
   const tg = $("dtTags"); tg.replaceWith(Object.assign(tagsOf(c.categories), { id: "dtTags" }));
   $("dtDesc").textContent = c.description || "";
+  $("dtReq").textContent = c.requirements || ""; $("dtReqBox").classList.toggle("hidden", !c.requirements);
   const dl = $("dtDl"), s = compStatus(c.date); dl.textContent = "";
   const row = (k, v, cls) => { dl.append(el("dt", null, k)); const d = el("dd", cls, v); d.dir = "auto"; dl.appendChild(d); };
   row("Date", fmtDay(c.date)); if (c.time) row("Time", fmtHM(c.time)); if (c.location) row("Location", c.location);
   row("Status", s.t, "st " + s.k);
   row("Participation", c.mode === "team" ? `Teams of ${sizeText(c)} members` : "Individual");
+  const age = ageText(c.minAge, c.maxAge); if (age) row("Allowed age", age);
   const tl = $("dtTeams"); tl.textContent = "";
   if (c.mode === "team") { const a = el("a", "btn", "Teams"); a.href = `#competition/${encodeURIComponent(c.id)}/teams`; tl.appendChild(a); }
   const lk = $("dtLink"); lk.textContent = "";
@@ -3116,6 +3139,7 @@ $("kCancel").addEventListener("click", () => { resetForm(); say($("kMsg"), "", "
 async function startEdit(c){
   resetForm(); kEditing = c; kCats = new Set(c.categories || []);
   $("kTitle").value = c.title || ""; $("kDate").value = c.date || ""; $("kTime").value = c.time || ""; $("kLoc").value = c.location || ""; $("kLink").value = c.link || ""; $("kDesc").value = c.description || "";
+  $("kReq").value = c.requirements || ""; $("kAgeMin").value = c.minAge || ""; $("kAgeMax").value = c.maxAge || "";
   kMode = c.mode === "team" ? "team" : "individual"; $("kMin").value = c.minTeam || ""; $("kMax").value = c.maxTeam || ""; drawKMode();
   $("kHead").textContent = "Edit competition"; $("kSubmit").textContent = "Save changes"; $("kCancel").classList.remove("hidden");
   drawKCats(); $("cmpForm").scrollIntoView({ block: "start" });
@@ -3141,6 +3165,11 @@ $("cmpForm").addEventListener("submit", async e => {
     tmin = Number($("kMin").value); tmax = Number($("kMax").value);
     if (!Number.isInteger(tmin) || !Number.isInteger(tmax) || tmin < 1 || tmax > 20 || tmax < tmin) return say(m, "Enter the minimum and maximum team size: whole numbers from 1 to 20, with the maximum not below the minimum.");
   }
+  // 0 means no age limit on that side
+  const requirements = $("kReq").value.trim(), ageIn = [$("kAgeMin"), $("kAgeMax")];
+  const [minAge, maxAge] = ageIn.map(x => x.value === "" ? 0 : Number(x.value));
+  if (ageIn.some(x => x.validity.badInput || (x.value !== "" && !(Number.isInteger(Number(x.value)) && x.value >= 1 && x.value <= 99)))) return say(m, "Ages must be whole numbers from 1 to 99.");
+  if (minAge && maxAge && maxAge < minAge) return say(m, "The maximum age cannot be below the minimum age.");
   const wasEdit = !!kEditing; btn.disabled = true;
   try {
     const ref = wasEdit ? doc(db, "competitions", kEditing.id) : doc(collection(db, "competitions"));
@@ -3151,7 +3180,7 @@ $("cmpForm").addEventListener("submit", async e => {
       x.order = i;
     }
     const cover = kImgs.length ? await packImage(kImgs[0].data, 480, 90000) : "";
-    const data = { title, description, categories, date, time, location: loc, link, cover, imageCount: kImgs.length, mode: kMode, minTeam: tmin, maxTeam: tmax };
+    const data = { title, description, categories, date, time, location: loc, link, cover, imageCount: kImgs.length, mode: kMode, minTeam: tmin, maxTeam: tmax, requirements, minAge, maxAge };
     if (wasEdit) await updateDoc(ref, data); else await setDoc(ref, { ...data, createdAt: serverTimestamp() });
     for (const id of kOrig.filter(id => !kImgs.some(x => x.id === id))) await deleteDoc(doc(db, "competitions", ref.id, "images", id));
     resetForm(); say(m, wasEdit ? "Changes saved." : "Competition published.", "ok"); await loadComps();
@@ -5002,6 +5031,7 @@ const QZ_PROMPT = `Extract every multiple-choice question from the attached exam
 Output plain text only, inside one code block, with no introduction, using exactly this format for each question:
 
 Q: question text
+LO: 1
 A) first choice
 B) second choice
 C) third choice
@@ -5012,7 +5042,10 @@ WHY: short explanation of why this answer is correct and why the others are not
 
 Rules:
 - Keep the question and choices exactly as written, in the original language. Write WHY in that language too.
-- Keep the tags Q:, ANSWER:, WHY: and the choice letters A-H in English. Use as many choices as the question has.
+- Keep the tags Q:, LO:, ANSWER:, WHY: and the choice letters A-H in English. Use as many choices as the question has.
+- The LO line goes right under the Q: line, one line for every question, written as LO: then one whole number, for example LO: 1 or LO: 2. Never write sub-numbers or subject letters: 1.01, 1.02 and BI.1.03 are all LO: 1, and 2.04 is LO: 2.
+- The exam file states which LO it covers. If it has several LO sections, use the one each question is under. If the file does not say, leave the LO line out and do not guess.
+- Do not copy the exam's own numbering in front of a question or a choice (such as "5-" or "b.").
 - Exactly one letter after ANSWER. Solve carefully and double-check each answer.
 - No Markdown. Write equations as plain text.
 - If a question depends on a picture, diagram, graph or figure, keep it and add the line IMAGE: yes right under its Q: line. Do not try to reproduce or encode the image.`;
@@ -5022,6 +5055,12 @@ const QZ_L = "ABCDEFGH";
 const qzKey = () => "quiz:" + currentUser.uid;
 const qzStore = () => { try { localStorage.setItem(qzKey(), JSON.stringify(qzRun)); } catch (_) {} };
 
+// the main LO number only: 1, 1.01 and BI.1.03 are all "1"
+const qzMain = lo => String(lo).split(".")[0];
+function qzCode(v){
+  const m = String(v).trim().match(/^(?:[A-Za-z]+[\s.:_-]*)*(\d{1,2})(?:\.(\d{1,2}))?\.?$/);
+  return m && +m[1] ? String(+m[1]) : "";
+}
 function qzParse(text){
   const out = [], bad = []; let q = null, f = "", skipped = "";
   const push = () => { if (q) out.push(q); q = null; };
@@ -5035,6 +5074,7 @@ function qzParse(text){
     else if ((m = line.match(/^Q\s*\d*\s*[:.]\s*(.*)/i))) { push(); q = { q: m[1], o: [], a: -1, e: "" }; f = "q"; }
     else if (!q) continue;
     else if (/^IMAGE\s*:\s*yes/i.test(line)) q.pic = true;
+    else if (f !== "e" && (m = line.match(/^LO\s*:(.*)/i))) { const c = qzCode(m[1]); if (c) q.lo = c; }
     else if ((m = line.match(/^ANSWER\s*:\s*\(?([A-H])\b/i))) { q.a = QZ_L.indexOf(m[1].toUpperCase()); f = ""; }
     else if ((m = line.match(/^WHY\s*:\s*(.*)/i))) { q.e = m[1]; f = "e"; }
     else if (f !== "e" && (m = line.match(/^([A-H])[).]\s*(.*)/)) && QZ_L.indexOf(m[1]) === q.o.length) { q.o.push(m[2]); f = "o"; }
@@ -5044,7 +5084,7 @@ function qzParse(text){
   out.forEach((x, i) => { if (!x.q || x.o.length < 2 || x.a < 0 || x.a >= x.o.length || !x.e) bad.push(i + 1); });
   return { out, bad, skipped };
 }
-const qzText = qs => qs.map(x => `Q: ${x.q}${x.img ? "\nIMAGE: yes" : ""}\n${x.o.map((o, i) => QZ_L[i] + ") " + o).join("\n")}\nANSWER: ${QZ_L[x.a]}\nWHY: ${x.e}\n===`).join("\n\n");
+const qzText = qs => qs.map(x => `Q: ${x.q}${x.lo ? "\nLO: " + qzMain(x.lo) : ""}${x.img ? "\nIMAGE: yes" : ""}\n${x.o.map((o, i) => QZ_L[i] + ") " + o).join("\n")}\nANSWER: ${QZ_L[x.a]}\nWHY: ${x.e}\n===`).join("\n\n");
 
 async function qzLoad(box, force){
   if (!qzList || force) {
@@ -5058,9 +5098,7 @@ async function openQuizzes(){
   qzResume();
   const box = $("qzList");
   if (!await qzLoad(box)) return;
-  box.innerHTML = qzList.length ? qzList.map(z => `<article class="cc qz-c"><div class="th"><b>${z.questions.length}</b><span>questions</span></div>
-    <div class="bd"><h2 class="serif" dir="auto">${qzEsc(z.title)}</h2><p class="ex">${z.minutes} minutes. Choose real exam or practice when you start.</p>
-    <button class="btn" data-qz="start" data-id="${z.id}">Start quiz</button></div></article>`).join("") : '<div class="card"><p>No quizzes yet.</p></div>';
+  qzShow();
 }
 async function qzAdminList(force){
   const box = $("qzAList");
@@ -5071,11 +5109,13 @@ document.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("cl
   const on = b.dataset.tab === "qz"; $("tabQz").classList.toggle("hidden", !on); if (on) qzAdminList();
 }));
 let qzImgs = {};
+subjectOpts($("qzSubject"));
 const qzPic = x => x.img ? `<img class="qz-img" src="${qzEsc(x.img)}" alt="Question figure">` : "";
 // images are matched to questions by their text, so editing other questions never moves them
 function qzKeys(qs){ const seen = {}; return qs.map(x => { const k = x.q + "|" + x.o.join("|"); seen[k] = (seen[k] || 0) + 1; return k + "#" + seen[k]; }); }
 function qzBuild(){
-  const r = qzParse($("qzText").value), keys = qzKeys(r.out);
+  const r = qzParse($("qzText").value), keys = qzKeys(r.out), dlo = qzCode($("qzLo").value);
+  r.out.forEach(x => { if (!x.lo && dlo) x.lo = dlo; });
   r.missing = [];
   r.out = r.out.map(({ pic, ...x }, i) => { if (pic) { if (qzImgs[keys[i]]) x.img = qzImgs[keys[i]]; else r.missing.push(i + 1); } return x; });
   return r;
@@ -5130,7 +5170,7 @@ $("qzImgs").addEventListener("click", async e => {
   } catch (_) { slot.focus(); say($("qzMsg"), "The browser blocked pasting. Press Ctrl+V now, or use Upload image."); }
 });
 
-const qzClear = () => { $("qzHead").textContent = "New quiz"; qzEdit = ""; $("qzTitle").value = ""; $("qzText").value = ""; $("qzMin").value = 30; qzImgs = {}; qzSlots(); say($("qzMsg"), ""); };
+const qzClear = () => { $("qzHead").textContent = "New quiz"; qzEdit = ""; $("qzTitle").value = ""; $("qzText").value = ""; $("qzSubject").value = ""; $("qzLo").value = ""; $("qzMin").value = 30; qzImgs = {}; qzSlots(); say($("qzMsg"), ""); };
 $("qzNew").addEventListener("click", qzClear);
 $("qzCopy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(QZ_PROMPT); say($("qzMsg"), "Instructions copied.", "ok"); }
@@ -5138,15 +5178,18 @@ $("qzCopy").addEventListener("click", async () => {
 });
 $("qzSave").addEventListener("click", async () => {
   const m = $("qzMsg"), title = $("qzTitle").value.trim(), minutes = Math.floor(+$("qzMin").value);
-  const { out, bad, missing } = qzBuild();
+  const { out, bad, missing } = qzBuild(), subject = $("qzSubject").value;
   if (!title || !(minutes >= 1 && minutes <= 600)) return say(m, "Enter a title and a time from 1 to 600 minutes.");
   if (!out.length) return say(m, "No questions found. Each question must start with Q:");
+  if (!subject) return say(m, "Choose a subject.");
+  const noLo = out.map((x, i) => x.lo ? 0 : i + 1).filter(Boolean);
+  if (noLo.length) return say(m, "Add an LO number to question number " + noLo.join(", ") + ".");
   if (bad.length) return say(m, "Check question number " + bad.join(", ") + ": each needs 2+ choices, ANSWER and WHY.");
   if (missing.length) return say(m, "Add an image to question number " + missing.join(", ") + ".");
   if (new Blob([JSON.stringify(out)]).size > 890000) return say(m, "This quiz is too large. Split it into two quizzes.");
   $("qzSave").disabled = true;
   try {
-    const data = { title, minutes, questions: out };
+    const data = { title, subject, minutes, questions: out };
     if (qzEdit) await updateDoc(doc(db, "quizzes", qzEdit), data);
     else await addDoc(collection(db, "quizzes"), { ...data, createdAt: serverTimestamp() });
     qzClear(); say(m, `Saved ${out.length} questions.`, "ok");
@@ -5158,20 +5201,79 @@ $("qzSave").addEventListener("click", async () => {
 [$("qzList"), $("qzAList")].forEach(el => el.addEventListener("click", async e => {
   const b = e.target.closest("[data-qz]"); if (!b) return;
   const z = qzList.find(x => x.id === b.dataset.id), act = b.dataset.qz;
-  if (act === "edit") { qzEdit = z.id; $("qzTitle").value = z.title; $("qzMin").value = z.minutes; $("qzText").value = qzText(z.questions);
+  if (act === "edit") { qzEdit = z.id; $("qzSubject").value = z.subject || ""; $("qzLo").value = ""; $("qzTitle").value = z.title; $("qzMin").value = z.minutes; $("qzText").value = qzText(z.questions);
     const keys = qzKeys(z.questions); qzImgs = {}; z.questions.forEach((x, i) => { if (x.img) qzImgs[keys[i]] = x.img; }); qzSlots(); $("qzHead").textContent = "Edit quiz"; $("qzHead").scrollIntoView(); }
   if (act === "del") {
     if (b.textContent !== "Confirm delete") return void (b.textContent = "Confirm delete");
     try { await deleteDoc(doc(db, "quizzes", z.id)); if (qzEdit === z.id) qzClear(); qzAdminList(true); } catch (err) { console.error(err); say($("qzMsg"), adminErr(err)); }
   }
-  if (act === "start") {
-    $("qzBody").innerHTML = `<div class="qz-in"><div class="qz-box"><h1 class="serif" dir="auto">${qzEsc(z.title)}</h1><p class="qz-n">${z.questions.length} questions. How do you want to take it?</p>
-      <button class="qz-opt" data-mode="exam"><span><strong>Real exam</strong><br>${z.minutes}-minute countdown. Submitted automatically when time ends.</span></button>
-      <button class="qz-opt" data-mode="train"><span><strong>Practice</strong><br>A stopwatch counts up. You are told when ${z.minutes} minutes pass and can keep going.</span></button>
-      <div class="qz-foot"><button class="btn plain" data-act="close">Cancel</button></div></div></div>`;
-    $("qzBody").dataset.id = z.id; $("qzDlg").showModal();
-  }
+  if (act === "start") qzAsk(z);
 }));
+
+function qzAsk(z){
+  qzPick = z;
+  $("qzBody").innerHTML = `<div class="qz-in"><div class="qz-box"><h1 class="serif" dir="auto">${qzEsc(z.title)}</h1><p class="qz-n">${z.questions.length} questions. How do you want to take it?</p>
+    <button class="qz-opt" data-mode="exam"><span><strong>Real exam</strong><br>${z.minutes}-minute countdown. Submitted automatically when time ends.</span></button>
+    <button class="qz-opt" data-mode="train"><span><strong>Practice</strong><br>A stopwatch counts up. You are told when ${z.minutes} minutes pass and can keep going.</span></button>
+    <div class="qz-foot"><button class="btn plain" data-act="close">Cancel</button></div></div></div>`;
+  $("qzDlg").showModal();
+}
+
+// ---------- practice by LO: every question of the chosen subject and LOs, from all quizzes ----------
+let qzSub = "", qzMode = "", qzPick = null;
+const qzLos = new Set();
+const qzOrder = (a, b) => a.localeCompare(b, "en", { numeric: true });
+function qzPool(){
+  const by = new Map(), seen = new Set();
+  qzList.filter(z => z.subject === qzSub).forEach(z => { const keys = qzKeys(z.questions); z.questions.forEach((x, i) => {
+    const k = x.q + "|" + x.o.join("|");
+    if (!x.lo || seen.has(k)) return;
+    seen.add(k);
+    const lo = qzMain(x.lo);
+    if (!by.has(lo)) by.set(lo, []);
+    by.get(lo).push({ x, min: z.minutes / z.questions.length });
+  }); });
+  return by;
+}
+const qzOf = k => qzList.filter(z => k === "other" ? !SUBJECTS[z.subject] : z.subject === k);
+const qzCount = (n, word) => `${n} ${word}${n === 1 ? "" : word === "quiz" ? "zes" : "s"}`;
+const qzCard = z => `<article class="cc qz-c"><div class="th"><b>${z.questions.length}</b><span>questions</span></div>
+    <div class="bd"><h2 class="serif" dir="auto">${qzEsc(z.title)}</h2><p class="ex">${z.minutes} minutes. Choose real exam or practice when you start.</p>
+    <button class="btn" data-qz="start" data-id="${z.id}">Start quiz</button></div></article>`;
+// three screens: the subjects, all quizzes of one subject, or its LO picker
+function qzShow(){
+  const top = $("qzByLo"), list = $("qzList");
+  if (qzSub && !qzOf(qzSub).length) qzSub = qzMode = "";
+  const name = SUBJECTS[qzSub]?.name || "Other quizzes";
+  const head = text => `<button type="button" class="back link qz-back" data-v="home">${icon("left", 18)}Back to subjects</button><h2 class="serif qz-title">${qzEsc(name)}</h2><p class="qz-n">${text}</p>`;
+  list.innerHTML = "";
+  if (!qzSub) {
+    const keys = [...Object.keys(SUBJECTS), "other"].filter(k => qzOf(k).length);
+    top.innerHTML = keys.length ? `<div class="subjects">${keys.map(k => {
+      const lo = qzOf(k).some(z => z.questions.some(x => x.lo)) && k !== "other";
+      return `<section class="sbtn qz-sub"><div class="si">${icon(SUBJECTS[k]?.ic || "file", 28)}</div>
+        <div class="st2"><b>${qzEsc(SUBJECTS[k]?.name || "Other quizzes")}</b><span class="d">${qzCount(qzOf(k).length, "quiz")}</span></div>
+        <div class="qz-acts"><button type="button" class="btn plain" data-v="all" data-k="${k}">See all quizzes</button>${lo ? `<button type="button" class="btn" data-v="lo" data-k="${k}">Select LO</button>` : ""}</div></section>`;
+    }).join("")}</div>` : '<div class="card"><p>No quizzes yet.</p></div>';
+  } else if (qzMode === "all") {
+    top.innerHTML = head(qzCount(qzOf(qzSub).length, "quiz"));
+    list.innerHTML = qzOf(qzSub).map(qzCard).join("");
+  } else {
+    const by = qzPool(), los = [...by.keys()].sort(qzOrder);
+    qzLos.forEach(n => { if (!by.has(n)) qzLos.delete(n); });
+    const count = [...qzLos].reduce((t, n) => t + by.get(n).length, 0);
+    top.innerHTML = head("Select one LO or more. Questions come from all quizzes of this subject.") + `<div class="qz-los">${los.map(n => `<button type="button" data-lo="${n}" aria-pressed="${qzLos.has(n)}"><b>LO ${n}</b><span>${qzCount(by.get(n).length, "question")}</span></button>`).join("")}</div>
+      <button type="button" class="btn" data-go-lo ${count ? "" : "disabled"}>${count ? `Start ${qzCount(count, "question")}` : "Select an LO to start"}</button>`;
+  }
+}
+$("qzByLo").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.v) { qzMode = d.v; qzSub = d.v === "home" ? "" : d.k; qzLos.clear(); return qzShow(); }
+  if (d.lo) { if (!qzLos.delete(d.lo)) qzLos.add(d.lo); qzShow(); return $("qzByLo").querySelector(`[data-lo="${d.lo}"]`).focus(); }
+  const by = qzPool(), los = [...qzLos].sort(qzOrder), items = los.flatMap(n => by.get(n) || []);
+  if (items.length) qzAsk({ title: `${SUBJECTS[qzSub].name}: LO ${los.join(", ")}`, minutes: Math.max(1, Math.round(items.reduce((t, i) => t + i.min, 0))), questions: items.map(i => i.x) });
+});
 
 function qzResume(){
   if ($("qzDlg").open) return true;
@@ -5237,7 +5339,7 @@ function qzDraw(){
   const r = qzRun, x = r.questions[r.i], n = r.questions.length, done = r.questions.filter((_, i) => r.ans[i] != null).length;
   $("qzBody").innerHTML = `<div class="qz-bar"><div><h2 class="serif" dir="auto">${qzEsc(r.title)}</h2><span class="qz-clock" id="qzClock" role="timer"></span><button class="btn" data-act="finish">Finish</button></div><div class="qz-prog"><i style="width:${done / n * 100}%"></i></div></div>
     <div class="qz-in two"><div><div class="qz-note" id="qzNote" aria-live="polite"></div>
-      <section class="qz-box"><div class="qz-n">Question ${r.i + 1} of ${n}</div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}
+      <section class="qz-box"><div class="qz-n">Question ${r.i + 1} of ${n}${x.lo ? `, LO ${qzMain(x.lo)}` : ""}</div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}
         ${x.o.map((o, i) => `<button class="qz-opt" dir="auto" data-o="${i}" aria-pressed="${r.ans[r.i] === i}"><b>${QZ_L[i]}</b><span>${qzEsc(o)}</span></button>`).join("")}
         <div class="qz-foot"><button class="btn plain" data-go="${r.i - 1}" ${r.i ? "" : "disabled"}>Previous</button><button class="btn" data-go="${r.i + 1}" ${r.i < n - 1 ? "" : "disabled"}>Next</button></div></section></div>
       <aside><button class="btn plain qz-toggle" data-act="map">All questions (${done}/${n} answered)</button>
@@ -5262,7 +5364,7 @@ function qzFinish(){
       <dl><div class="ok"><dt>Correct</dt><dd>${right}</dd></div><div class="no"><dt>Wrong</dt><dd>${wrong}</dd></div><div><dt>Not answered</dt><dd>${blank}</dd></div><div><dt>Time</dt><dd>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</dd></div></dl>
     </section>
     <div class="qz-filter" role="group" aria-label="Show questions">${[["all", "All", n], ["no", "Wrong", wrong], ["blank", "Not answered", blank], ["ok", "Correct", right]].map(([k, t, c]) => `<button data-f="${k}" aria-pressed="${k === "all"}" ${c ? "" : "disabled"}>${t} (${c})</button>`).join("")}</div>
-    ${r.questions.map((x, i) => `<section class="qz-box qz-rev ${state(x, i)}" data-s="${state(x, i)}"><div class="qz-head"><span>Question ${i + 1}</span><em>${label[state(x, i)]}</em></div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}${x.o.map((o, k) => `<div class="qz-opt ${k === x.a ? "ok" : k === r.ans[i] ? "no" : ""}" dir="auto"><b>${QZ_L[k]}</b><span>${qzEsc(o)}</span>${k === r.ans[i] ? "<small>Your answer</small>" : k === x.a ? "<small>Correct answer</small>" : ""}</div>`).join("")}<div class="qz-why" dir="auto"><strong>Explanation</strong>\n${qzEsc(x.e)}</div></section>`).join("")}</div>`;
+    ${r.questions.map((x, i) => `<section class="qz-box qz-rev ${state(x, i)}" data-s="${state(x, i)}"><div class="qz-head"><span>Question ${i + 1}${x.lo ? `, LO ${qzMain(x.lo)}` : ""}</span><em>${label[state(x, i)]}</em></div><div class="qz-q" dir="auto">${qzEsc(x.q)}</div>${qzPic(x)}${x.o.map((o, k) => `<div class="qz-opt ${k === x.a ? "ok" : k === r.ans[i] ? "no" : ""}" dir="auto"><b>${QZ_L[k]}</b><span>${qzEsc(o)}</span>${k === r.ans[i] ? "<small>Your answer</small>" : k === x.a ? "<small>Correct answer</small>" : ""}</div>`).join("")}<div class="qz-why" dir="auto"><strong>Explanation</strong>\n${qzEsc(x.e)}</div></section>`).join("")}</div>`;
   $("qzDlg").scrollTop = 0;
 }
 $("qzBody").addEventListener("click", e => {
@@ -5271,7 +5373,7 @@ $("qzBody").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.mode) {
-    const z = qzList.find(x => x.id === $("qzBody").dataset.id);
+    const z = qzPick;
     qzRun = { uid: currentUser.uid, title: z.title, minutes: z.minutes, questions: z.questions, mode: d.mode, start: Date.now(), ans: [], i: 0 };
     qzStore(); qzStart();
   } else if (d.o !== undefined) { qzRun.ans[qzRun.i] = +d.o; qzStore(); qzDraw(); qzClock(); }
