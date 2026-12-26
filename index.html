@@ -1009,6 +1009,7 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
 <header>
   <div class="bar">
     <a class="logo" href="#" aria-label="STEM Collaboration home"><img src="logo.png" alt="STEM Collaboration"></a>
+    <a href="#assistant" class="asksearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Ask a question about a lesson or the platform</a>
     <nav class="nav">
       <a href="#signin" id="navSignin">Sign in</a>
       <span id="whoId" class="hidden"></span>
@@ -1039,6 +1040,7 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
   <a href="#qa" data-v="vQA"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Q&amp;A</span></a>
   <button type="button" id="tabMore" aria-expanded="false" aria-controls="moreSheet"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
   <div class="sheet" id="moreSheet" hidden>
+    <a href="#assistant" data-v="vAssistant" class="askbtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Have a question?</b></span></a>
     <a href="#quizzes" data-v="vQuizzes"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Quizzes</a>
     <a href="#students" data-v="vStudents"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Students</span></a>
     <a href="#profile" data-v="vProfile"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My profile</span></a>
@@ -1455,6 +1457,15 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
   <p class="sub" id="rbSub"></p>
   <div class="chips rbchips" id="rbChips" role="group" aria-label="Show level"></div>
   <div id="rbBody"></div>
+</main>
+<main id="vAssistant" class="in pg hidden">
+  <div class="ask">
+    <div id="askHello"><h1>Hello<span id="askName"></span></h1></div>
+    <div id="askLog" aria-live="polite"></div>
+    <form id="askForm"><textarea id="askIn" rows="1" dir="auto" maxlength="1500" placeholder="Ask about a lesson or the platform" aria-label="Your message"></textarea><button type="button" id="askNew"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button><button class="send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><i></i></button></form>
+    <ul id="askTry"><li><button type="button" data-q="Explain Newton's second law with an example" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.9c.6.5 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Explain Newton's second law with an example</span></button></li><li><button type="button" data-q="Where can I find reference books?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-1.5v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14c-4-.5-7 0-9 1.500zM12 6v14"/></svg><span>Where can I find reference books?</span></button></li><li><button type="button" data-q="How do I join a competition team?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>How do I join a competition team?</span></button></li><li><button type="button" data-q="Ask me 3 practice questions about cells"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.200-1.5 2.4M12 18h.01"/><circle cx="12" cy="12" r="10"/></svg><span>Ask me 3 practice questions about cells</span></button></li></ul>
+    <p class="asknote">The assistant can make mistakes. Check important answers.</p>
+  </div>
 </main>
 
 <!-- Terms -->
@@ -2198,7 +2209,7 @@ let rows = [], anns = [], usersLoading = false, compsLoading = false;
 
 // A signed-out visitor who opens a members-only link signs in first, then lands on that link
 const RETURN_KEY = "returnTo";
-const PRIVATE_ROUTE = /^(quizzes|students|profile|student|qa|community|question|study|library|calendars|rubrics|competitions|competition|team|admin)(\/|$)/;
+const PRIVATE_ROUTE = /^(assistant|quizzes|students|profile|student|qa|community|question|study|library|calendars|rubrics|competitions|competition|team|admin)(\/|$)/;
 let returnTo = "";
 try { returnTo = sessionStorage.getItem(RETURN_KEY) || ""; } catch (_) {}
 function setReturn(h){
@@ -2223,8 +2234,8 @@ function render(){
   if (h === "terms") view = "vTerms";
   else if (h === "founders") view = "vFounders";
   else if (!currentUser) view = (h === "signin" || h === "register") ? "vAuth" : "vHome";
-  else view = h === "quizzes" ? "vQuizzes" : h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : h2 === "videos" ? (h3 ? "vVideo" : "vStudyList") : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
-  ["vBoot", "vQuizzes", "vHome", "vAuth", "vTerms", "vFounders", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  else view = h === "assistant" ? "vAssistant" : h === "quizzes" ? "vQuizzes" : h === "students" ? "vStudents" : (h === "profile" || (h0 === "student" && hid)) ? "vProfile" : (h === "qa" || h === "community") ? "vQA" : (h0 === "question" && hid) ? "vQuestion" : h0 === "study" ? (!SUBJECTS[hid] ? "vStudy" : h2 === "videos" ? (h3 ? "vVideo" : "vStudyList") : (h2 === "channels" || h2 === "documents") ? "vStudyList" : "vSubject") : h0 === "library" ? (hid ? "vBook" : "vLibrary") : h0 === "calendars" ? (CALENDARS[hid] ? "vCalendar" : "vCalendars") : h0 === "rubrics" ? (RUBRICS[hid] ? "vRubric" : "vRubrics") : h === "competitions" ? "vComps" : (h0 === "competition" && hid) ? (h2 === "teams" ? "vTeams" : "vComp") : (h0 === "team" && hid && h2) ? "vTeam" : (h === "admin" && isAdmin) ? "vAdmin" : "vDash";
+  ["vBoot", "vQuizzes", "vHome", "vAuth", "vTerms", "vFounders", "vDash", "vQA", "vQuestion", "vComps", "vComp", "vTeams", "vTeam", "vStudy", "vSubject", "vStudyList", "vVideo", "vLibrary", "vBook", "vCalendars", "vCalendar", "vRubrics", "vRubric", "vAssistant", "vStudents", "vProfile", "vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   const reg = h === "register";
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
@@ -5690,6 +5701,175 @@ addEventListener("hashchange",()=>{if(open&&location.hash!=="#admin")close()});
     // the phone app's top bar takes the same colour as the top of the winter header
     document.querySelector('meta[name="theme-color"]').content = "#e4effb";
   }
+})();
+</script>
+<style>
+.ask{max-width:760px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--hdr) - var(--nav) - 110px);text-align:left}
+#askHello{margin-bottom:22px}
+#askHello h1{font-size:2rem}
+#askHello p{color:var(--mute)}
+#askForm{display:flex;align-items:flex-end;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 16px}
+#askForm:focus-within{border-color:var(--navy)}
+#askIn{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;font:inherit;font-size:16px;padding:8px 0;max-height:140px;field-sizing:content}
+#askForm .send{width:42px;height:42px;flex:none;border:0;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer}
+#askForm .send:disabled{opacity:.4}
+#askTry{list-style:none;padding:0;margin:14px 0 0}
+#askTry button{background:none;border:0;padding:8px 0;font:inherit;text-align:left;color:var(--navy);cursor:pointer}
+#askTry button:hover{text-decoration:underline}
+.asknote{color:var(--mute);font-size:.8rem;margin-top:10px}
+#askNew{display:none;align-self:flex-end;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font:inherit;font-size:.9rem;color:var(--navy);cursor:pointer}
+.ask.on{justify-content:flex-start}
+.ask.on #askNew{display:block}
+.ask.on #askHello,.ask.on #askTry{display:none}
+.ask.on #askLog{flex:1;padding:20px 0}
+.ask.on #askForm{position:sticky;bottom:12px}
+.askq{width:fit-content;max-width:80%;margin:0 0 22px auto;padding:10px 16px;border-radius:10px;background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere}
+.aska{margin-bottom:30px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;text-align:start}
+.aska a{font-weight:600;color:var(--navy);text-decoration:underline}
+@media(max-width:760px){.ask{min-height:calc(100dvh - var(--hdr) - var(--tab) - 90px)}#askHello h1{font-size:1.5rem}.ask.on #askForm{bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom))}.ask.on .asknote{display:none}}
+/* assistant: agent look */
+.ask{max-width:680px}
+#askHello{margin-bottom:24px}
+#askHello h1{font-size:2.4rem;line-height:1.2}
+#askForm{flex-direction:column;align-items:stretch;gap:2px;padding:14px 12px 12px 18px;border-radius:18px;border-color:#c7cbdb;box-shadow:0 1px 2px rgba(15,27,92,.06)}
+#askForm:focus-within{border-color:var(--navy)}
+#askIn{flex:none;width:100%;min-height:56px;padding:0}
+#askForm .send{align-self:flex-end;width:36px;height:36px;border-radius:50%}
+#askIn:placeholder-shown~.send:not(.busy){background:var(--tint);color:var(--mute)}
+#askForm .send i{display:none;width:12px;height:12px;border-radius:2px;background:#fff}
+#askForm .send.busy svg{display:none}#askForm .send.busy i{display:block}
+.ask.on #askIn{min-height:24px}
+#askTry{margin-top:14px}
+#askTry li+li{border-top:1px solid var(--line)}
+#askTry button{width:100%;display:flex;align-items:center;gap:14px;padding:13px 6px;color:var(--ink)}
+#askTry button:hover{text-decoration:none;color:var(--navy);background:var(--tint)}
+#askTry svg{flex:none;color:var(--mute)}
+#askTry button:hover svg{color:var(--navy)}
+.asknote{text-align:center}
+.ask.on #askNew{display:flex;align-items:center;gap:6px}
+#askForm{flex-direction:row;flex-wrap:wrap;align-items:center}
+#askForm #askNew{align-self:center;height:36px;margin-inline-start:-8px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--mute)}
+#askForm #askNew:hover{background:var(--tint);color:var(--navy)}
+#askForm .send{margin-left:auto}
+.askq{border-radius:20px 20px 6px 20px}
+.aska{margin-bottom:8px}
+.askacts{display:flex;gap:6px;margin:0 0 28px;margin-inline-start:-8px}
+.askacts button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:4px 8px;border-radius:6px;font:inherit;font-size:.82rem;color:var(--mute);cursor:pointer}
+.askacts button:hover{background:var(--tint);color:var(--navy)}
+.askthink{display:flex;align-items:center;gap:10px}
+.askthink i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--navy);animation:askSpin .8s linear infinite}
+.askthink b{font-weight:600;background:linear-gradient(90deg,var(--mute) 35%,#b9c1ee 50%,var(--mute) 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:askShine 1.6s linear infinite}
+.askthink small{color:var(--mute);font-variant-numeric:tabular-nums}
+@keyframes askSpin{to{transform:rotate(360deg)}}
+@keyframes askShine{from{background-position:100% 0}to{background-position:-50% 0}}
+@media(max-width:560px){#askTry{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.askthink i,.askthink b{animation:none}}
+.asksearch{display:none}
+body.has-tabs .asksearch{display:flex;flex:0 1 420px;align-items:center;gap:10px;margin:0 auto;height:42px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--mute);font-size:.95rem;text-decoration:none;white-space:nowrap;overflow:hidden}
+body.has-tabs .asksearch:hover{border-color:var(--navy);color:var(--navy)}
+body[data-view=vAssistant] .asksearch{visibility:hidden}
+@media(max-width:860px){body.has-tabs .asksearch{display:none}}
+.askw{animation:askIn .5s ease-out both}
+@keyframes askIn{from{opacity:0;text-shadow:0 0 10px rgba(15,27,92,.75)}60%{opacity:1;text-shadow:0 0 6px rgba(15,27,92,.45)}to{opacity:1;text-shadow:0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.askw{animation:none}}
+.tabbar .sheet a.askbtn{position:relative;overflow:hidden;min-height:68px;background:var(--tint)}
+.askbtn span{display:flex;flex-direction:column;line-height:1.3}
+.askbtn small{font:400 .82rem 'Source Sans 3',sans-serif;color:var(--mute)}
+.askbtn::after{content:"";position:absolute;right:-12px;top:-4px;width:76px;height:76px;background:url(./logo.png) left center/auto 100% no-repeat;opacity:.14;pointer-events:none}
+.askbtn>svg{flex:none;width:22px;height:22px}
+</style>
+<script>
+(() => {
+  const AI_URL = "https://stem-assistant.diaaabdelhady248.workers.dev";
+  const PAGES = {home:"Dashboard",register:"Create account",signin:"Sign in",study:"Study",library:"Library",calendars:"Calendars",rubrics:"Rubrics",quizzes:"Quizzes",qa:"Q&A",competitions:"Competitions",students:"Students",profile:"My profile",terms:"Terms"};
+  const $ = id => document.getElementById(id);
+  let history = [], session = 0, ctrl = null;
+  const WORDS = ["Thinking", "Swifting", "Shifting gears", "Pondering", "Connecting the dots", "Brewing ideas", "Crunching", "Almost there"];
+  const send = () => $("askForm").querySelector(".send");
+  const busy = on => { send().classList.toggle("busy", on); send().setAttribute("aria-label", on ? "Stop" : "Send"); };
+  const ICONS = { Copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>', "Try again": '<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.500h4.5"/>' };
+  const actions = list => {
+    const row = document.createElement("div"); row.className = "askacts";
+    list.forEach(([label, fn]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[label]}</svg><span>${label}</span>`; b.onclick = () => fn(b, row); row.append(b); });
+    $("askLog").append(row);
+  };
+  const thinking = () => {
+    const d = document.createElement("div"); d.className = "aska askthink"; d.setAttribute("role", "status");
+    const star = document.createElement("i"), word = document.createElement("b"), time = document.createElement("small");
+    word.textContent = "Thinking…"; d.append(star, word, time);
+    let sec = 0, n = 0;
+    const t = setInterval(() => {
+      time.textContent = ++sec + "s";
+      if (sec % 3 === 0) word.textContent = WORDS[n = Math.min(n + 1, WORDS.length - 1)] + "…";
+    }, 1000);
+    $("askLog").append(d);
+    return { el: d, done: () => { clearInterval(t); d.remove(); } };
+  };
+  const add = (cls, text) => {
+    const d = document.createElement("div"); d.className = cls; d.dir = "auto";
+    let n = 0;
+    const word = el => { if (cls === "aska") { el.classList.add("askw"); el.style.animationDelay = Math.min(n++ * 35, 6000) + "ms"; } return el; };
+    // Text nodes only: the reply is never parsed as HTML
+    text.split(/(\[\[[a-z]+\]\]|https:\/\/wa\.me\/201070827731)/).forEach(p => {
+      const k = p.match(/^\[\[([a-z]+)\]\]$/)?.[1], wa = p === "https://wa.me/201070827731";
+      if (cls === "aska" && (PAGES[k] || wa)) {
+        const a = document.createElement("a");
+        a.href = wa ? p : k === "home" ? "#" : "#" + k;
+        a.textContent = wa ? "WhatsApp" : PAGES[k];
+        d.append(word(a));
+      } else p.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) return d.append(w);
+        const span = document.createElement("span"); span.textContent = w; d.append(word(span));
+      });
+    });
+    $("askLog").append(d); return d;
+  };
+  const clear = () => { session++; ctrl?.abort(); ctrl = null; busy(false); history = []; $("askLog").textContent = ""; $("askIn").value = ""; document.querySelector(".ask").classList.remove("on"); };
+  const name = () => { const first = $("whoId").textContent.trim().split(" ")[0]; $("askName").textContent = first ? ", " + first : ""; };
+  new MutationObserver(name).observe($("whoId"), { childList: true }); name();
+  $("askNew").onclick = clear;
+  // Don't leave one student's chat for the next one on a shared computer
+  ["logoutBtn", "nmOut"].forEach(id => $(id).addEventListener("click", clear));
+  $("askTry").onclick = e => { const b = e.target.closest("button"); if (b) { $("askIn").value = b.dataset.q; $("askForm").requestSubmit(); } };
+  $("askIn").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && innerWidth >= 900) { e.preventDefault(); $("askForm").requestSubmit(); } };
+  const ask = async q => {
+    const mine = session, c = ctrl = new AbortController();
+    let timedOut = false;
+    const limit = setTimeout(() => { timedOut = true; c.abort(); }, 45000);
+    busy(true);
+    const wait = thinking();
+    wait.el.scrollIntoView({ block: "center" });
+    const retry = ["Try again", (_, row) => { if (ctrl) return; row.previousSibling.remove(); row.remove(); ask(q); }];
+    try {
+      const r = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [...history, { role: "user", content: q }].slice(-8) }), signal: c.signal });
+      const { reply } = await r.json();
+      if (!reply) throw new Error();
+      if (mine !== session) return;
+      history.push({ role: "user", content: q }, { role: "assistant", content: reply });
+      wait.done();
+      const answer = add("aska", reply);
+      actions([["Copy", b => navigator.clipboard?.writeText(answer.textContent).then(() => { b.lastChild.textContent = "Copied"; setTimeout(() => b.lastChild.textContent = "Copy", 1500); })]]);
+      answer.previousSibling.scrollIntoView();
+    } catch (_) {
+      if (mine !== session) return;
+      wait.done();
+      add("aska", c.signal.aborted && !timedOut ? "Stopped." : "Couldn't get an answer. Check your connection and try again.");
+      actions([retry]);
+    } finally {
+      clearTimeout(limit);
+      if (mine === session) { ctrl = null; busy(false); }
+    }
+  };
+  send().onclick = e => { if (ctrl) { e.preventDefault(); ctrl.abort(); } };
+  $("askForm").onsubmit = e => {
+    e.preventDefault();
+    const q = $("askIn").value.trim();
+    if (!q || ctrl) return;
+    $("askIn").value = ""; document.querySelector(".ask").classList.add("on");
+    add("askq", q);
+    ask(q);
+  };
 })();
 </script>
 </body>
