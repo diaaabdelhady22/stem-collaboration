@@ -1462,9 +1462,15 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
   <div class="ask">
     <div id="askHello"><h1>Hello<span id="askName"></span></h1></div>
     <div id="askLog" aria-live="polite"></div>
-    <form id="askForm"><textarea id="askIn" rows="1" dir="auto" maxlength="1500" placeholder="Ask about a lesson or the platform" aria-label="Your message"></textarea><button type="button" id="askNew"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button><button class="send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><i></i></button></form>
+    <form id="askForm"><textarea id="askIn" rows="1" dir="auto" maxlength="1500" placeholder="Ask about a lesson or the platform" aria-label="Your message"></textarea><button type="button" id="askNew"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button><button type="button" id="askMic" hidden aria-label="Start voice chat" aria-pressed="false" title="Voice chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><i></i></button></form>
     <ul id="askTry"><li><button type="button" data-q="Explain Newton's second law with an example" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.9c.6.5 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Explain Newton's second law with an example</span></button></li><li><button type="button" data-q="Where can I find reference books?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-1.5v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14c-4-.5-7 0-9 1.500zM12 6v14"/></svg><span>Where can I find reference books?</span></button></li><li><button type="button" data-q="How do I join a competition team?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>How do I join a competition team?</span></button></li><li><button type="button" data-q="Ask me 3 practice questions about cells"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.200-1.5 2.4M12 18h.01"/><circle cx="12" cy="12" r="10"/></svg><span>Ask me 3 practice questions about cells</span></button></li></ul>
     <p class="asknote">The assistant can make mistakes. Check important answers.</p>
+    <dialog id="vc" tabindex="-1" aria-label="Voice chat">
+      <button type="button" id="vcOrb" aria-label="Talk"><i></i><i></i><i></i><i></i><i></i></button>
+      <p id="vcState" role="status"></p>
+      <div id="vcText"><p id="vcYou" dir="auto"></p><div id="vcReply" dir="auto"></div></div>
+      <button type="button" id="vcClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>End voice chat</button>
+    </dialog>
   </div>
 </main>
 
@@ -5751,6 +5757,25 @@ addEventListener("hashchange",()=>{if(open&&location.hash!=="#admin")close()});
 #askForm #askNew{align-self:center;height:36px;margin-inline-start:-8px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--mute)}
 #askForm #askNew:hover{background:var(--tint);color:var(--navy)}
 #askForm .send{margin-left:auto}
+#askMic{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
+#askMic[hidden]{display:none}
+#askMic:hover{background:var(--tint);color:var(--navy)}
+#askMic:not([hidden]){margin-left:auto}
+#askMic:not([hidden])~.send{margin-left:0}
+#askMic[aria-pressed=true]{background:var(--navy);color:#fff}
+#vc{position:fixed;left:0;right:0;z-index:40;width:100%;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:20px 20px calc(16px + env(safe-area-inset-bottom));overflow:hidden;background:var(--paper);color:var(--ink);box-sizing:border-box}
+#vc:focus{outline:none}
+#vc[open]{display:flex;flex-direction:column;align-items:center}
+#vcOrb{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;width:200px;height:110px;border:0;padding:0;background:none;cursor:pointer}
+#vcOrb i{width:12px;height:12px;border-radius:6px;background:var(--navy);transition:height .09s linear}
+#vcState{margin:8px 0 24px;color:var(--mute);font-size:.9rem}
+#vcText{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:640px;display:flex;flex-direction:column;gap:18px;line-height:1.65}
+#vcYou{align-self:flex-end;max-width:85%;margin:0;padding:10px 16px;border-radius:18px 18px 4px 18px;background:var(--tint)}
+#vcYou:empty{display:none}
+#vcReply{white-space:pre-wrap;text-align:start}
+#vcClose{display:flex;align-items:center;gap:8px;flex:none;margin-top:14px;height:44px;padding:0 24px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--navy);font:600 .95rem 'Source Sans 3',sans-serif;cursor:pointer}
+#vcClose:hover{background:var(--tint)}
+body.vc-on header{position:fixed!important;top:0;left:0;right:0;z-index:60}
 .askq{border-radius:20px 20px 6px 20px}
 .aska{margin-bottom:8px}
 .askacts{display:flex;gap:6px;margin:0 0 28px;margin-inline-start:-8px}
@@ -5824,7 +5849,7 @@ body[data-view=vAssistant] .asksearch{visibility:hidden}
     });
     $("askLog").append(d); return d;
   };
-  const clear = () => { session++; ctrl?.abort(); ctrl = null; busy(false); history = []; $("askLog").textContent = ""; $("askIn").value = ""; document.querySelector(".ask").classList.remove("on"); };
+  const clear = () => { endVoice(); session++; ctrl?.abort(); ctrl = null; busy(false); history = []; $("askLog").textContent = ""; $("askIn").value = ""; document.querySelector(".ask").classList.remove("on"); };
   const name = () => { const first = $("whoId").textContent.trim().split(" ")[0]; $("askName").textContent = first ? ", " + first : ""; };
   new MutationObserver(name).observe($("whoId"), { childList: true }); name();
   $("askNew").onclick = clear;
@@ -5832,17 +5857,147 @@ body[data-view=vAssistant] .asksearch{visibility:hidden}
   ["logoutBtn", "nmOut"].forEach(id => $(id).addEventListener("click", clear));
   $("askTry").onclick = e => { const b = e.target.closest("button"); if (b) { $("askIn").value = b.dataset.q; $("askForm").requestSubmit(); } };
   $("askIn").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && innerWidth >= 900) { e.preventDefault(); $("askForm").requestSubmit(); } };
-  const ask = async q => {
+  // Voice call: listen, transcribe, answer in English, show the text when the audio starts
+  const VOICE_URL = "https://stem-voice.diaaabdelhady248.workers.dev";
+  const HINT = $("askIn").placeholder, player = new Audio();
+  let voice = false, fromVoice = false, turn = 0, stopRec = null, actx = null, meter = null, out = null;
+  const status = t => { $("vcState").textContent = t; };
+  const hush = () => { turn++; meter = null; stopRec?.(); stopRec = null; player.onended = null; player.pause(); };
+  const voiceFail = note => { if (voice) { hush(); status(note); } };
+  const endVoice = () => { if (!voice) return; voice = false; hush(); document.documentElement.style.overflow = ""; document.body.classList.remove("vc-on"); $("vc").close(); };
+  const call = async (path, body) => {
+    const r = await fetch(VOICE_URL + path, { method: "POST", body, signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error(r.status);
+    return r;
+  };
+  const level = a => {
+    const d = new Float32Array(a.fftSize); a.getFloatTimeDomainData(d);
+    return Math.sqrt(d.reduce((n, x) => n + x * x, 0) / d.length);
+  };
+  // Fill exactly the visible space between the header and the phone tab bar
+  const fit = () => {
+    const top = document.querySelector("header").offsetHeight;
+    const bar = document.querySelector(".tabbar")?.getBoundingClientRect().height || 0;
+    const h = window.visualViewport?.height || innerHeight;
+    Object.assign($("vc").style, { top: top + "px", bottom: "auto", height: h - top - bar + "px" });
+  };
+  (window.visualViewport || window).addEventListener("resize", () => { if (voice) fit(); });
+  // Five bars that follow whoever is talking
+  const draw = () => {
+    if (!voice) return;
+    const d = new Uint8Array(meter?.frequencyBinCount || 1024);
+    meter?.getByteFrequencyData(d);
+    [...$("vcOrb").children].forEach((bar, i) => {
+      const from = [24, 10, 2, 16, 34][i];
+      const v = d.slice(from, from + 6).reduce((n, x) => n + x, 0) / 1530;
+      bar.style.height = 12 + v * v * 90 + "px";
+    });
+    requestAnimationFrame(draw);
+  };
+  // Two short notes: it's the student's turn
+  const chime = () => [660, 880].forEach((f, i) => {
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.11;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.2);
+  });
+  const listen = async () => {
+    if (!voice || ctrl) return;
+    hush();
+    const mine = turn;
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (_) { return voiceFail("Allow the microphone, then tap the circle"); }
+    const off = () => stream.getTracks().forEach(t => t.stop());
+    if (mine !== turn) return off();
+    chime();
+    await new Promise(done => setTimeout(done, 350));
+    if (mine !== turn) return off();
+    const rec = new MediaRecorder(stream), chunks = [], node = actx.createAnalyser();
+    actx.createMediaStreamSource(stream).connect(node);
+    meter = node;
+    const start = Date.now();
+    let heard = 0;
+    // Stop after 1.4s of silence once the student has spoken
+    const timer = setInterval(() => {
+      const now = Date.now();
+      if (level(node) > 0.02) heard = now;
+      if (!heard && now - start > 8000) return voiceFail("Didn't hear anything. Tap the bars to try again");
+      if ((heard && now - heard > 1400) || now - start > 30000) { clearInterval(timer); rec.stop(); }
+    }, 100);
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = async () => {
+      off();
+      if (mine !== turn) return;
+      meter = null; status("Writing what you said…");
+      try {
+        const { text } = await (await call("/stt", new Blob(chunks, { type: rec.mimeType }))).json();
+        if (mine !== turn) return;
+        if (!text || /^\W*(اشتركوا في القناة|ترجمة نانسي قنقر|thanks? (you )?for watching)\W*$/i.test(text)) return voiceFail("Didn't catch that. Tap the bars to try again");
+        $("vcYou").textContent = text; $("vcReply").textContent = ""; status("Thinking…");
+        $("askIn").value = text.slice(0, 1500); fromVoice = true; $("askForm").requestSubmit();
+      } catch (_) { if (mine === turn) voiceFail("Voice service isn't reachable. Tap the bars to try again"); }
+    };
+    stopRec = () => { clearInterval(timer); if (rec.state !== "inactive") rec.stop(); off(); };
+    status("Listening…");
+    rec.start();
+  };
+  const speak = async text => {
+    if (!voice) return;
+    hush();
+    const mine = turn;
+    const show = () => { $("vcReply").textContent = text; };
+    try {
+      const audio = await (await call("/tts", text.replace(/https?:\/\/\S+|[*#_`>|]/g, " ").slice(0, 1900))).blob();
+      if (mine !== turn) return;
+      URL.revokeObjectURL(player.src);
+      player.src = URL.createObjectURL(audio);
+      player.onended = () => { if (mine === turn) listen(); };
+      await player.play();
+      meter = out; show(); status("Tap the bars to interrupt");
+    } catch (_) { if (mine === turn) { show(); voiceFail("Couldn't play the answer. Tap the bars to talk"); } }
+  };
+  if (navigator.mediaDevices && window.MediaRecorder) {
+    $("askMic").hidden = false;
+    $("askMic").onclick = () => {
+      if (ctrl) return;
+      voice = true;
+      $("vcYou").textContent = $("vcReply").textContent = ""; status("Starting…");
+      // Page goes to the top and stops scrolling, so the header stays whole
+      scrollTo(0, 0); document.documentElement.style.overflow = "hidden";
+      document.body.classList.add("vc-on");
+      fit();
+      $("vc").show(); $("vc").focus();
+      // Audio is set up inside the tap (needed on iOS)
+      if (!actx) {
+        actx = new (window.AudioContext || window.webkitAudioContext)();
+        out = actx.createAnalyser();
+        actx.createMediaElementSource(player).connect(out); out.connect(actx.destination);
+      }
+      actx.resume();
+      player.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+      player.play().catch(() => {});
+      draw(); listen();
+    };
+    $("vcOrb").onclick = () => { actx.resume(); listen(); };
+    $("vcClose").onclick = endVoice;
+    addEventListener("keydown", e => { if (e.key === "Escape") endVoice(); });
+    addEventListener("hashchange", () => { if (location.hash !== "#assistant") endVoice(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) endVoice(); });
+  }
+  const ask = async (q, spoken) => {
+    // Voice answers are English; typed messages are answered in their own language
+    const rule = spoken ? "(Reply in English only.)" : /[\u0600-\u06FF]/.test(q) ? "(رد بالعربي.)" : "";
     const mine = session, c = ctrl = new AbortController();
     let timedOut = false;
     const limit = setTimeout(() => { timedOut = true; c.abort(); }, 45000);
     busy(true);
     const wait = thinking();
-    wait.el.scrollIntoView({ block: "center" });
-    const retry = ["Try again", (_, row) => { if (ctrl) return; row.previousSibling.remove(); row.remove(); ask(q); }];
+    if (!voice) wait.el.scrollIntoView({ block: "center" });
+    const retry = ["Try again", (_, row) => { if (ctrl) return; row.previousSibling.remove(); row.remove(); ask(q, spoken); }];
     try {
       const r = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: [...history, { role: "user", content: q }].slice(-8) }), signal: c.signal });
+        body: JSON.stringify({ messages: [...history, { role: "user", content: rule ? q + "\n\n" + rule : q }].slice(-8) }), signal: c.signal });
       const { reply } = await r.json();
       if (!reply) throw new Error();
       if (mine !== session) return;
@@ -5850,10 +6005,12 @@ body[data-view=vAssistant] .asksearch{visibility:hidden}
       wait.done();
       const answer = add("aska", reply);
       actions([["Copy", b => navigator.clipboard?.writeText(answer.textContent).then(() => { b.lastChild.textContent = "Copied"; setTimeout(() => b.lastChild.textContent = "Copy", 1500); })]]);
-      answer.previousSibling.scrollIntoView();
+      if (!voice) answer.previousSibling.scrollIntoView();
+      if (spoken) speak(answer.textContent);
     } catch (_) {
       if (mine !== session) return;
       wait.done();
+      if (spoken) voiceFail("Couldn't get an answer. Tap the bars to try again");
       add("aska", c.signal.aborted && !timedOut ? "Stopped." : "Couldn't get an answer. Check your connection and try again.");
       actions([retry]);
     } finally {
@@ -5866,9 +6023,12 @@ body[data-view=vAssistant] .asksearch{visibility:hidden}
     e.preventDefault();
     const q = $("askIn").value.trim();
     if (!q || ctrl) return;
+    hush();
+    $("askIn").placeholder = HINT;
     $("askIn").value = ""; document.querySelector(".ask").classList.add("on");
     add("askq", q);
-    ask(q);
+    const spoken = fromVoice; fromVoice = false;
+    ask(q, spoken);
   };
 })();
 </script>
