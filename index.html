@@ -893,6 +893,11 @@ dialog.wide{width:min(560px,94vw)}
 .f-terms:hover{background:none}
 .icard-app{position:fixed;right:20px;bottom:20px;z-index:45;width:min(360px,calc(100% - 24px));display:grid;grid-template-columns:44px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;box-shadow:0 12px 32px rgba(15,27,92,.2);padding:16px;animation:pageIn .25s ease-out}
 .icard-app[hidden]{display:none}
+#iosInstall{width:min(360px,calc(100% - 24px));border:0;border-top:3px solid var(--navy);border-radius:8px;padding:20px}
+#iosInstall::backdrop{background:rgba(15,27,92,.45)}
+#iosInstall b{color:var(--navy)}
+#iosInstall ol{padding-left:20px;line-height:1.7}
+#iosInstall .btn{width:100%;min-height:44px}
 .icard-app img{border-radius:10px}
 .icard-app b{display:block;color:var(--navy);line-height:1.3}
 .icard-app span{display:block;color:var(--mute);font-size:.9rem;line-height:1.4}
@@ -1922,6 +1927,16 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
 </template>
 
 
+<dialog id="iosInstall" aria-labelledby="iosTitle">
+  <b id="iosTitle">Add STEM to your Home Screen</b>
+  <ol id="iosSteps">
+    <li>Tap <strong>Share</strong> <span aria-hidden="true">(the square with an arrow)</span>. If you don’t see it, tap <strong>•••</strong> first.</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>. If it is missing, tap <strong>View More</strong>.</li>
+    <li>Keep <strong>Open as Web App</strong> on if shown, then tap <strong>Add</strong>.</li>
+  </ol>
+  <p id="iosInApp" hidden>This in-app browser can’t install apps. Open this page in <strong>Safari</strong>, then try again.</p>
+  <form method="dialog"><button class="btn">Got it</button></form>
+</dialog>
 <aside class="icard-app" id="installCard" aria-label="Install the app" hidden>
   <img src="./icon-192.png" alt="" width="44" height="44">
   <div><b>Better in the app</b><span id="installCardText" role="status">Open STEM Collaboration straight from your home screen.</span></div>
@@ -2035,6 +2050,7 @@ const SCHOOLS = [
   "Kafr El-Sheikh STEM School (mixed)",
   "Dakahlia STEM School (mixed)",
   "Ismailia STEM School (mixed)",
+  "Suez STEM School",
   "Red Sea STEM School (mixed)",
   "Assiut STEM School (mixed)",
   "Luxor STEM School (mixed)",
@@ -5442,15 +5458,24 @@ addEventListener("beforeunload", e => { if (qzRun && qzRun.mode === "exam") e.pr
   const button = $("installApp"), hint = $("installHint"), card = $("installCard");
   const LATER = "installLater", WEEK = 7 * 864e5;
   let installPrompt = null, timer = 0;
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inApp = isIOS && (/FBAN|FBAV|Instagram|Line\//.test(ua) || !/Safari/.test(ua));
+
+  function iosSteps() {
+    const d = $("iosInstall");
+    $("iosSteps").hidden = inApp;
+    $("iosInApp").hidden = !inApp;
+    d.showModal();
+  }
   const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const hideAll = () => { clearTimeout(timer); button.hidden = true; card.hidden = true; hint.textContent = ""; };
   const snoozed = () => { try { return Date.now() - Number(localStorage.getItem(LATER)) < WEEK; } catch (_) { return false; } };
 
   async function install(out) {
     if (!installPrompt) {
-      out.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent)
-        ? "Tap Share, then Add to Home Screen."
-        : "Open your browser menu and choose Install app or Add to Home screen.";
+      if (isIOS) return iosSteps();
+      out.textContent = "Open your browser menu and choose Install app or Add to Home screen.";
       return;
     }
     const prompt = installPrompt;
