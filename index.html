@@ -1007,6 +1007,31 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
 @media(min-width:900px){.qz-in.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.two .qz-nav{position:sticky;top:90px}}
 @media(max-width:899px){.qz-toggle{display:block;width:100%}.qz-nav{display:none}.qz-nav.open{display:block;position:fixed;left:0;right:0;bottom:0;z-index:4;border-radius:12px 12px 0 0;box-shadow:0 0 0 100vmax rgba(15,27,92,.45);padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}.qz-nav.open .qz-map{max-height:60vh;max-height:60dvh}.qz-box{padding:18px}}
 </style>
+<style>
+/* ===== Opening countdown ===== */
+#soon{display:none}
+html.locked body{padding-bottom:0;background:#fff}
+html.locked body>*:not(header):not(#soon):not(#nameDlg){display:none!important}
+html.locked header{border-bottom:0}
+html.locked header .bar>*:not(.logo){display:none!important}
+html.locked header .bar{justify-content:center}
+html.locked header .logo{pointer-events:none}
+html.locked #soon{display:flex}
+#soon{flex:1;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));background:#fff}
+.cd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:380px;direction:ltr}
+.cd-u{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1;border:1px solid #e8eaf1;border-radius:24px;background:#fff}
+.cd-n{display:flex;font:600 clamp(3.5rem,19vw,4.75rem)/1 'Source Sans 3',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--navy)}
+.cd-d{position:relative;overflow:hidden;width:.52em;height:1.1em}
+.cd-d span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cd-d .in-d{animation:cdIn .5s cubic-bezier(.22,1,.36,1) both}
+.cd-d .out-d{animation:cdOut .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes cdIn{from{transform:translateY(100%);opacity:0}}
+@keyframes cdOut{to{transform:translateY(-100%);opacity:0}}
+.cd-u small{font-size:1rem;line-height:1.3;color:var(--mute)}
+@media (min-width:700px){.cd{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:760px}.cd-n{font-size:5.5rem}}
+#soonOut{min-height:44px;padding:0 16px;background:none;border:0;color:var(--mute);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cd-d .in-d{animation:none}.cd-d .out-d{display:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="waIc" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
@@ -1022,6 +1047,56 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
     </nav>
   </div>
 </header>
+
+<section id="soon" aria-label="Countdown to opening">
+  <div class="cd" id="cd" role="timer"></div>
+  <button type="button" id="soonOut">Sign out</button>
+</section>
+<script>
+(() => {
+  /* Opening time: start of Sunday 3 Jan 2027, Cairo time */
+  const OPEN_AT = Date.parse("2027-01-03T00:00:00+02:00");
+  const root = document.documentElement, box = document.getElementById("cd");
+  const units = ["Days", "Hours", "Minutes", "Seconds"].map(name => {
+    const u = document.createElement("div");
+    u.className = "cd-u";
+    u.innerHTML = '<div class="cd-n" aria-hidden="true"><div class="cd-d"><span>0</span></div><div class="cd-d"><span>0</span></div></div><small>' + name + '</small>';
+    box.appendChild(u);
+    return { cells: u.querySelectorAll(".cd-d") };
+  });
+  function roll(cell, v) {
+    const old = cell.lastElementChild;
+    if (old.textContent === v) return;
+    while (cell.children.length > 1) cell.firstElementChild.remove();
+    const n = document.createElement("span");
+    n.textContent = v; n.className = "in-d"; old.className = "out-d";
+    cell.appendChild(n);
+  }
+  let offset = 0, timer, gated = false;
+  function tick() {
+    clearTimeout(timer);
+    const left = Math.max(0, OPEN_AT - (Date.now() + offset));
+    const on = gated && left > 0;
+    root.classList.toggle("locked", on);
+    if (!on) return;
+    const t = Math.ceil(left / 1000);
+    const vals = [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60];
+    units.forEach((u, i) => {
+      String(vals[i]).padStart(2, "0").split("").forEach((c, j) => roll(u.cells[j], c));
+    });
+    box.setAttribute("aria-label", vals[0] + " days, " + vals[1] + " hours, " + vals[2] + " minutes left");
+    timer = setTimeout(tick, (left % 1000 || 1000) + 5);
+  }
+  /* the app calls this on every render: true for a signed-in student */
+  window.setGate = v => { gated = v; tick(); };
+  document.getElementById("soonOut").onclick = () => document.getElementById("logoutBtn").click();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(r => {
+    const d = Date.parse(r.headers.get("date"));
+    if (d) { offset = d - Date.now(); tick(); }
+  }).catch(() => {});
+})();
+</script>
 
 <nav class="appnav hidden" id="appnav" aria-label="Main"><div class="in">
   <a href="#" data-v="vDash">Dashboard</a>
@@ -2262,6 +2337,7 @@ function render(){
   $("loginForm").classList.toggle("hidden", reg); $("txtSignin").classList.toggle("hidden", reg);
   $("regForm").classList.toggle("hidden", !reg); $("txtRegister").classList.toggle("hidden", !reg);
   const inn = !!currentUser;
+  window.setGate?.(inn && !isAdmin);
   $("appnav").classList.toggle("hidden", !inn);
   $("tabbar").classList.toggle("hidden", !inn);
   document.body.classList.toggle("has-tabs", inn);
