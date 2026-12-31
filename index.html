@@ -1006,6 +1006,11 @@ button.qz-opt:hover{border-color:var(--navy)}.qz-opt>b{flex:none;width:28px;heig
 @media(max-width:560px){.qz-sum{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 14px}.qz-sum dl{width:100%;grid-template-columns:1fr 1fr;gap:12px 0}.qz-sum dl>div+div{border:0}.qz-opt small{white-space:normal;max-width:5.5em}}
 @media(min-width:900px){.qz-in.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.two .qz-nav{position:sticky;top:90px}}
 @media(max-width:899px){.qz-toggle{display:block;width:100%}.qz-nav{display:none}.qz-nav.open{display:block;position:fixed;left:0;right:0;bottom:0;z-index:4;border-radius:12px 12px 0 0;box-shadow:0 0 0 100vmax rgba(15,27,92,.45);padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}.qz-nav.open .qz-map{max-height:60vh;max-height:60dvh}.qz-box{padding:18px}}
+/* Ownership badge: official artwork, scaled in proportion (5:1) */
+.f-end{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+footer .copyrighted-badge{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+footer .copyrighted-badge img{display:block;width:150px;height:30px}
+@media(max-width:700px){.f-end{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:12px}footer .copyrighted-badge{justify-self:center}footer .copyrighted-badge img{width:180px;height:36px;border-radius:3px}}
 </style>
 <style>
 /* ===== Opening countdown ===== */
@@ -2061,9 +2066,13 @@ html.locked #soon{display:flex}
       <p>&copy; <span id="fYear">2026</span> STEM Collaboration. All rights reserved.</p>
       <p>The platform, its name, logo, design and code are owned by <b>Diaa Abdelhady Abdelzien</b>. Copying or reuse without written permission is not allowed.</p>
     </div>
-    <a class="f-terms" href="#terms">Terms &amp; copyright</a>
+    <div class="f-end">
+      <a class="copyrighted-badge" title="Copyrighted.com Registered &amp; Protected" target="_blank" rel="noopener" href="https://app.copyrighted.com/work/AOgnKspTIwPvXZ4r/"><img alt="Copyrighted.com Registered &amp; Protected" border="0" width="125" height="25" srcset="https://static.copyrighted.com/badges/125x25/03_1_2x.png 2x" src="https://static.copyrighted.com/badges/125x25/03_1.png"></a>
+      <a class="f-terms" href="#terms">Terms &amp; copyright</a>
+    </div>
   </div></div>
 </footer>
+<script src="https://static.copyrighted.com/badges/helper.js" defer></script>
 
 <script>
 // Show / hide password
