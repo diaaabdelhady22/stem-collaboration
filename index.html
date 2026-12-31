@@ -1030,11 +1030,10 @@ html.locked #soon{display:flex}
 #cdDone{position:absolute;left:0;bottom:-2px;height:8px;background:var(--navy)}
 #cdDone::after{content:"";position:absolute;right:-1px;bottom:0;width:2px;height:40px;background:var(--err)}
 .ruler-days{position:relative;height:1.4em;margin-top:8px;font-size:.9rem;color:var(--mute);font-variant-numeric:tabular-nums}
-.ruler-days span{position:absolute;white-space:nowrap;left:calc(var(--i)*100%/7);transform:translateX(-50%)}
+.ruler-days span{position:absolute;white-space:nowrap;left:calc(var(--i)*100%/4);transform:translateX(-50%)}
 .ruler-days span:first-child{transform:none}
 .ruler-days span:last-child{transform:translateX(-100%)}
 .ruler-days i{font-style:normal}
-@media(max-width:560px){.ruler-days i{display:none}}
 #soonOut{align-self:flex-start;min-height:44px;margin-top:clamp(28px,5vw,44px);padding:0;background:none;border:0;color:var(--navy);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
@@ -1055,20 +1054,20 @@ html.locked #soon{display:flex}
 
 <section id="soon" aria-label="Countdown to opening">
   <h1>Your STEM workspace is almost open.</h1>
-  <p class="cd-date">It opens on Sunday, 3 January 2027, at 12:00 am Cairo time.</p>
+  <p class="cd-date">It opens on Monday, 1 February 2027, at 12:00 am Cairo time.</p>
   <div class="cd" id="cd" role="timer"></div>
   <div class="ruler" aria-hidden="true">
     <div class="ruler-line"><div id="cdDone"></div></div>
-    <div class="ruler-days"><span style="--i:0">27<i> Dec</i></span><span style="--i:1">28</span><span style="--i:2">29</span><span style="--i:3">30</span><span style="--i:4">31</span><span style="--i:5">1</span><span style="--i:6">2</span><span style="--i:7">3<i> Jan</i></span></div>
+    <div class="ruler-days"><span style="--i:0">27<i> Dec</i></span><span style="--i:1">5<i> Jan</i></span><span style="--i:2">14<i> Jan</i></span><span style="--i:3">23<i> Jan</i></span><span style="--i:4">1<i> Feb</i></span></div>
   </div>
   <button type="button" id="soonOut">Sign out</button>
 </section>
 <script>
 (() => {
-  /* Opening time: start of Sunday 3 Jan 2027, Cairo time */
-  const OPEN_AT = Date.parse("2027-01-03T00:00:00+02:00");
+  /* Opening time: start of Monday 1 Feb 2027, Cairo time */
+  const OPEN_AT = Date.parse("2027-02-01T00:00:00+02:00");
   const root = document.documentElement, box = document.getElementById("cd");
-  const done = document.getElementById("cdDone"), WEEK = 7 * 864e5;
+  const done = document.getElementById("cdDone"), SPAN = 36 * 864e5;
   const units = ["Days", "Hours", "Minutes", "Seconds"].map(name => {
     const u = document.createElement("div");
     u.className = "cd-u";
@@ -1086,7 +1085,7 @@ html.locked #soon{display:flex}
     const t = Math.ceil(left / 1000);
     const vals = [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60];
     units.forEach((u, i) => { u.textContent = String(vals[i]).padStart(2, "0"); });
-    done.style.width = Math.max(0, Math.min(100, 100 - left / WEEK * 100)) + "%";
+    done.style.width = Math.max(0, Math.min(100, 100 - left / SPAN * 100)) + "%";
     box.setAttribute("aria-label", vals[0] + " days, " + vals[1] + " hours, " + vals[2] + " minutes left");
     timer = setTimeout(tick, (left % 1000 || 1000) + 5);
   }
@@ -2142,7 +2141,10 @@ const SCHOOLS = [
   "Beni Suef STEM School (mixed)",
   "Minya STEM School for Boys",
   "Beheira STEM School",
-  "Sohag STEM School (mixed)"
+  "Sohag STEM School (mixed)",
+  "Aswan STEM School (mixed)",
+  "Damietta STEM School, New Damietta (mixed)",
+  "North Sinai STEM School, Arish (mixed)"
 ];
 const TZ = "Africa/Cairo";
 
