@@ -1844,11 +1844,11 @@ html.locked #soon{display:flex}
       <label for="rfSubject">Subject</label><select id="rfSubject"></select>
       <label for="rfTitle">Book title</label><input id="rfTitle" maxlength="150" dir="auto">
       <label for="rfAuthor">Author</label><input id="rfAuthor" maxlength="100" dir="auto">
-      <label>Cover image</label>
+      <label>Cover image (optional)</label>
       <button class="btn plain" type="button" id="rfCovBtn">Choose cover image</button>
       <input id="rfCovFile" type="file" accept="image/*" class="hidden">
       <img id="rfCovPrev" class="pv book hidden" alt="Cover preview">
-      <div class="hint">A portrait photo of the front cover works best.</div>
+      <div class="hint">A portrait photo of the front cover works best. If you skip it, the first page of the Drive file is used.</div>
       <label for="rfLink">Google Drive link</label><input id="rfLink" type="url" placeholder="https://drive.google.com/file/d/.../view" maxlength="300">
       <div class="hint">Set the file to "Anyone with the link" in Google Drive so students can read and download it.</div>
       <button class="btn full" type="submit" id="rfSubmit">Add reference</button>
@@ -2108,7 +2108,7 @@ slider(document.getElementById("tabbar"), b => b.querySelector(":scope > a[aria-
 slider(document.querySelector(".subtabs"), q("[aria-selected=true]"));
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, deleteUser }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, deleteField, increment, collection, query, where, orderBy, limit, limitToLast, startAfter, onSnapshot, writeBatch, serverTimestamp, Timestamp, getCountFromServer }
@@ -2786,7 +2786,7 @@ function stopQuestion(){
 function drawQuestion(){
   const q = qd.q, box = $("qdMain"); box.textContent = "";
   const head = whoLine(q);
-  if (mineOf(q) || isAdmin) head.appendChild(delButton(deleteQuestion));
+  if (mineOf(q) || isOwner()) head.appendChild(delButton(deleteQuestion));
   const t = el("div", "qdtext", q.text || ""); t.dir = "auto";
   box.append(head, t); attachments(box, q);
   drawAnswers();
@@ -2807,7 +2807,7 @@ function drawAnswers(){
 function aCard(a){
   const mine = mineOf(a), n = el("article", "acard" + (mine ? " own" : ""));
   const head = whoLine(a);
-  if (mine || isAdmin || mineOf(qd.q)) head.appendChild(delButton(() => deleteAnswer(a)));
+  if (mine || isOwner() || mineOf(qd.q)) head.appendChild(delButton(() => deleteAnswer(a)));
   n.appendChild(head);
   if (a.text) { const t = el("div", "mtext", a.text); t.dir = "auto"; n.appendChild(t); }
   attachments(n, a);
@@ -2881,6 +2881,8 @@ document.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("cl
 
 // Same uid as isOwner() in firestore.rules
 const OWNER_UID = "XJiRPYKixehZREWjoJFVkUfMuSN2";
+// Deleting is for the owner only (firestore.rules enforces it; this only hides the buttons)
+function isOwner(){ return !!currentUser && currentUser.uid === OWNER_UID; }
 let adminIds = new Set(), hiddenIds = new Set();
 async function loadUsers(){
   usersLoading = true; say($("aMsg"), "", "ok"); $("aCount").textContent = ""; $("aBody").innerHTML = skRows(6);
@@ -2920,7 +2922,7 @@ function drawRows(){
     const act = tr.insertCell(); act.dataset.label = "";
     const eb = el("button", "sm", "Edit"); eb.type = "button"; eb.onclick = () => openEdit(r); act.appendChild(eb);
     if (isOwnerView && r.id !== currentUser.uid) { const hb = el("button", "sm", hiddenIds.has(r.id) ? "Unhide" : "Hide"); hb.type = "button"; hb.onclick = () => toggleHide(r, hb); act.appendChild(hb); }
-    if (currentUser && r.id !== currentUser.uid) { const del = el("button", "sm del", "Delete"); del.type = "button"; del.onclick = () => removeUser(r); act.appendChild(del); }
+    if (isOwnerView && r.id !== currentUser.uid) { const del = el("button", "sm del", "Delete"); del.type = "button"; del.onclick = () => removeUser(r); act.appendChild(del); }
   });
 }
 $("aSearch").addEventListener("input", drawRows);
@@ -3059,7 +3061,7 @@ function drawAnnAdmin(){
   if (!anns.length) { box.appendChild(el("p", "empty", "Nothing posted yet.")); return; }
   anns.forEach(n => {
     const d = annItem(n);
-    const b = el("button", "sm del", "Delete"); b.type = "button"; b.style.marginTop = "10px"; b.style.display = "block"; b.onclick = () => removeAnn(n); d.appendChild(b); box.appendChild(d);
+    const b = el("button", "sm del", "Delete"); b.type = "button"; b.style.marginTop = "10px"; b.style.display = "block"; b.onclick = () => removeAnn(n); if (isOwner()) d.appendChild(b); box.appendChild(d);
   });
 }
 $("annForm").addEventListener("submit", async e => {
@@ -3236,7 +3238,7 @@ function drawKImgs(){
     const f = el("figure"), im = el("img"), cap = el("figcaption"); im.src = x.data; im.alt = "";
     if (i === 0) cap.appendChild(el("b", null, "Cover"));
     else { const b = el("button", "sm", "Make cover"); b.type = "button"; b.onclick = () => { kImgs.unshift(...kImgs.splice(i, 1)); drawKImgs(); }; cap.appendChild(b); }
-    const r = el("button", "sm del", "Remove"); r.type = "button"; r.onclick = () => { kImgs.splice(i, 1); drawKImgs(); }; cap.appendChild(r);
+    const r = el("button", "sm del", "Remove"); r.type = "button"; r.onclick = () => { kImgs.splice(i, 1); drawKImgs(); }; if (!x.id || isOwner()) cap.appendChild(r);   // saved photos: owner only
     f.append(im, cap); g.appendChild(f);
   });
   $("kCount").textContent = `${kImgs.length} of ${MAX_PHOTOS} added.`;
@@ -3330,7 +3332,7 @@ function drawCompAdmin(){
     const row = el("div"); row.style.marginTop = "10px";
     const eb = el("button", "sm", "Edit"); eb.type = "button"; eb.onclick = () => startEdit(c);
     const db_ = el("button", "sm del", "Delete"); db_.type = "button"; db_.onclick = () => removeComp(c);
-    row.append(eb, db_); d.appendChild(row); box.appendChild(d);
+    row.append(eb); if (isOwner()) row.append(db_); d.appendChild(row); box.appendChild(d);
   });
 }
 async function removeComp(c){
@@ -3521,7 +3523,7 @@ function drawTeam(){
   const note = txt => act.appendChild(el("p", null, txt));
   if (member && !owner) addBtn("Leave team", "plain", leaveTeam);
   if (owner) addBtn("Disband team", "plain", disbandTeam);
-  if (!member && isAdmin) addBtn("Delete team (admin)", "plain", disbandTeam);
+  if (!member && isOwner()) addBtn("Delete team (admin)", "plain", disbandTeam);
   if (!member && !tm.myReqLoaded) act.appendChild(skFrag(skB("", "height:46px;border-radius:3px")));
   else if (!member) {
     if (tm.notice) note(tm.notice);
@@ -3665,7 +3667,7 @@ function drawTeamChat(){
     const mine = x.uid === currentUser.uid, n = el("article", "cmsg" + (mine ? " own" : ""));
     const head = el("div", "mhead"), nm = el("b", null, x.name || "Member");
     head.append(nm, el("span", null, fmtTime(x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : null)));
-    if (mine || owner || isAdmin) {
+    if (mine || owner || isOwner()) {
       const d = el("button", "sm del", "Delete"); d.type = "button"; d.style.cssText = "margin:0 0 0 auto;padding:1px 8px;font-size:.78rem";
       d.onclick = async () => {
         if (!confirm("Delete this message?")) return;
@@ -4280,7 +4282,7 @@ async function loadVideoAdmin(){
         if (!confirm(`Delete "${v.name}"?`)) return;
         try { await deleteDoc(r.ref); loadVideoAdmin(); } catch (err) { console.error(err); say($("svMsg"), adminErr(err)); }
       };
-      const row = el("div"); row.style.marginTop = "10px"; row.appendChild(x);
+      const row = el("div"); row.style.marginTop = "10px"; if (isOwner()) row.appendChild(x);
       d.append(t, el("div", "meta", (SUBJECTS[v.subject]?.name || v.subject) + " · " + fmt(v.createdAt)), row); box.appendChild(d);
     });
   } catch (err) { console.error(err); box.textContent = ""; say($("svMsg"), adminErr(err)); }
@@ -4337,7 +4339,7 @@ function drawStudyAdmin(){
         if (!confirm(`Delete "${r.name}"?`)) return;
         try { await deleteDoc(doc(db, col, r.id)); loadStudyAdmin(); } catch (err) { console.error(err); say($(label), adminErr(err)); }
       };
-      row.appendChild(x); d.appendChild(row); box.appendChild(d);
+      if (isOwner()) row.appendChild(x); d.appendChild(row); box.appendChild(d);
     });
   };
   fill($("scList"), scRows, "studyChannels", "scMsg");
@@ -4368,7 +4370,8 @@ function adminFileRow(r){
     try { await updateDoc(doc(db, "studyDocs", r.id), { folder: mv.value }); loadStudyAdmin(); }
     catch (err) { console.error(err); alert(adminErr(err)); mv.value = ""; }
   };
-  row.append(mv, adminBtn("Delete", "sm del", async () => {
+  row.append(mv);
+  if (isOwner()) row.append(adminBtn("Delete", "sm del", async () => {
     if (!confirm(`Delete "${r.name}"?`)) return;
     await deleteDoc(doc(db, "studyDocs", r.id)); loadStudyAdmin();
   }));
@@ -4400,6 +4403,7 @@ function drawFolderAdmin(){
         if (!confirm(`Delete the folder "${f.name}"?`)) return;
         await deleteDoc(doc(db, "studyFolders", f.id)); loadStudyAdmin();
       }));
+      if (!isOwner()) acts.lastChild.remove();   // "Delete folder"
       b.appendChild(acts); inside.forEach(r => b.appendChild(adminFileRow(r))); box.appendChild(d);
     });
     if (rest.length) {
@@ -4636,6 +4640,52 @@ async function openBook(id){
   showBook(b);
 }
 
+// Downloads the file with the Drive API and draws page 1 with PDF.js (needs the Drive API enabled for this key)
+let driveCoverErr = "";
+async function pdfCover(id){
+  const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+  const key = getApp().options.apiKey;
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media&key=${key}`);
+  if (!r.ok) {
+    const j = await r.json().catch(() => null);
+    throw new Error(`Drive API ${r.status}: ${j?.error?.message || "request failed"}`);
+  }
+  const data = await r.arrayBuffer();
+  const pdfjs = await import(base + "pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+  const task = pdfjs.getDocument({ data, isEvalSupported: false });
+  try {
+    const page = await (await task.promise).getPage(1);
+    const vp = page.getViewport({ scale: 640 / page.getViewport({ scale: 1 }).width });
+    const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    return await packImage(c.toDataURL("image/png"), 640, 130000);
+  } finally { task.destroy(); }
+}
+
+// First page of a shared Drive file, saved as a small JPEG data URL. Resolves "" if Drive gives no readable image.
+async function driveCover(id){
+  const e = encodeURIComponent(id);
+  for (const url of [`https://lh3.googleusercontent.com/d/${e}=w640`, `https://drive.google.com/thumbnail?id=${e}&sz=w640`]) {
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image(), t = setTimeout(() => rej(new Error("timeout")), 15000);
+        // crossOrigin is needed so the canvas can be read back
+        im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer";
+        im.onload = () => { clearTimeout(t); res(im); };
+        im.onerror = () => { clearTimeout(t); rej(new Error("load failed")); };
+        im.src = url;
+      });
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext("2d").drawImage(img, 0, 0);
+      return await packImage(c.toDataURL("image/png"), 640, 130000);
+    } catch (err) { console.warn("Drive cover failed:", url, err); }
+  }
+  try { return await pdfCover(id); }
+  catch (err) { console.warn("PDF cover failed:", err); driveCoverErr = err.message; }
+  return "";
+}
+
 // Admin: add and delete reference books
 let rfCov = "";
 pickPhoto($("rfCovBtn"), $("rfCovFile"), $("rfCovPrev"), 640, 130000, d => rfCov = d, $("rfMsg"));
@@ -4655,7 +4705,7 @@ async function loadRefAdmin(){
         if (!confirm(`Delete "${r.title}"?`)) return;
         try { await deleteDoc(doc(db, "references", r.id)); loadRefAdmin(); } catch (err) { console.error(err); say($("rfMsg"), adminErr(err)); }
       };
-      row.appendChild(del); d.appendChild(row); box.appendChild(d);
+      if (isOwner()) row.appendChild(del); d.appendChild(row); box.appendChild(d);
     });
   } catch (err) { console.error(err); $("rfList").textContent = ""; say($("rfMsg"), adminErr(err)); }
 }
@@ -4665,16 +4715,21 @@ $("rfForm").addEventListener("submit", async e => {
   if (!SUBJECTS[subject]) return say(m, "Choose a subject.");
   if (title.length < 3) return say(m, "Enter the book title (3+ characters).");
   if (author.length < 2) return say(m, "Enter the author name.");
-  if (!isImg(rfCov)) return say(m, "Choose a cover image.");
   if (!validLink(link) || !isDriveFile(link)) return say(m, "Paste a Google Drive file link, for example https://drive.google.com/file/d/.../view");
   const fid = driveId(link);
   btn.disabled = true; say(m, "Checking...", "ok");
   try {
     const old = await getDoc(doc(db, "references", fid));
     if (old.exists()) { btn.disabled = false; return say(m, `This book was already added as "${old.data().title}".`); }
+    let cover = rfCov;
+    if (!isImg(cover)) {
+      say(m, "Getting the first page from Drive...", "ok");
+      cover = await driveCover(fid);
+      if (!isImg(cover)) return say(m, 'Could not get the first page. Check that the file is shared with "Anyone with the link", or choose a cover image. (' + driveCoverErr + ')');
+    }
     say(m, "Saving...", "ok");
     // The Drive file ID is the document ID, so the same file can never be added twice
-    await setDoc(doc(db, "references", fid), { subject, title, author, cover: rfCov, link, createdAt: serverTimestamp() });
+    await setDoc(doc(db, "references", fid), { subject, title, author, cover, link, createdAt: serverTimestamp() });
     $("rfForm").reset(); rfCov = ""; $("rfCovPrev").classList.add("hidden");
     say(m, "Reference added.", "ok"); loadRefAdmin();
   } catch (err) { console.error(err); say(m, adminErr(err)); }
@@ -4826,7 +4881,7 @@ function drawProfile() {
     const b = el("button", "btn", "Create my portfolio"); b.type = "button"; b.addEventListener("click", openProfDlg);
     c.append(b); box.append(c); return;
   }
-  const d = pfData, isAdm = isAdmin && !mine;
+  const d = pfData, isAdm = isOwner() && !mine;
 
   // Invitations waiting for you come first
   if (mine) { const iv = invitesCard(); if (iv) box.append(iv); }
@@ -4886,7 +4941,7 @@ function tile(type, mine) {
 
 // ---------- The list of projects / competitions / certificates ----------
 function drawList() {
-  const type = lsType, T = ITYPES[type], mine = pfUid === currentUser.uid, isAdm = isAdmin && !mine;
+  const type = lsType, T = ITYPES[type], mine = pfUid === currentUser.uid, isAdm = isOwner() && !mine;
   const list = pfItems.filter(i => i.type === type).sort((a, b) => (b.year - a.year) || (ms(b.createdAt) - ms(a.createdAt)));
   $("lsTitle").textContent = T.plural;
   const add = $("lsAdd"); add.classList.toggle("hidden", !mine); add.disabled = list.length >= MAX_ITEMS; add.title = add.disabled ? `You can add up to ${MAX_ITEMS}.` : "";
@@ -5247,7 +5302,7 @@ async function openQuizzes(){
 async function qzAdminList(force){
   const box = $("qzAList");
   if (!await qzLoad(box, force)) return;
-  box.innerHTML = qzList.length ? `<div class="tblwrap">${qzList.map(z => `<div class="qz-slot qz-row"><p dir="auto" style="flex:1;margin:0">${qzEsc(z.title)}<br><span class="qz-n">${z.questions.length} questions, ${z.minutes} minutes</span></p><button type="button" class="sm" data-qz="edit" data-id="${z.id}">Edit</button><button type="button" class="sm del" data-qz="del" data-id="${z.id}">Delete</button></div>`).join("")}</div>` : "<p>No quizzes yet.</p>";
+  box.innerHTML = qzList.length ? `<div class="tblwrap">${qzList.map(z => `<div class="qz-slot qz-row"><p dir="auto" style="flex:1;margin:0">${qzEsc(z.title)}<br><span class="qz-n">${z.questions.length} questions, ${z.minutes} minutes</span></p><button type="button" class="sm" data-qz="edit" data-id="${z.id}">Edit</button>${isOwner() ? `<button type="button" class="sm del" data-qz="del" data-id="${z.id}">Delete</button>` : ""}</div>`).join("")}</div>` : "<p>No quizzes yet.</p>";
 }
 document.querySelectorAll(".subtabs button").forEach(b => b.addEventListener("click", () => {
   const on = b.dataset.tab === "qz"; $("tabQz").classList.toggle("hidden", !on); if (on) qzAdminList();
@@ -5689,18 +5744,18 @@ const S=[
  {t:"#aSchool",tab:"acc",ar:["فلتر المدرسة","عايز طلاب مدرسة معينة بس؟ اختارها من القايمة دي."],en:["School filter","Only want one school's students? Pick it here."]},
  {t:".tools",tab:"acc",ar:["تحديث وعدّاد","زرار Refresh بيحدّث الحسابات، والعدّاد بيقولك معروض كام حساب من الإجمالي."],en:["Refresh and count","Refresh reloads the accounts, and the counter shows how many are displayed out of the total."]},
  {t:".tbl",tab:"acc",ar:["جدول الحسابات","فيه الاسم والـ ID والمدرسة والموبايل وتاريخ التسجيل. الحسابات اللي ليها صلاحية أدمن عليها علامة Admin، وبتظهر لصاحب المنصة والسوبر أدمن بس."],en:["Accounts table","Name, ID, school, phone and registration date. Admin accounts carry an Admin tag, visible to the owner and super admins only."]},
- {t:()=>$("#aBody tr:first-child td:last-child")||$(".tbl"),tab:"acc",ar:["تعديل ومسح حساب","Edit بتعدّل الاسم والموبايل والمدرسة (تغيير الـ ID للأونر بس). Delete بيمسح الحساب والطالب يقدر يسجّل من جديد، فخد بالك لأن المسح مفيهوش رجعة."],en:["Edit and delete","Edit changes name, phone and school (only the owner can change the ID). Delete removes the account and the student can register again. It can't be undone, so be careful."]},
+ {t:()=>$("#aBody tr:first-child td:last-child")||$(".tbl"),tab:"acc",ar:["تعديل ومسح حساب","Edit بتعدّل الاسم والموبايل والمدرسة (تغيير الـ ID للأونر بس). Delete (للأونر بس) بيمسح الحساب والطالب يقدر يسجّل من جديد، فخد بالك لأن المسح مفيهوش رجعة."],en:["Edit and delete","Edit changes name, phone and school (only the owner can change the ID). Delete (owner only) removes the account and the student can register again. It can't be undone, so be careful."]},
  {t:"#annForm",tab:"ann",ar:["تاب الإعلانات","من هنا بتبعت إعلان لكل الطلاب: عنوان ورسالة ولينك لو حابب. بيظهر في الصفحة الرئيسية بتاعتهم."],en:["Announcements tab","Send a message to every student: a title, a message and an optional link. It appears on their home page."],
   act:async id=>{await sleep(300);await type("#nTitle",lang==="ar"?"تنبيه مهم":"Important notice",id);await type("#nBody",lang==="ar"?"التسجيل في المسابقة بيقفل يوم الخميس.":"Registration closes on Thursday.",id);await sleep(600)}},
  {t:"#annForm .btn.full",tab:"ann",ar:["نشر الإعلان","بتدوس Post announcement وبيتنشر فوراً للكل. هنا مش هندوس، ده مجرد عرض."],en:["Publish it","Click Post announcement and it goes live instantly. We won't click it here."],act:async id=>{await sleep(500);ripple()}},
- {t:()=>$("#nList")&&$("#nList").closest(".card"),tab:"ann",ar:["الإعلانات المنشورة","هنا كل اللي اتنشر قبل كده، وتقدر تمسح أي إعلان بزرار Delete."],en:["Posted announcements","Everything published so far. Delete any of them with the Delete button."]},
+ {t:()=>$("#nList")&&$("#nList").closest(".card"),tab:"ann",ar:["الإعلانات المنشورة","هنا كل اللي اتنشر قبل كده، ومسح الإعلانات للأونر بس."],en:["Posted announcements","Everything published so far. Only the owner can delete them."]},
  {t:"#kTitle",tab:"cmp",ar:["تاب المسابقات","بتضيف مسابقة جديدة: الاسم، التاريخ، المكان، اللينك، والتفاصيل."],en:["Competitions tab","Add a new competition: name, date, location, link and details."],
   act:async id=>{await sleep(300);await type("#kTitle",lang==="ar"?"مسابقة الروبوتات":"Robotics Cup",id);await sleep(500)}},
  {t:"#kMode",tab:"cmp",ar:["فردي ولا فريق؟","بتحدد المشاركة فردي أو مع فريق، ولو فريق بتحدد أقل وأكبر عدد أعضاء."],en:["Individual or team?","Choose individual or team participation. For teams, set the minimum and maximum size."],
   act:async id=>{await sleep(500);const b=$('#kMode [data-m="team"]');if(b){ripple();b.click();undo.push(()=>{const i=$('#kMode [data-m="individual"]');i&&i.click()})}await sleep(900)}},
  {t:"#kCats",tab:"cmp",ar:["التصنيفات","اختار لحد 8 تصنيفات تناسب المسابقة، والطلاب بيفلتروا بيها."],en:["Categories","Pick up to 8 categories. Students filter competitions by them."]},
  {t:"#kAdd",tab:"cmp",ar:["الصور","ضيف صور المسابقة. أول صورة هي الغلاف."],en:["Photos","Add the competition's photos. The first one is the cover."]},
- {t:()=>$("#kList")&&$("#kList").closest(".card"),tab:"cmp",ar:["النشر والتعديل","Publish بينشر المسابقة، وهنا تحت بتلاقي المنشور كله وتقدر تعدّل أو تمسح أي مسابقة."],en:["Publish and manage","Publish makes it live. Below you can edit or delete any published competition."]},
+ {t:()=>$("#kList")&&$("#kList").closest(".card"),tab:"cmp",ar:["النشر والتعديل","Publish بينشر المسابقة، وهنا تحت بتلاقي المنشور كله وتقدر تعدّل أي مسابقة (المسح للأونر بس)."],en:["Publish and manage","Publish makes it live. Below you can edit any published competition (only the owner can delete)."]},
  {t:"#scForm",tab:"std",ar:["تاب المذاكرة: قنوات يوتيوب","بتضيف قناة لكل مادة بالاسم واللينك وصورة البروفايل والغلاف."],en:["Study tab: YouTube channels","Add a channel per subject with its name, link, profile photo and cover."]},
  {t:"#sdForm",tab:"std",ar:["ملفات المذاكرة","بتضيف ملف بلينك Google Drive. لازم تخلّي الملف Anyone with the link عشان الطلاب يحمّلوه."],en:["Study documents","Add a file with a Google Drive link. Set it to Anyone with the link so students can download it."]},
  {t:"#rfForm",tab:"std",ar:["كتب المراجع","العنوان والمؤلف وصورة الغلاف ولينك درايف، وبتظهر للطلاب في المكتبة."],en:["Reference books","Title, author, cover image and Drive link. They show up in the students' library."]},
@@ -5708,7 +5763,7 @@ const S=[
  {t:"#qzTitle",tab:"qz",ar:["اسم الامتحان ووقته","اكتب العنوان، وتحته مدة الامتحان بالدقايق."],en:["Title and time","Enter the quiz title, then its time in minutes below."]},
  {t:"#qzText",tab:"qz",ar:["الصق الأسئلة","الصق الرد هنا والمنصة هتفصله سؤال سؤال. السؤال اللي فيه IMAGE: yes هتظهرله خانة تحت ترفع فيها الصورة أو تعمل Paste image."],en:["Paste the questions","Paste the result here and the site splits it into questions. A question marked IMAGE: yes gets a box below to upload or paste its image."]},
  {t:"#qzSave",tab:"qz",ar:["احفظ الكويز","دوس Save quiz. لو في سؤال ناقص حاجة هيقولك رقمه."],en:["Save the quiz","Press Save quiz. If a question is missing something, you are told its number."]},
- {t:"#qzAList",tab:"qz",ar:["الامتحانات المحفوظة","من هنا تقدر تعدّل أي امتحان أو تمسحه."],en:["Saved quizzes","Edit or delete any quiz from here."]},
+ {t:"#qzAList",tab:"qz",ar:["الامتحانات المحفوظة","من هنا تقدر تعدّل أي امتحان (المسح للأونر بس)."],en:["Saved quizzes","Edit any quiz from here (only the owner can delete)."]},
  {t:"#sCards",tab:"sta",ar:["تاب الإحصائيات","أرقام المنصة كلها في مكان واحد: عدد الطلاب، الجداد الأسبوع والشهر، المدارس، الأسئلة، المسابقات، وملفات المذاكرة."],en:["Statistics tab","The platform's numbers in one place: students, new accounts this week and month, schools, questions, competitions and study files."]},
  {t:'#sCards [data-k="qu"]',tab:"sta",ar:["أسئلة من غير إجابة","عدد الأسئلة اللي لسه ماحدش جاوب عليها. لو الرقم كبير، نبّه الطلاب يساعدوا بعض أو جاوب بنفسك."],en:["Unanswered questions","How many questions still have no answer. If it's high, nudge students to help each other."]},
  {t:()=>$("#sDays").closest(".card"),tab:"sta",ar:["التسجيلات الجديدة","رسم بياني بعدد الحسابات الجديدة في آخر 14 يوم، تعرف منه الناس بتسجّل إمتى."],en:["New sign-ups","A chart of new accounts over the last 14 days, so you can see when people join."]},
